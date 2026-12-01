@@ -59,6 +59,7 @@ collections:
           - { label: Simulateur, value: simulateur }
           - { label: Water ride, value: waterride }
           - { label: Manège, value: flatride }
+          - { label: Balade (train, bateau, safari…), value: balade }
           - { label: Spectacle, value: spectacle }
       - { label: Modèle, name: model, widget: string, required: false }
       - { label: Constructeur, name: manufacturer, widget: string, required: false }

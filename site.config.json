@@ -35,7 +35,7 @@
   },
   "types": {
     "rollercoaster": "Roller coaster", "darkride": "Dark ride", "simulateur": "Simulateur",
-    "waterride": "Water ride", "flatride": "Manège", "spectacle": "Spectacle"
+    "waterride": "Water ride", "flatride": "Manège", "balade": "Balade", "spectacle": "Spectacle"
   },
   "regions": {
     "europe": "Europe", "amerique-nord": "Amérique du Nord", "amerique-latine": "Amérique latine",
