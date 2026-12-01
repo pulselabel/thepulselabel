@@ -154,7 +154,7 @@ collections:
         options:
           - { label: Actualités, value: actualites }
           - { label: Histoire, value: histoire }
-          - { label: Les Secrets, value: secrets }
+          - { label: Les Coulisses, value: coulisses }
           - { label: Guides & Astuces, value: guides-astuces }
           - { label: Les Parcs de Demain, value: parcs-de-demain }
       - { label: Chapô, name: excerpt, widget: text, required: false, hint: "Deux phrases maximum. Sert aussi de description pour Google." }

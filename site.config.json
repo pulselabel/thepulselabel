@@ -121,7 +121,7 @@
   "categories": {
     "actualites": "Actualités",
     "histoire": "Histoire",
-    "secrets": "Les Secrets",
+    "coulisses": "Les Coulisses",
     "guides-astuces": "Guides & Astuces",
     "parcs-de-demain": "Les Parcs de Demain"
   },
@@ -130,7 +130,7 @@
   "category_intro": {
     "actualites": "Ouvertures, fermetures, nouveautés et événements des parcs du monde entier.",
     "histoire": "L’histoire des parcs et des attractions qui ont marqué le secteur.",
-    "secrets": "Coulisses, techniques et détails cachés des attractions, documentés et sourcés.",
+    "coulisses": "Fabrication, technique et métiers des parcs : comment les attractions sont conçues, construites et exploitées.",
     "guides-astuces": "Préparer sa visite : files d’attente, billets, saisons, conseils pratiques.",
     "parcs-de-demain": "Projets annoncés, chantiers en cours et tendances qui dessinent les parcs de demain."
   }
