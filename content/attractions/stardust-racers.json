@@ -1,0 +1,26 @@
+{
+  "title": "Stardust Racers",
+  "park": "universal-epic-universe",
+  "type": "rollercoaster",
+  "model": "Dueling launched coaster",
+  "manufacturer": "Mack Rides",
+  "year": 2025,
+  "scores": {
+    "sensations": null,
+    "immersion": null,
+    "technicite": null,
+    "qualite": null,
+    "impact": null
+  },
+  "legacy_score": 18.6,
+  "badges": [],
+  "evaluated_on": "",
+  "verdict": "",
+  "likes": [],
+  "dislikes": [],
+  "body": "",
+  "disclosure": "",
+  "photo": "",
+  "photo_credit": "",
+  "published": false
+}

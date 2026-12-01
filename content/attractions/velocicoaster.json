@@ -1,0 +1,26 @@
+{
+  "title": "Jurassic World VelociCoaster",
+  "park": "universal-islands-of-adventure",
+  "type": "rollercoaster",
+  "model": "Blitz Coaster (multi-launch)",
+  "manufacturer": "Intamin",
+  "year": 2021,
+  "scores": {
+    "sensations": null,
+    "immersion": null,
+    "technicite": null,
+    "qualite": null,
+    "impact": null
+  },
+  "legacy_score": 19.2,
+  "badges": [],
+  "evaluated_on": "",
+  "verdict": "",
+  "likes": [],
+  "dislikes": [],
+  "body": "",
+  "disclosure": "",
+  "photo": "",
+  "photo_credit": "",
+  "published": false
+}

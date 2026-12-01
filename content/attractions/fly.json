@@ -1,0 +1,26 @@
+{
+  "title": "F.L.Y.",
+  "park": "phantasialand",
+  "type": "rollercoaster",
+  "model": "Launched flying coaster",
+  "manufacturer": "Vekoma",
+  "year": 2020,
+  "scores": {
+    "sensations": null,
+    "immersion": null,
+    "technicite": null,
+    "qualite": null,
+    "impact": null
+  },
+  "legacy_score": 17.8,
+  "badges": [],
+  "evaluated_on": "",
+  "verdict": "",
+  "likes": [],
+  "dislikes": [],
+  "body": "",
+  "disclosure": "",
+  "photo": "",
+  "photo_credit": "",
+  "published": false
+}

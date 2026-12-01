@@ -1,0 +1,26 @@
+{
+  "title": "Big Thunder Mountain",
+  "park": "disneyland-paris",
+  "type": "rollercoaster",
+  "model": "Mine train",
+  "manufacturer": "Vekoma",
+  "year": 1992,
+  "scores": {
+    "sensations": null,
+    "immersion": null,
+    "technicite": null,
+    "qualite": null,
+    "impact": null
+  },
+  "legacy_score": 14.8,
+  "badges": [],
+  "evaluated_on": "",
+  "verdict": "",
+  "likes": [],
+  "dislikes": [],
+  "body": "",
+  "disclosure": "",
+  "photo": "",
+  "photo_credit": "",
+  "published": false
+}

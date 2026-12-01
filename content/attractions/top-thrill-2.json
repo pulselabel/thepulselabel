@@ -1,0 +1,26 @@
+{
+  "title": "Top Thrill 2",
+  "park": "cedar-point",
+  "type": "rollercoaster",
+  "model": "Triple-launch strata coaster",
+  "manufacturer": "Zamperla",
+  "year": 2024,
+  "scores": {
+    "sensations": null,
+    "immersion": null,
+    "technicite": null,
+    "qualite": null,
+    "impact": null
+  },
+  "legacy_score": 17.5,
+  "badges": [],
+  "evaluated_on": "",
+  "verdict": "",
+  "likes": [],
+  "dislikes": [],
+  "body": "",
+  "disclosure": "",
+  "photo": "",
+  "photo_credit": "",
+  "published": false
+}

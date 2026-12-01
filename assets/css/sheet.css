@@ -1,0 +1,72 @@
+/* ==========================================================================
+   Pulse Label — sheet.css (fiche attraction)
+   ========================================================================== */
+.sheet-head { padding: 40px 0 8px; }
+.sheet-head .h-page { max-width: 20ch; }
+.sheet-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; margin-top: 28px; align-items: start; }
+.sheet-main > :first-child { margin-top: 0; }
+.sheet-side { position: sticky; top: calc(var(--header-h) + 20px); display: grid; gap: 16px; }
+
+.sheet-photo img { width: 100%; border-radius: var(--radius-md); aspect-ratio: 3 / 2; object-fit: cover; }
+.sheet-photo figcaption { font-size: 12px; color: var(--ink-3); margin-top: 6px; }
+
+/* Panneau de score */
+.sheet-score { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 22px; }
+.sheet-score .lbl { font-size: 13px; color: var(--ink-2); }
+.sheet-score .val { font-family: var(--f-display); font-weight: 600; font-size: 46px; line-height: 1.05; color: var(--lv); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.sheet-score .val small { font-family: var(--f-body); font-size: 15px; font-weight: 500; color: var(--ink-3); letter-spacing: 0; }
+.sheet-score .tier { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-top: 4px; }
+.sheet-score .tier i { width: 10px; height: 10px; border-radius: 50%; background: var(--lv); }
+.sheet-score .meter { height: 6px; border-radius: 6px; background: var(--line); margin-top: 14px; overflow: hidden; }
+.sheet-score .meter span { display: block; height: 100%; background: var(--lv); border-radius: inherit; }
+.sheet-score .facts { font-size: var(--s-sm); color: var(--ink-2); margin-top: 12px; }
+.sheet-score .facts b { color: var(--ink); }
+.sheet-score .facts a { color: var(--violet); }
+.sheet-score .prov { font-size: 13px; color: var(--ink-2); margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.sheet-score.none .val { font-size: 26px; color: var(--ink-3); }
+.sheet-score.none p { color: var(--ink-2); font-size: var(--s-sm); margin-top: 6px; }
+
+.badges-list { list-style: none; display: grid; gap: 8px; }
+.badges-list li { border: 1px solid var(--line); border-radius: var(--radius-md); padding: 12px 14px; background: var(--surface); }
+.badges-list b { display: block; font-family: var(--f-display); font-weight: 600; color: var(--violet); }
+.badges-list span { font-size: 13px; color: var(--ink-2); }
+
+.sheet-specs { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.sheet-specs div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: var(--s-sm); }
+.sheet-specs dt { color: var(--ink-3); }
+.sheet-specs a { color: var(--violet); }
+.fine { font-size: 13px; color: var(--ink-3); }
+.fine a { color: var(--violet); }
+
+/* Détail par critère */
+.crit-table { width: 100%; border-collapse: collapse; }
+.crit-table th, .crit-table td { text-align: left; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); font-size: var(--s-sm); font-variant-numeric: tabular-nums; }
+.crit-table thead th { font-size: 12px; font-weight: 500; color: var(--ink-3); border-bottom-color: var(--ink); }
+.crit-table tbody th { font-weight: 500; white-space: nowrap; }
+.crit-table td { color: var(--ink-2); }
+.crit-table .r { text-align: right; padding-right: 0; color: var(--ink); white-space: nowrap; }
+.crit-table small { color: var(--ink-3); }
+.crit-table .bar { display: inline-block; vertical-align: middle; width: 120px; height: 6px; border-radius: 6px; background: var(--line); margin-right: 12px; position: relative; overflow: hidden; }
+.crit-table .bar::before { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--violet); border-radius: inherit; }
+.crit-table + .fine { margin-top: 10px; }
+
+/* Points forts / faibles */
+.pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.pros-cons h2 { font-size: var(--s-md); font-weight: 600; margin-bottom: 8px; }
+.pros-cons ul { list-style: none; display: grid; gap: 6px; }
+.pros-cons li { padding-left: 22px; position: relative; color: var(--ink-2); font-size: var(--s-sm); }
+.pros-cons div:first-child li::before { content: '+'; position: absolute; left: 0; color: var(--lv-rise); font-weight: 600; }
+.pros-cons div:last-child li::before { content: '−'; position: absolute; left: 0; color: var(--lv-ultimate); font-weight: 600; }
+.disclosure { margin-top: 28px; font-size: 13px; color: var(--ink-3); border-left: 2px solid var(--line-2); padding-left: 12px; }
+.sheet-sec.wide { max-width: none; }
+
+@media (max-width: 960px) {
+  .sheet-grid { grid-template-columns: 1fr; gap: 28px; }
+  .sheet-side { position: static; order: -1; }
+}
+@media (max-width: 640px) {
+  .sheet-head { padding-top: 28px; }
+  .pros-cons { grid-template-columns: 1fr; }
+  .crit-table .bar { width: 60px; margin-right: 8px; }
+  .sheet-score .val { font-size: 40px; }
+}

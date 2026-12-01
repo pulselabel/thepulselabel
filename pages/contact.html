@@ -1,0 +1,67 @@
+<!--{"id":"contact","title":"Contact","description":"Écrire à Pulse Label : une question, une attraction à proposer, une correction de fiche ou une demande presse.","css":["contact"],"js":["config","contact"],"crumb":"Contact","path":"contact"}-->
+<main id="contenu" class="wrap contact">
+  <div class="c-intro">
+    <h1 class="h-page">Contact</h1>
+    <p class="lead">Une question sur le classement, une attraction à proposer, une erreur à signaler ? Écrivez-nous, nous répondons par e-mail.</p>
+    <dl class="c-facts">
+      <div><dt>Délai de réponse</dt><dd>En général sous quelques jours ouvrés.</dd></div>
+      <div><dt>Par e-mail</dt><dd><a href="mailto:contact@thepulselabel.com">contact@thepulselabel.com</a></dd></div>
+      <div><dt>Sur Instagram</dt><dd><a href="https://www.instagram.com/thepulsescore/" target="_blank" rel="noopener">@thepulsescore</a></dd></div>
+    </dl>
+  </div>
+
+  <form class="c-form" id="contact-form" novalidate>
+    <div class="row two">
+      <div class="f">
+        <label for="c-name">Votre nom</label>
+        <input id="c-name" name="name" type="text" autocomplete="name" required maxlength="80">
+        <p class="err" id="e-name"></p>
+      </div>
+      <div class="f">
+        <label for="c-email">Votre e-mail</label>
+        <input id="c-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120">
+        <p class="err" id="e-email"></p>
+      </div>
+    </div>
+
+    <div class="f">
+      <label for="c-subject">Sujet</label>
+      <select id="c-subject" name="subject" required>
+        <option value="question">Une question</option>
+        <option value="attraction">Proposer une attraction à évaluer</option>
+        <option value="correction">Signaler une erreur sur une fiche</option>
+        <option value="reponse">Droit de réponse</option>
+        <option value="presse">Presse ou partenariat</option>
+        <option value="donnees">Mes données personnelles</option>
+        <option value="autre">Autre</option>
+      </select>
+      <p class="hint" id="h-subject"></p>
+    </div>
+
+    <div class="f">
+      <label for="c-message">Votre message</label>
+      <textarea id="c-message" name="message" rows="7" required minlength="10" maxlength="4000"></textarea>
+      <div class="meta"><p class="err" id="e-message"></p><span id="c-count">0 / 4000</span></div>
+    </div>
+
+    <!-- Piège anti-robots : invisible pour les visiteurs, ne pas supprimer -->
+    <div class="hp" aria-hidden="true"><label>Ne pas remplir <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+
+    <div class="f check">
+      <input id="c-consent" name="consent" type="checkbox" required>
+      <label for="c-consent">J’accepte que mes nom, e-mail et message soient utilisés uniquement pour répondre à ma demande, comme décrit dans la <a href="/charte#donnees">charte juridique</a>.</label>
+    </div>
+    <p class="err" id="e-consent"></p>
+
+    <div class="actions">
+      <button class="btn btn-primary" type="submit" id="c-send">Envoyer le message</button>
+    </div>
+    <p class="status" id="c-status" role="status" aria-live="polite"></p>
+  </form>
+
+  <div class="c-done" id="c-done" hidden tabindex="-1">
+    <h2 class="h-sec">Message envoyé</h2>
+    <p class="lead">Merci, votre message est bien parti. Nous vous répondrons à l’adresse indiquée.</p>
+    <a class="btn btn-outline" href="/">Retour à l’accueil</a>
+  </div>
+</main>

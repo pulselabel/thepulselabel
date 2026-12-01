@@ -1,0 +1,44 @@
+{
+  "name": "Pulse Label",
+  "url": "https://thepulselabel.com",
+  "tagline": "Every attraction has a score.",
+  "description": "Notes et avis indépendants sur les attractions des parcs à thème du monde entier, exprimés en XP sur 10 000.",
+  "contact": "contact@thepulselabel.com",
+  "instagram": { "url": "https://www.instagram.com/thepulsescore/", "handle": "@thepulsescore" },
+  "top_count": 14,
+  "top_label": "Top 14 World 2027",
+  "page_size": 30,
+  "xp_max": 10000,
+  "xp_round": 50,
+  "criteria": [
+    { "key": "sensations", "label": "Sensations", "max": 2500, "desc": "Intensité physique et émotionnelle, surprise, variations de rythme tout au long du parcours." },
+    { "key": "immersion", "label": "Immersion", "max": 2500, "desc": "Qualité de l’univers, cohérence des décors, du son et du récit, sentiment d’être transporté ailleurs." },
+    { "key": "technicite", "label": "Technicité", "max": 2000, "desc": "Innovation, qualité des effets et de l’ingénierie, telle qu’elle est perçue pendant l’expérience." },
+    { "key": "qualite", "label": "Qualité globale", "max": 1500, "desc": "Confort à bord, fiabilité, débit et gestion de la file d’attente, accessibilité (accès PMR, Baby Switch)." },
+    { "key": "impact", "label": "Impact", "max": 1500, "desc": "Souvenir laissé après la visite, envie de refaire l’attraction et de la recommander." }
+  ],
+  "tiers": [
+    { "name": "Legendary", "min": 9200, "var": "--lv-legendary", "meaning": "Selon nous, une expérience de référence dans sa catégorie." },
+    { "name": "Ultimate", "min": 8000, "var": "--lv-ultimate", "meaning": "Exceptionnelle, parmi les meilleures de sa catégorie." },
+    { "name": "Signature", "min": 6500, "var": "--lv-signature", "meaning": "Excellente, une attraction phare de son parc." },
+    { "name": "Spark", "min": 5000, "var": "--lv-spark", "meaning": "Bonne, avec de vrais moments forts." },
+    { "name": "Rise", "min": 3000, "var": "--lv-rise", "meaning": "Correcte, sans marquer les esprits." },
+    { "name": "Dead Zone", "min": 0, "var": "--lv-dead", "meaning": "L’expérience n’a pas convaincu notre évaluateur. Ce Tier ne porte aucun jugement sur la sécurité." }
+  ],
+  "badges": {
+    "record-breaker": { "label": "Record Breaker", "desc": "Détient un record mondial ou continental à la date de l’évaluation, vérifiable dans une source publique." },
+    "theme-master": { "label": "Theme Master", "desc": "Décor et récit jugés exceptionnels, file d’attente comprise (Immersion d’au moins 18 sur 20)." },
+    "elite-creator": { "label": "Elite Creator", "desc": "A introduit une innovation technique ou conceptuelle reconnue, toujours en service." }
+  },
+  "types": {
+    "rollercoaster": "Roller coaster", "darkride": "Dark ride", "simulateur": "Simulateur",
+    "waterride": "Water ride", "flatride": "Manège", "spectacle": "Spectacle"
+  },
+  "regions": {
+    "europe": "Europe", "amerique-nord": "Amérique du Nord", "amerique-latine": "Amérique latine",
+    "asie": "Asie", "moyen-orient": "Moyen-Orient", "oceanie": "Océanie", "afrique": "Afrique"
+  },
+  "categories": {
+    "actualite": "Actualité", "guide": "Guide", "dossier": "Dossier", "comparatif": "Comparatif", "visite": "Visite"
+  }
+}

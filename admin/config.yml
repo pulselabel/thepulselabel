@@ -1,0 +1,164 @@
+# ============================================================================
+# Pulse Label — interface de publication (Sveltia CMS)
+# Ouvrir https://<adresse du site>/admin puis se connecter avec GitHub.
+# Chaque enregistrement crée un commit sur la branche ci-dessous ;
+# Vercel reconstruit le site automatiquement (1 à 2 minutes).
+# ============================================================================
+backend:
+  name: github
+  repo: pulselabel/thepulselabel
+  branch: refonte          # ► à remplacer par « main » au moment de la mise en ligne
+  commit_messages:
+    create: "Ajout : {{collection}} « {{slug}} »"
+    update: "Mise à jour : {{collection}} « {{slug}} »"
+    delete: "Suppression : {{collection}} « {{slug}} »"
+    uploadMedia: "Image : {{path}}"
+    deleteMedia: "Image supprimée : {{path}}"
+
+site_url: https://thepulselabel.com
+display_url: https://thepulselabel.com
+logo_url: /assets/img/logo.svg
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+collections:
+  # ── ATTRACTIONS ───────────────────────────────────────────────────────────
+  - name: attractions
+    label: Attractions
+    label_singular: Attraction
+    description: "Une fiche par attraction. Les cinq critères (notés sur 20) donnent les XP. Décochez « Publiée » pour garder une fiche en brouillon : elle reste visible dans les aperçus Vercel, pas sur le site public."
+    folder: content/attractions
+    extension: json
+    format: json
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}} · {{park}}"
+    sortable_fields: [title, year, evaluated_on]
+    preview_path: "attractions/{{slug}}"
+    view_filters:
+      - { label: Publiées, field: published, pattern: true }
+      - { label: Brouillons, field: published, pattern: false }
+    fields:
+      - { label: Nom de l’attraction, name: title, widget: string }
+      - label: Parc
+        name: park
+        widget: relation
+        collection: parcs
+        value_field: "{{slug}}"
+        search_fields: [title, city, country]
+        display_fields: [title]
+        hint: "Le parc doit exister dans la collection Parcs. Sinon, créez-le d’abord."
+      - label: Type
+        name: type
+        widget: select
+        options:
+          - { label: Roller coaster, value: rollercoaster }
+          - { label: Dark ride, value: darkride }
+          - { label: Simulateur, value: simulateur }
+          - { label: Water ride, value: waterride }
+          - { label: Manège, value: flatride }
+          - { label: Spectacle, value: spectacle }
+      - { label: Modèle, name: model, widget: string, required: false }
+      - { label: Constructeur, name: manufacturer, widget: string, required: false }
+      - { label: Année d’ouverture, name: year, widget: number, value_type: int, min: 1850, max: 2100, required: false }
+      - label: Notes par critère (sur 20)
+        name: scores
+        widget: object
+        collapsed: false
+        hint: "Notez chaque critère de 0 à 20, au demi-point près. Les XP sont calculés automatiquement : Sensations 2 500, Immersion 2 500, Technicité 2 000, Qualité globale 1 500, Impact 1 500. Laissez vide tant que l’attraction n’est pas évaluée."
+        fields:
+          - { label: Sensations, name: sensations, widget: number, value_type: float, min: 0, max: 20, step: 0.5, required: false }
+          - { label: Immersion, name: immersion, widget: number, value_type: float, min: 0, max: 20, step: 0.5, required: false }
+          - { label: Technicité, name: technicite, widget: number, value_type: float, min: 0, max: 20, step: 0.5, required: false }
+          - { label: Qualité globale, name: qualite, widget: number, value_type: float, min: 0, max: 20, step: 0.5, required: false }
+          - { label: Impact, name: impact, widget: number, value_type: float, min: 0, max: 20, step: 0.5, required: false }
+      - { label: Ancienne note sur 20 (provisoire), name: legacy_score, widget: number, value_type: float, min: 0, max: 20, step: 0.1, required: false, hint: "Utilisée seulement tant que les cinq critères ne sont pas tous remplis. Videz-la une fois l’attraction notée en XP." }
+      - label: Badges
+        name: badges
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - { label: Record Breaker, value: record-breaker }
+          - { label: Theme Master, value: theme-master }
+          - { label: Elite Creator, value: elite-creator }
+      - { label: Date d’évaluation, name: evaluated_on, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false }
+      - { label: Verdict en une phrase, name: verdict, widget: string, required: false, hint: "Affiché sous le titre et utilisé comme description pour Google (150 caractères environ)." }
+      - { label: On a aimé, name: likes, widget: list, required: false, field: { label: Point fort, name: item, widget: string } }
+      - { label: On a moins aimé, name: dislikes, widget: list, required: false, field: { label: Point faible, name: item, widget: string } }
+      - { label: Avis détaillé, name: body, widget: markdown, required: false }
+      - { label: Transparence (visite invitée, partenariat), name: disclosure, widget: string, required: false }
+      - { label: Photo, name: photo, widget: image, required: false, hint: "Uniquement une photo dont vous avez les droits." }
+      - { label: Crédit photo, name: photo_credit, widget: string, required: false }
+      - { label: Publiée, name: published, widget: boolean, default: false }
+
+  # ── PARCS ─────────────────────────────────────────────────────────────────
+  - name: parcs
+    label: Parcs
+    label_singular: Parc
+    folder: content/parcs
+    extension: json
+    format: json
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}} · {{country}}"
+    preview_path: "parcs/{{slug}}"
+    fields:
+      - { label: Nom du parc, name: title, widget: string }
+      - { label: Ville, name: city, widget: string, required: false }
+      - { label: Pays (en français), name: country, widget: string, hint: "Ex. France, États-Unis, Allemagne." }
+      - label: Zone géographique
+        name: region
+        widget: select
+        options:
+          - { label: Europe, value: europe }
+          - { label: Amérique du Nord, value: amerique-nord }
+          - { label: Amérique latine, value: amerique-latine }
+          - { label: Asie, value: asie }
+          - { label: Moyen-Orient, value: moyen-orient }
+          - { label: Océanie, value: oceanie }
+          - { label: Afrique, value: afrique }
+      - { label: Site officiel, name: website, widget: string, required: false }
+      - { label: Présentation, name: body, widget: markdown, required: false }
+
+  # ── ARTICLES ──────────────────────────────────────────────────────────────
+  - name: articles
+    label: Articles
+    label_singular: Article
+    folder: content/articles
+    extension: json
+    format: json
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}} · {{date}}"
+    sortable_fields: [date, title]
+    preview_path: "articles/{{slug}}"
+    view_filters:
+      - { label: Publiés, field: published, pattern: true }
+      - { label: Brouillons, field: published, pattern: false }
+    fields:
+      - { label: Titre, name: title, widget: string }
+      - { label: Date de publication, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
+      - { label: Mis à jour le, name: updated, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false }
+      - label: Rubrique
+        name: category
+        widget: select
+        options:
+          - { label: Actualité, value: actualite }
+          - { label: Guide, value: guide }
+          - { label: Dossier, value: dossier }
+          - { label: Comparatif, value: comparatif }
+          - { label: Visite, value: visite }
+      - { label: Chapô, name: excerpt, widget: text, required: false, hint: "Deux phrases maximum. Sert aussi de description pour Google." }
+      - { label: Image de couverture, name: cover, widget: image, required: false }
+      - { label: Crédit de l’image, name: cover_credit, widget: string, required: false }
+      - { label: Texte, name: body, widget: markdown }
+      - { label: Attractions citées, name: attractions, widget: relation, collection: attractions, value_field: "{{slug}}", search_fields: [title], display_fields: [title], multiple: true, required: false }
+      - { label: Parcs cités, name: parks, widget: relation, collection: parcs, value_field: "{{slug}}", search_fields: [title], display_fields: [title], multiple: true, required: false }
+      - { label: Publié, name: published, widget: boolean, default: false }

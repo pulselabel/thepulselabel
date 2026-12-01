@@ -72,3 +72,7 @@
   .top-rank { font-size: 22px; }
   .next-grid { grid-template-columns: 1fr; gap: 32px; }
 }
+
+/* ── Score dans le Top (XP) ── */
+.top-xp { font-family: var(--f-display); font-weight: 600; font-size: 15px; color: var(--lv); white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .top-xp { grid-column: 2; margin-top: -6px; } }

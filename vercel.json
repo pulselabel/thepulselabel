@@ -1,54 +1,30 @@
 {
+  "buildCommand": "node build.mjs",
+  "outputDirectory": "dist",
+  "installCommand": "echo 'Aucune dépendance à installer'",
+  "framework": null,
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "SAMEORIGIN"
-        },
-        {
-          "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), geolocation=()"
-        }
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
       ]
+    },
+    {
+      "source": "/admin/(.*)",
+      "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ]
     }
   ],
   "redirects": [
-    {
-      "source": "/explorer",
-      "destination": "/classement",
-      "permanent": true
-    },
-    {
-      "source": "/pages/explorer",
-      "destination": "/classement",
-      "permanent": true
-    },
-    {
-      "source": "/pages/:page",
-      "destination": "/:page",
-      "permanent": true
-    },
-    {
-      "source": "/en",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/en/:path*",
-      "destination": "/",
-      "permanent": false
-    }
+    { "source": "/explorer", "destination": "/classement", "permanent": true },
+    { "source": "/pages/explorer", "destination": "/classement", "permanent": true },
+    { "source": "/pages/:page", "destination": "/:page", "permanent": true },
+    { "source": "/en", "destination": "/", "permanent": false },
+    { "source": "/en/:path*", "destination": "/", "permanent": false }
   ]
 }
