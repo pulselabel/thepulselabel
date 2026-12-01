@@ -55,6 +55,7 @@
             ${spec('Année', a.y)}
             ${spec('Constructeur', a.mf)}
           </dl>
+          ${a.op ? `<p class="op-tag op-${a.op}">${esc(D.operation[a.op])}</p>` : ''}
           ${a.d ? '<p class="draft-tag">Brouillon, visible uniquement en aperçu</p>' : ''}
         </div>
         ${score}

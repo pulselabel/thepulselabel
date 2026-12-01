@@ -85,6 +85,17 @@ collections:
           - { label: Record Breaker, value: record-breaker }
           - { label: Theme Master, value: theme-master }
           - { label: Elite Creator, value: elite-creator }
+      - label: Exploitation
+        name: operation
+        widget: select
+        default: en-service
+        options:
+          - { label: En service, value: en-service }
+          - { label: Fermée temporairement (rénovation, maintenance), value: fermee-temporairement }
+          - { label: Fermée définitivement, value: fermee-definitivement }
+          - { label: À venir, value: a-venir }
+        hint: "Une attraction fermée définitivement garde sa fiche et sa note, mais sort du classement et du Top."
+      - { label: Précision sur l’exploitation, name: operation_note, widget: string, required: false, hint: "Ex. « Réouverture prévue au printemps 2027 », « Fermée en 2024 »." }
       - { label: Testée par l’évaluateur, name: tested, widget: boolean, default: false, hint: "Cochez uniquement si vous avez fait l’attraction vous-même. Sinon, la fiche s’affiche « Pas encore testée », sans score." }
       - { label: Date de la visite (test), name: evaluated_on, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false, hint: "Obligatoire dès que l’attraction est testée." }
       - { label: Verdict en une phrase, name: verdict, widget: string, required: false, hint: "Affiché sous le titre et utilisé comme description pour Google (150 caractères environ)." }

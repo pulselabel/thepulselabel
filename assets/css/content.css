@@ -92,3 +92,6 @@
 }
 a.chip { display: inline-flex; align-items: center; text-decoration: none; }
 a.chip[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.op-tag { display: inline-block; margin: 0 0 12px; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 500; background: #FFE7C2; color: #6B3E00; }
+.op-tag.op-fermee-definitivement { background: #F6D4D4; color: #7A1E1E; }
+.op-tag.op-a-venir { background: #D6E6FB; color: #173E73; }

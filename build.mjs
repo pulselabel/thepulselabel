@@ -79,6 +79,9 @@ for (const a of attractions) {
   if (a.untested) { a.xp = null; a.provisional = false; a.criteriaComplete = false; }
   else if (!a.evaluated_on) warnings.push(`${a._file} : testée mais sans date de visite.`);
   if (a.published && a.xp == null && !a.untested) warnings.push(`${a._file} : publiée sans note.`);
+  a.operation = a.operation || 'en-service';
+  if (!CFG.operation[a.operation]) errors.push(`${a._file} : statut d’exploitation « ${a.operation} » inconnu.`);
+  a.closed = a.operation === 'fermee-definitivement';
   a.ti = a.xp == null ? null : tierIndex(a.xp);
   a.parkObj = parkBySlug[a.park] || { title: a.park, slug: a.park };
 }
@@ -100,17 +103,18 @@ const P = parks.filter(p => p.published !== false);
 const N = articles.filter(visible).sort((a, b) => new Date(b.date) - new Date(a.date));
 
 // Rang : par XP décroissants ; deux scores égaux partagent le même rang
-const ranked = A.filter(a => a.xp != null).sort((a, b) => b.xp - a.xp || a.title.localeCompare(b.title, 'fr'));
+const ranked = A.filter(a => a.xp != null && !a.closed).sort((a, b) => b.xp - a.xp || a.title.localeCompare(b.title, 'fr'));
 ranked.forEach((a, i) => { a.rank = i > 0 && ranked[i - 1].xp === a.xp ? ranked[i - 1].rank : i + 1; });
-const unrated = A.filter(a => a.xp == null).sort((a, b) => a.title.localeCompare(b.title, 'fr'));
+const unrated = A.filter(a => a.xp == null || a.closed).sort((a, b) => (b.closed && b.xp != null) - (a.closed && a.xp != null) || a.title.localeCompare(b.title, 'fr'));
 const ORDERED = [...ranked, ...unrated];
 
-const D = { scoreName: CFG.score_name, tiers: CFG.tiers, criteria: CFG.criteria.map(({ key, label }) => ({ key, label })), types: CFG.types, regions: CFG.regions, pageSize: CFG.page_size };
+const D = { operation: CFG.operation, scoreName: CFG.score_name, tiers: CFG.tiers, criteria: CFG.criteria.map(({ key, label }) => ({ key, label })), types: CFG.types, regions: CFG.regions, pageSize: CFG.page_size };
 const compact = a => {
   const p = a.parkObj;
   const o = { s: a.slug, n: a.title, p: p.title, ps: p.slug, c: p.city, co: p.country, r: p.region, t: a.type, m: a.model, mf: a.manufacturer, y: a.year || null, xp: a.xp, ti: a.ti, rk: a.rank || null };
   if (a.provisional) o.pv = 1;
   if (a.untested) o.ut = 1;
+  if (a.operation !== 'en-service') o.op = a.operation;
   if (a.criteriaComplete) o.sc = Object.fromEntries(CFG.criteria.map(c => [c.key, a.scores[c.key]]));
   if (a.evaluated_on) o.ev = a.evaluated_on;
   if (a.photo) o.ph = a.photo;
@@ -335,6 +339,7 @@ ${top.map(a => `  <li class="top-item"><a href="/attractions/${a.slug}"><span cl
       <dl>
         <div><dt>Rang</dt><dd>Position selon le ${CFG.score_name}. Deux scores égaux partagent le même rang.</dd></div>
         <div><dt>XP</dt><dd>Somme des points obtenus sur cinq critères : Sensations, Immersion, Technicité, Qualité globale et Impact. Le Tier (Legendary, Ultimate…) découle du total.</dd></div>
+        <div><dt>Fermée</dt><dd>Une attraction fermée définitivement garde sa fiche et sa note, mais sort du classement.</dd></div>
         <div><dt>Pas encore testée</dt><dd>Attraction que notre évaluateur n’a pas encore faite : elle a sa fiche, mais pas de score.</dd></div>
         <div><dt>Provisoire</dt><dd>Ancienne note sur 20 convertie en XP, en attendant la notation critère par critère.</dd></div>
         <div><dt>Filtres et tris</dt><dd>Filtrez par type, zone, pays, parc, constructeur ou Tier. Le tri par critère classe les attractions sur ce seul critère ; il ne change pas le rang.</dd></div>
@@ -362,6 +367,7 @@ ${top.map(a => `  <li class="top-item"><a href="/attractions/${a.slug}"><span cl
           ${sel('f-maker', 'Constructeur')}
           ${sel('f-tier', 'Tier')}
           ${sel('f-status', 'Statut')}
+          ${sel('f-op', 'Exploitation')}
           <div class="field sort">
             <label for="f-sort">Trier par</label>
             <select id="f-sort">
@@ -413,7 +419,7 @@ for (const a of A) {
         <div class="val">${fmtXP(a.xp)}<small> / ${fmtXP(CFG.xp_max)} XP</small></div>
         <div class="tier"><i aria-hidden="true"></i>Tier ${t.name}</div>
         <div class="meter" aria-hidden="true"><span style="width:${(a.xp / CFG.xp_max * 100).toFixed(1)}%"></span></div>
-        <p class="facts">Rang <b>${a.rank}</b> sur ${ranked.length} au <a href="/classement">classement</a>${a.evaluated_on ? ` · testée en ${monthYear(a.evaluated_on)}` : ''}</p>
+        <p class="facts">${a.closed ? 'Hors classement : attraction fermée' : `Rang <b>${a.rank}</b> sur ${ranked.length} au <a href="/classement">classement</a>`}${a.evaluated_on ? ` · testée en ${monthYear(a.evaluated_on)}` : ''}</p>
         ${a.provisional ? '<p class="prov">XP provisoires : ancienne note sur 20 convertie, en attendant la notation critère par critère.</p>' : ''}
       </div>`;
   const criteriaTable = a.criteriaComplete ? `<section class="sheet-sec" aria-labelledby="t-crit">
@@ -437,6 +443,7 @@ for (const a of A) {
   <header class="sheet-head">
     <p class="kicker">${esc(CFG.types[a.type] || '')} · <a href="/parcs/${p.slug}">${esc(p.title)}</a>, ${esc(p.country || '')}</p>
     <h1 class="h-page">${esc(a.title)}</h1>
+    ${a.operation !== 'en-service' ? `<p class="op-tag op-${a.operation}">${esc(CFG.operation[a.operation])}${a.operation_note ? ` · ${esc(a.operation_note)}` : ''}</p>` : ''}
     ${a.verdict ? `<p class="lead">${esc(a.verdict)}</p>` : ''}
   </header>
   <div class="sheet-grid">

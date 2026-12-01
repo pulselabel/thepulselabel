@@ -133,5 +133,11 @@
     "coulisses": "Fabrication, technique et métiers des parcs : comment les attractions sont conçues, construites et exploitées.",
     "guides-astuces": "Préparer sa visite : files d’attente, billets, saisons, conseils pratiques.",
     "parcs-de-demain": "Projets annoncés, chantiers en cours et tendances qui dessinent les parcs de demain."
+  },
+  "operation": {
+    "en-service": "En service",
+    "fermee-temporairement": "Fermée temporairement",
+    "fermee-definitivement": "Fermée définitivement",
+    "a-venir": "À venir"
   }
 }
