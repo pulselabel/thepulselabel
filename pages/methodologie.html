@@ -1,10 +1,10 @@
-<!--{"id":"methodologie","title":"La méthode : comment nous attribuons les XP","description":"Comment Pulse Label note les attractions sur 10 000 XP : cinq critères, un barème publié, six Tiers et trois badges.","css":["methode"],"js":[],"crumb":"Méthode","path":"methodologie"}-->
+<!--{"id":"methodologie","title":"La méthode : comment nous attribuons les XP","description":"Comment {{site}} note les attractions sur 10 000 XP : cinq critères, un barème publié, six Tiers et trois badges.","css":["methode"],"js":[],"crumb":"Méthode","path":"methodologie"}-->
 <main id="contenu" class="wrap">
 
   <!-- En-tête -->
   <section class="m-head">
     <h1 class="h-page">Comment nous notons les attractions</h1>
-    <p class="lead">Le Pulse Score Attraction est l’avis de Pulse Label sur une attraction, exprimé en XP, de 0 à 10 000. Il repose sur l’appréciation d’un évaluateur, encadrée par une grille publique et appliquée de la même façon à chaque attraction.</p>
+    <p class="lead">Le {{score}} est l’avis de {{site}} sur une attraction, exprimé en XP, de 0 à 10 000. Il repose sur l’appréciation d’un évaluateur, encadrée par une grille publique et appliquée de la même façon à chaque attraction.</p>
     <nav class="m-toc" aria-label="Sur cette page">
       <a href="#principe">Le principe</a>
       <a href="#criteres">Les critères</a>
@@ -22,16 +22,16 @@
     <p class="lead">Une même méthode pour toutes les attractions permet de les comparer. Elle ne fait pas disparaître le jugement : elle le rend explicable.</p>
     <div class="isnot">
       <div>
-        <h3>Le Pulse Score Attraction est</h3>
+        <h3>Le {{score}} est</h3>
         <ul>
-          <li>l’opinion de Pulse Label, argumentée critère par critère ;</li>
+          <li>l’opinion de {{site}}, argumentée critère par critère ;</li>
           <li>établi à une date donnée, et révisable si l’attraction évolue ;</li>
           <li>calculé avec le même barème, quel que soit le parc ou le pays ;</li>
           <li>indépendant : aucun parc ne peut acheter une note ou un rang.</li>
         </ul>
       </div>
       <div class="no">
-        <h3>Le Pulse Score Attraction n’est pas</h3>
+        <h3>Le {{score}} n’est pas</h3>
         <ul>
           <li>une norme ni une certification au sens réglementaire ;</li>
           <li>une évaluation de la sécurité ou de la conformité d’une attraction ;</li>
@@ -54,7 +54,7 @@
     <h2 class="h-sec" id="t-bareme">Le barème</h2>
     <p class="lead">L’évaluateur note chaque critère de 0 à 20, au demi-point près. La note donne la part des points obtenus sur ce critère.</p>
     <div class="formula">
-      <code>XP d’un critère = note sur 20 ÷ 20 × points du critère<br>Pulse Score Attraction = somme des XP des cinq critères</code>
+      <code>XP d’un critère = note sur 20 ÷ 20 × points du critère<br>{{score}} = somme des XP des cinq critères</code>
       <p>Le total est arrondi à {{xp_round}} XP près. Une attraction parfaite sur tous les critères atteindrait 10 000 XP.</p>
       <p class="example"><b>Exemple :</b> Sensations 19/20 (2 375 XP), Immersion 17/20 (2 125 XP), Technicité 18/20 (1 800 XP), Qualité globale 16/20 (1 200 XP), Impact 18/20 (1 350 XP). Total : 8 850 XP, soit le Tier Ultimate.</p>
       <p><b>Pourquoi des XP plutôt qu’une note sur 20 ?</b> Une échelle plus fine départage des attractions très proches, et chaque critère pèse visiblement ce qu’il vaut. Ici, les XP ne s’accumulent pas avec le temps ni avec les visites : c’est un score fixe, révisé seulement lors d’une nouvelle évaluation.</p>
@@ -65,7 +65,7 @@
   <!-- Tiers -->
   <section class="m-sec" id="tiers" aria-labelledby="t-tiers">
     <h2 class="h-sec" id="t-tiers">Les six Tiers</h2>
-    <p class="lead">Le Tier découle directement du Pulse Score Attraction.</p>
+    <p class="lead">Le Tier découle directement du {{score}}.</p>
     {{tiers_list}}
   </section>
 
@@ -82,7 +82,7 @@
     <p class="lead">Les quatre étapes suivies pour chaque attraction.</p>
     <ol class="steps">
       <li><div><h3>Visite</h3><p>L’évaluateur fait l’attraction en conditions normales d’exploitation, comme un visiteur. Lorsque c’est possible, il la refait plusieurs fois, à des moments différents.</p></div></li>
-      <li><div><h3>Notation des critères</h3><p>Chaque critère est noté de 0 à 20 sur la grille Pulse, sans s’appuyer sur les notes d’autres sites.</p></div></li>
+      <li><div><h3>Notation des critères</h3><p>Chaque critère est noté de 0 à 20 sur la {{grid}}, sans s’appuyer sur les notes d’autres sites.</p></div></li>
       <li><div><h3>Calcul</h3><p>Le barème convertit les notes en XP, le total donne le Tier, et les badges éventuels sont attribués.</p></div></li>
       <li><div><h3>Publication</h3><p>La note est publiée avec sa date d’évaluation. Elle est revue si l’attraction change de façon importante, et en principe chaque année.</p></div></li>
     </ol>
@@ -99,7 +99,7 @@
       <div><h3>Corrections</h3><p>Une erreur sur une fiche (modèle, année, constructeur) ? <a class="link" href="/contact?sujet=correction">Signalez-la</a> : elle est corrigée dès vérification.</p></div>
     </div>
     <div class="notice" style="margin-top:32px">
-      <p><strong>À lire avant d’utiliser une note.</strong> Le Pulse Score Attraction exprime l’opinion de Pulse Label à la date indiquée. Il ne constitue ni une certification, ni une évaluation de la sécurité, ni une garantie de qualité. L’expérience de chaque visiteur peut différer, selon l’affluence, la météo ou l’état de l’attraction le jour de sa visite.</p>
+      <p><strong>À lire avant d’utiliser une note.</strong> Le {{score}} exprime l’opinion de {{site}} à la date indiquée. Il ne constitue ni une certification, ni une évaluation de la sécurité, ni une garantie de qualité. L’expérience de chaque visiteur peut différer, selon l’affluence, la météo ou l’état de l’attraction le jour de sa visite.</p>
       <p>Les noms de parcs, d’attractions et de constructeurs appartiennent à leurs propriétaires et sont cités pour identifier les attractions évaluées. Toute personne mise en cause par une publication peut exercer son droit de réponse depuis la <a href="/contact?sujet=reponse">page Contact</a>. Les conditions complètes figurent dans la <a href="/charte">charte juridique</a>.</p>
     </div>
   </section>

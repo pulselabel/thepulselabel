@@ -100,7 +100,7 @@ ranked.forEach((a, i) => { a.rank = i > 0 && ranked[i - 1].xp === a.xp ? ranked[
 const unrated = A.filter(a => a.xp == null).sort((a, b) => a.title.localeCompare(b.title, 'fr'));
 const ORDERED = [...ranked, ...unrated];
 
-const D = { tiers: CFG.tiers, criteria: CFG.criteria.map(({ key, label }) => ({ key, label })), types: CFG.types, regions: CFG.regions, pageSize: CFG.page_size };
+const D = { scoreName: CFG.score_name, tiers: CFG.tiers, criteria: CFG.criteria.map(({ key, label }) => ({ key, label })), types: CFG.types, regions: CFG.regions, pageSize: CFG.page_size };
 const compact = a => {
   const p = a.parkObj;
   const o = { s: a.slug, n: a.title, p: p.title, ps: p.slug, c: p.city, co: p.country, r: p.region, t: a.type, m: a.model, mf: a.manufacturer, y: a.year || null, xp: a.xp, ti: a.ti, rk: a.rank || null };
@@ -144,7 +144,7 @@ function layout({ id = '', title, description = CFG.description, urlPath, css = 
   const crumbLD = crumbs.length ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ name: 'Accueil', href: '/' }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, ...(c.href ? { item: SITE + (c.href === '/' ? '/' : c.href) } : {}) })) }] : [];
   const ld = [...crumbLD, ...jsonld];
   return `<!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-site="${esc(CFG.name)}">
 <head>
 <meta charset="UTF-8">
 <script>document.documentElement.classList.add('js')</script>
@@ -264,7 +264,7 @@ ${top.map(a => `  <li class="top-item"><a href="/attractions/${a.slug}"><span cl
     <div class="wrap hero-inner">
       <p class="hero-kicker">${esc(CFG.name)}, la note des attractions</p>
       <h1 class="hero-title">${esc(CFG.tagline)}</h1>
-      <p class="lead">${esc(CFG.name)} note les attractions des parcs à thème du monde entier sur une même échelle de 0 à 10 000 XP : le Pulse Score Attraction. Montagnes russes, dark rides, simulateurs ou spectacles, toutes sont évaluées avec la même grille, pour être comparées d’un parc et d’un continent à l’autre.</p>
+      <p class="lead">${esc(CFG.name)} note les attractions des parcs à thème du monde entier sur une même échelle de 0 à 10 000 XP : le ${CFG.score_name}. Montagnes russes, dark rides, simulateurs ou spectacles, toutes sont évaluées avec la même grille, pour être comparées d’un parc et d’un continent à l’autre.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="/classement">Voir le classement</a>
         <a class="btn btn-outline" href="/methodologie">Comment nous notons</a>
@@ -273,7 +273,7 @@ ${top.map(a => `  <li class="top-item"><a href="/attractions/${a.slug}"><span cl
   </section>
 
   <section class="wrap brief" aria-label="En bref">
-    <div><h2>10 000 XP au maximum</h2><p>Cinq critères notés séparément, dont les points s’additionnent pour donner le Pulse Score Attraction.</p></div>
+    <div><h2>10 000 XP au maximum</h2><p>Cinq critères notés séparément, dont les points s’additionnent pour donner le ${CFG.score_name}.</p></div>
     <div><h2>Six Tiers</h2><p>De Dead Zone à Legendary, le Tier situe une attraction en un coup d’œil.</p></div>
     <div><h2>Une méthode publiée</h2><p>Critères, barème et règles sont expliqués en détail sur la page Méthode.</p></div>
   </section>
@@ -308,7 +308,7 @@ ${top.map(a => `  <li class="top-item"><a href="/attractions/${a.slug}"><span cl
 </main>`;
   write('/', layout({
     id: 'accueil', urlPath: '/', title: `${CFG.name} — ${CFG.tagline}`,
-    description: `${CFG.name} note chaque attraction de parc à thème avec un Pulse Score Attraction sur 10 000 XP. Découvrez le ${CFG.top_label}, le classement mondial et nos articles.`,
+    description: `${CFG.name} note chaque attraction de parc à thème avec un ${CFG.score_name} sur 10 000 XP. Découvrez le ${CFG.top_label}, le classement mondial et nos articles.`,
     css: ['home', 'content'], body,
     jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', url: SITE + '/', name: CFG.name, inLanguage: 'fr-FR', description: CFG.description }],
   }));
@@ -323,11 +323,11 @@ ${top.map(a => `  <li class="top-item"><a href="/attractions/${a.slug}"><span cl
   const body = `<main id="contenu">
   <section class="wrap rk-head">
     <h1 class="h-page">Classement mondial des attractions</h1>
-    <p class="lead">Chaque attraction reçoit un Pulse Score Attraction, de 0 à 10 000 XP, établi par notre évaluateur selon une <a href="/methodologie">méthode publiée</a>.</p>
+    <p class="lead">Chaque attraction reçoit un ${CFG.score_name}, de 0 à 10 000 XP, établi par notre évaluateur selon une <a href="/methodologie">méthode publiée</a>.</p>
     <details class="guide">
       <summary>Comment lire ce classement</summary>
       <dl>
-        <div><dt>Rang</dt><dd>Position selon le Pulse Score Attraction. Deux scores égaux partagent le même rang.</dd></div>
+        <div><dt>Rang</dt><dd>Position selon le ${CFG.score_name}. Deux scores égaux partagent le même rang.</dd></div>
         <div><dt>XP</dt><dd>Somme des points obtenus sur cinq critères : Sensations, Immersion, Technicité, Qualité globale et Impact. Le Tier (Legendary, Ultimate…) découle du total.</dd></div>
         <div><dt>Provisoire</dt><dd>Ancienne note sur 20 convertie en XP, en attendant la notation critère par critère.</dd></div>
         <div><dt>Filtres et tris</dt><dd>Filtrez par type, zone, pays, parc, constructeur ou Tier. Le tri par critère classe les attractions sur ce seul critère ; il ne change pas le rang.</dd></div>
@@ -357,7 +357,7 @@ ${top.map(a => `  <li class="top-item"><a href="/attractions/${a.slug}"><span cl
           <div class="field sort">
             <label for="f-sort">Trier par</label>
             <select id="f-sort">
-              <option value="xp">Pulse Score (XP)</option>
+              <option value="xp">${CFG.score_short} (XP)</option>
               ${CFG.criteria.map(c => `<option value="${c.key}">${c.label}</option>`).join('\n              ')}
               <option value="recent">Plus récentes</option>
               <option value="name">Nom (A à Z)</option>
@@ -382,7 +382,7 @@ ${top.map(a => `  <li class="top-item"><a href="/attractions/${a.slug}"><span cl
 <script type="application/json" id="rk-data">${json({ ...D, items })}</script>`;
   write('/classement', layout({
     id: 'classement', urlPath: '/classement', title: 'Classement mondial des attractions',
-    description: `Classement mondial des attractions par ${CFG.name} : Pulse Score Attraction en XP, Tiers, filtres par type, zone, pays, parc et constructeur.`,
+    description: `Classement mondial des attractions par ${CFG.name} : ${CFG.score_name} en XP, Tiers, filtres par type, zone, pays, parc et constructeur.`,
     css: ['classement'], js: items.length ? ['card', 'classement'] : [], body, crumbs: [{ name: 'Classement' }],
   }));
 }
@@ -397,9 +397,9 @@ for (const a of A) {
     .sort((x, y) => Math.abs(x.xp - a.xp) - Math.abs(y.xp - a.xp)).slice(0, 4).sort((x, y) => y.xp - x.xp);
   const related = N.filter(n => (n.attractions || []).includes(a.slug));
   const scorePanel = a.xp == null
-    ? `<div class="sheet-score none"><div class="lbl">Pulse Score Attraction</div><div class="val">À évaluer</div><p>Cette attraction n’a pas encore été notée.</p></div>`
+    ? `<div class="sheet-score none"><div class="lbl">${CFG.score_name}</div><div class="val">À évaluer</div><p>Cette attraction n’a pas encore été notée.</p></div>`
     : `<div class="sheet-score" style="--lv:var(${t.var})">
-        <div class="lbl">Pulse Score Attraction</div>
+        <div class="lbl">${CFG.score_name}</div>
         <div class="val">${fmtXP(a.xp)}<small> / ${fmtXP(CFG.xp_max)} XP</small></div>
         <div class="tier"><i aria-hidden="true"></i>Tier ${t.name}</div>
         <div class="meter" aria-hidden="true"><span style="width:${(a.xp / CFG.xp_max * 100).toFixed(1)}%"></span></div>
@@ -455,7 +455,7 @@ for (const a of A) {
   ${sameParc.length ? `<section class="sheet-sec wide"><h2>Dans le même parc</h2>${miniList(sameParc)}</section>` : ''}
   ${related.length ? `<section class="sheet-sec wide"><h2>Articles liés</h2><ul class="post-grid">${related.map(articleCard).join('')}</ul></section>` : ''}
 </main>`;
-  const desc = a.verdict || `${a.title} (${p.title}, ${p.country}) : ${a.xp != null ? `Pulse Score Attraction de ${fmtXP(a.xp)} XP, Tier ${t.name}` : 'fiche'}, selon ${CFG.name}. Type, modèle, constructeur et détail de la note.`;
+  const desc = a.verdict || `${a.title} (${p.title}, ${p.country}) : ${a.xp != null ? `${CFG.score_name} de ${fmtXP(a.xp)} XP, Tier ${t.name}` : 'fiche'}, selon ${CFG.name}. Type, modèle, constructeur et détail de la note.`;
   write(`/attractions/${a.slug}`, layout({
     id: 'classement', urlPath: `/attractions/${a.slug}`, title: `${a.title} (${p.title})`, description: desc,
     css: ['sheet', 'content'], body, noindex: !a.published, image: a.photo || undefined, ogType: 'article',
@@ -487,7 +487,7 @@ for (const a of A) {
   <section class="sheet-sec wide"><h2>Attractions notées</h2>${miniList(list)}</section>
   ${related.length ? `<section class="sheet-sec wide"><h2>Articles</h2><ul class="post-grid">${related.map(articleCard).join('')}</ul></section>` : ''}
 </main>`;
-    write(`/parcs/${p.slug}`, layout({ id: 'parcs', urlPath: `/parcs/${p.slug}`, title: `${p.title} : attractions notées`, description: `${p.title} (${[p.city, p.country].filter(Boolean).join(', ')}) : les attractions du parc et leur Pulse Score Attraction en XP, selon ${CFG.name}.`, css: ['content'], body, crumbs: [{ name: 'Parcs', href: '/parcs' }, { name: p.title }], noindex: !list.some(a => a.published) }), { sitemap: list.some(a => a.published) });
+    write(`/parcs/${p.slug}`, layout({ id: 'parcs', urlPath: `/parcs/${p.slug}`, title: `${p.title} : attractions notées`, description: `${p.title} (${[p.city, p.country].filter(Boolean).join(', ')}) : les attractions du parc et leur ${CFG.score_name} en XP, selon ${CFG.name}.`, css: ['content'], body, crumbs: [{ name: 'Parcs', href: '/parcs' }, { name: p.title }], noindex: !list.some(a => a.published) }), { sitemap: list.some(a => a.published) });
   }
 }
 
@@ -536,6 +536,11 @@ ${pub.map(p => `<item><title>${esc(p.title)}</title><link>${SITE}/articles/${p.s
 }
 
 /* ── Pages fixes (pages/*.html) ─────────────────────────────────────────── */
+// Noms remplacés partout : {{site}}, {{score}}, {{grid}}, {{email}}, {{domain}}, {{instagram}}, {{instagram_url}}
+const brand = s => s
+  .replaceAll('{{site}}', CFG.name).replaceAll('{{score}}', CFG.score_name).replaceAll('{{grid}}', CFG.grid_name)
+  .replaceAll('{{email}}', CFG.contact).replaceAll('{{domain}}', new URL(SITE).hostname)
+  .replaceAll('{{instagram_url}}', CFG.instagram.url).replaceAll('{{instagram}}', CFG.instagram.handle);
 const criteriaTable = `<div class="table-wrap"><table class="m-table">
 <thead><tr><th scope="col">Critère</th><th scope="col">Ce que nous regardons</th><th scope="col" class="w">Points</th></tr></thead>
 <tbody>
@@ -544,7 +549,7 @@ ${CFG.criteria.map(c => `<tr><td>${c.label}</td><td>${esc(c.desc)}</td><td class
 </tbody></table></div>`;
 const badgesHTML = `<div class="badges">${Object.values(CFG.badges).map(b => `<article class="badge"><h3>${b.label}</h3><p>${esc(b.desc)}</p></article>`).join('')}</div>`;
 for (const f of fs.readdirSync(path.join(ROOT, 'pages')).filter(f => f.endsWith('.html'))) {
-  const raw = fs.readFileSync(path.join(ROOT, 'pages', f), 'utf8');
+  const raw = brand(fs.readFileSync(path.join(ROOT, 'pages', f), 'utf8'));
   const m = raw.match(/^<!--(\{[\s\S]*?\})-->\n?/);
   if (!m) { console.error(`pages/${f} : en-tête JSON manquant.`); process.exit(1); }
   const meta = JSON.parse(m[1]);

@@ -6,6 +6,7 @@
    Le sujet peut être pré-choisi par l'URL : contact.html?sujet=attraction
    ========================================================================== */
 (function () {
+  const SITE = document.documentElement.dataset.site || 'Site';
   const cfg = window.PULSE_CONFIG || {};
   const TO = cfg.CONTACT_EMAIL || 'contact@thepulselabel.com';
   const $ = id => document.getElementById(id);
@@ -76,7 +77,7 @@
 
   function openMailClient() {
     const body = `${f.message.value.trim()}\n\n— ${f.name.value.trim()} (${f.email.value.trim()})`;
-    location.href = `mailto:${TO}?subject=${encodeURIComponent('[Pulse Label] ' + subjectLabel())}&body=${encodeURIComponent(body)}`;
+    location.href = `mailto:${TO}?subject=${encodeURIComponent('[' + SITE + '] ' + subjectLabel())}&body=${encodeURIComponent(body)}`;
   }
 
   form.addEventListener('submit', async e => {
@@ -98,8 +99,8 @@
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           access_key: cfg.WEB3FORMS_ACCESS_KEY,
-          subject: '[Pulse Label] ' + subjectLabel(),
-          from_name: 'Site Pulse Label',
+          subject: '[' + SITE + '] ' + subjectLabel(),
+          from_name: 'Site ' + SITE,
           name: f.name.value.trim(),
           email: f.email.value.trim(),
           replyto: f.email.value.trim(),

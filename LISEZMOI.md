@@ -66,12 +66,27 @@ la remplacer par `main`**, sinon vos modifications n'iront pas sur le site publi
 Web3Forms : renseigner `WEB3FORMS_ACCESS_KEY` dans `assets/js/config.js` (clé publique).
 Sans clé, le bouton ouvre la messagerie du visiteur avec un message pré-rempli.
 
-## Changer de nom de domaine
+## Changer de nom (site, score, domaine)
 
-1. `site.config.json` : `url` (et `name` si le nom change).
-2. `admin/config.yml` : `site_url` et `display_url`.
-3. Vercel > Settings > Domains : ajouter le domaine, garder l'ancien en redirection 301.
-4. Textes des pages `pages/mentions-legales.html` et `pages/charte.html` qui citent le domaine.
+Tout se règle dans `site.config.json` :
+
+| Clé | Rôle | Valeur actuelle |
+|---|---|---|
+| `name` | nom du site | Pulse Label |
+| `score_name` | nom complet du score | Pulse Score Attraction |
+| `score_short` | nom court (menu de tri) | Pulse Score |
+| `grid_name` | nom de la grille (page Méthode) | grille Pulse |
+| `url` | adresse du site (liens, plan du site, partage) | https://thepulselabel.com |
+| `contact` | e-mail de contact | contact@thepulselabel.com |
+| `instagram` | compte Instagram | @thepulsescore |
+
+Les pages fixes (`pages/*.html`) utilisent des repères remplacés à la construction :
+`{{site}}`, `{{score}}`, `{{grid}}`, `{{email}}`, `{{domain}}`, `{{instagram}}`, `{{instagram_url}}`.
+Gardez-les si vous modifiez ces pages.
+
+Ne changent pas automatiquement : les articles déjà écrits, le logo (`assets/img/`), le titre de
+`admin/index.html`, `site_url` et `display_url` dans `admin/config.yml`. Côté Vercel : ajouter le
+nouveau domaine (Settings > Domains) et garder l'ancien en redirection 301.
 
 ## Règles de vocabulaire (protection juridique)
 

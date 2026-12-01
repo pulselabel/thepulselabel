@@ -1,5 +1,8 @@
 {
   "name": "Pulse Label",
+  "score_name": "Pulse Score Attraction",
+  "score_short": "Pulse Score",
+  "grid_name": "grille Pulse",
   "url": "https://thepulselabel.com",
   "tagline": "Every attraction has a score.",
   "description": "Notes et avis indépendants sur les attractions des parcs à thème du monde entier, exprimés en XP sur 10 000.",
