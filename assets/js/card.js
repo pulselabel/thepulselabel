@@ -31,12 +31,12 @@
       `<li><span>${esc(c.label)}</span><i style="--w:${Math.round((a.sc[c.key] / 20) * 100)}%"></i></li>`).join('')}</ul>` : '';
     const img = a.ph || placeholder(type + ', photo à venir');
     const score = a.xp == null
-      ? `<div class="score none"><div class="lbl">${esc(D.scoreName)}</div><div class="val">À évaluer</div></div>`
+      ? `<div class="score none"><div class="lbl">${esc(D.scoreName)}</div><div class="val">${a.ut ? 'Pas encore testée' : 'À évaluer'}</div></div>`
       : `<div class="score" style="--lv:var(${tier.var})">
           <div class="lbl">${esc(D.scoreName)}</div>
           <div class="val">${xp(a.xp)}<small> XP</small></div>
           <div class="sub"><i aria-hidden="true"></i>Tier ${esc(tier.name)}${a.pv ? ' · <em>provisoire</em>' : ''}</div>
-          ${a.ev ? `<div class="date">Évaluée en ${esc(monthYear(a.ev))}</div>` : ''}
+          ${a.ev ? `<div class="date">Testée en ${esc(monthYear(a.ev))}</div>` : ''}
           ${bars}
         </div>`;
     return `

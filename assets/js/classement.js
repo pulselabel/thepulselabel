@@ -23,8 +23,9 @@
     { k: 'park', url: 'parc', prop: 'ps', el: '#f-park', all: 'Tous les parcs', label: v => (ALL.find(a => a.ps === v) || {}).p || v },
     { k: 'maker', url: 'constructeur', prop: 'mf', el: '#f-maker', all: 'Tous les constructeurs' },
     { k: 'tier', url: 'tier', prop: 'tn', el: '#f-tier', all: 'Tous les Tiers' },
+    { k: 'status', url: 'statut', prop: 'st', el: '#f-status', all: 'Toutes' },
   ];
-  ALL.forEach(a => { a.tn = a.ti != null ? D.tiers[a.ti].name : ''; });
+  ALL.forEach(a => { a.tn = a.ti != null ? D.tiers[a.ti].name : ''; a.st = a.ut ? 'Pas encore testées' : 'Testées'; });
 
   const params = new URLSearchParams(location.search);
   const state = { q: params.get('q') || '', type: params.get('type') || 'all', sort: params.get('tri') || 'xp', limit: PAGE };

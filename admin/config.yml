@@ -85,7 +85,8 @@ collections:
           - { label: Record Breaker, value: record-breaker }
           - { label: Theme Master, value: theme-master }
           - { label: Elite Creator, value: elite-creator }
-      - { label: Date d’évaluation, name: evaluated_on, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false }
+      - { label: Testée par l’évaluateur, name: tested, widget: boolean, default: false, hint: "Cochez uniquement si vous avez fait l’attraction vous-même. Sinon, la fiche s’affiche « Pas encore testée », sans score." }
+      - { label: Date de la visite (test), name: evaluated_on, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false, hint: "Obligatoire dès que l’attraction est testée." }
       - { label: Verdict en une phrase, name: verdict, widget: string, required: false, hint: "Affiché sous le titre et utilisé comme description pour Google (150 caractères environ)." }
       - { label: On a aimé, name: likes, widget: list, required: false, field: { label: Point fort, name: item, widget: string } }
       - { label: On a moins aimé, name: dislikes, widget: list, required: false, field: { label: Point faible, name: item, widget: string } }

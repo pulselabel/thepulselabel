@@ -74,7 +74,11 @@ for (const a of attractions) {
   } else {
     a.xp = null;
   }
-  if (a.published && a.xp == null) warnings.push(`${a._file} : publiée sans note.`);
+  // Règle éditoriale : on ne note que ce que l'évaluateur a fait lui-même
+  a.untested = a.tested !== true;
+  if (a.untested) { a.xp = null; a.provisional = false; a.criteriaComplete = false; }
+  else if (!a.evaluated_on) warnings.push(`${a._file} : testée mais sans date de visite.`);
+  if (a.published && a.xp == null && !a.untested) warnings.push(`${a._file} : publiée sans note.`);
   a.ti = a.xp == null ? null : tierIndex(a.xp);
   a.parkObj = parkBySlug[a.park] || { title: a.park, slug: a.park };
 }
@@ -105,6 +109,7 @@ const compact = a => {
   const p = a.parkObj;
   const o = { s: a.slug, n: a.title, p: p.title, ps: p.slug, c: p.city, co: p.country, r: p.region, t: a.type, m: a.model, mf: a.manufacturer, y: a.year || null, xp: a.xp, ti: a.ti, rk: a.rank || null };
   if (a.provisional) o.pv = 1;
+  if (a.untested) o.ut = 1;
   if (a.criteriaComplete) o.sc = Object.fromEntries(CFG.criteria.map(c => [c.key, a.scores[c.key]]));
   if (a.evaluated_on) o.ev = a.evaluated_on;
   if (a.photo) o.ph = a.photo;
@@ -323,17 +328,18 @@ ${top.map(a => `  <li class="top-item"><a href="/attractions/${a.slug}"><span cl
   const body = `<main id="contenu">
   <section class="wrap rk-head">
     <h1 class="h-page">Classement mondial des attractions</h1>
-    <p class="lead">Chaque attraction reçoit un ${CFG.score_name}, de 0 à 10 000 XP, établi par notre évaluateur selon une <a href="/methodologie">méthode publiée</a>.</p>
+    <p class="lead">Chaque attraction reçoit un ${CFG.score_name}, de 0 à 10 000 XP, établi selon une <a href="/methodologie">méthode publiée</a>. Seules les attractions testées par notre évaluateur sont notées.</p>
     <details class="guide">
       <summary>Comment lire ce classement</summary>
       <dl>
         <div><dt>Rang</dt><dd>Position selon le ${CFG.score_name}. Deux scores égaux partagent le même rang.</dd></div>
         <div><dt>XP</dt><dd>Somme des points obtenus sur cinq critères : Sensations, Immersion, Technicité, Qualité globale et Impact. Le Tier (Legendary, Ultimate…) découle du total.</dd></div>
+        <div><dt>Pas encore testée</dt><dd>Attraction que notre évaluateur n’a pas encore faite : elle a sa fiche, mais pas de score.</dd></div>
         <div><dt>Provisoire</dt><dd>Ancienne note sur 20 convertie en XP, en attendant la notation critère par critère.</dd></div>
         <div><dt>Filtres et tris</dt><dd>Filtrez par type, zone, pays, parc, constructeur ou Tier. Le tri par critère classe les attractions sur ce seul critère ; il ne change pas le rang.</dd></div>
       </dl>
     </details>
-    <div class="rk-stats"><span><b>${ranked.length}</b> attractions notées</span><span><b>${parksN}</b> parcs</span><span><b>${countries}</b> pays</span></div>
+    <div class="rk-stats"><span><b>${ranked.length}</b> ${ranked.length > 1 ? 'attractions testées et notées' : 'attraction testée et notée'}</span><span><b>${parksN}</b> parcs</span><span><b>${countries}</b> pays</span></div>
   </section>
 
   <div class="rk-tools" hidden>
@@ -354,6 +360,7 @@ ${top.map(a => `  <li class="top-item"><a href="/attractions/${a.slug}"><span cl
           ${sel('f-park', 'Parc')}
           ${sel('f-maker', 'Constructeur')}
           ${sel('f-tier', 'Tier')}
+          ${sel('f-status', 'Statut')}
           <div class="field sort">
             <label for="f-sort">Trier par</label>
             <select id="f-sort">
@@ -397,13 +404,15 @@ for (const a of A) {
     .sort((x, y) => Math.abs(x.xp - a.xp) - Math.abs(y.xp - a.xp)).slice(0, 4).sort((x, y) => y.xp - x.xp);
   const related = N.filter(n => (n.attractions || []).includes(a.slug));
   const scorePanel = a.xp == null
-    ? `<div class="sheet-score none"><div class="lbl">${CFG.score_name}</div><div class="val">À évaluer</div><p>Cette attraction n’a pas encore été notée.</p></div>`
+    ? (a.untested
+      ? `<div class="sheet-score none"><div class="lbl">${CFG.score_name}</div><div class="val">Pas encore testée</div><p>Nous ne notons que les attractions que notre évaluateur a faites lui-même. Celle-ci n’a pas encore de score. <a href="/methodologie#processus">Notre règle</a></p></div>`
+      : `<div class="sheet-score none"><div class="lbl">${CFG.score_name}</div><div class="val">À évaluer</div><p>Cette attraction a été testée, sa note n’est pas encore publiée.</p></div>`)
     : `<div class="sheet-score" style="--lv:var(${t.var})">
         <div class="lbl">${CFG.score_name}</div>
         <div class="val">${fmtXP(a.xp)}<small> / ${fmtXP(CFG.xp_max)} XP</small></div>
         <div class="tier"><i aria-hidden="true"></i>Tier ${t.name}</div>
         <div class="meter" aria-hidden="true"><span style="width:${(a.xp / CFG.xp_max * 100).toFixed(1)}%"></span></div>
-        <p class="facts">Rang <b>${a.rank}</b> sur ${ranked.length} au <a href="/classement">classement</a>${a.evaluated_on ? ` · évaluée en ${monthYear(a.evaluated_on)}` : ''}</p>
+        <p class="facts">Rang <b>${a.rank}</b> sur ${ranked.length} au <a href="/classement">classement</a>${a.evaluated_on ? ` · testée en ${monthYear(a.evaluated_on)}` : ''}</p>
         ${a.provisional ? '<p class="prov">XP provisoires : ancienne note sur 20 convertie, en attendant la notation critère par critère.</p>' : ''}
       </div>`;
   const criteriaTable = a.criteriaComplete ? `<section class="sheet-sec" aria-labelledby="t-crit">
