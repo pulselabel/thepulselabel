@@ -82,6 +82,8 @@ for (const a of attractions) {
   a.operation = a.operation || 'en-service';
   if (!CFG.operation[a.operation]) errors.push(`${a._file} : statut d’exploitation « ${a.operation} » inconnu.`);
   a.closed = a.operation === 'fermee-definitivement';
+  // Fermée et jamais testée : rien à dire au lecteur, la fiche n'est jamais publiée
+  if (a.closed && a.untested && a.published) { a.published = false; warnings.push(`${a._file} : fermée et non testée, fiche non publiée.`); }
   a.ti = a.xp == null ? null : tierIndex(a.xp);
   a.parkObj = parkBySlug[a.park] || { title: a.park, slug: a.park };
 }
@@ -99,6 +101,9 @@ if (errors.length) {
 /* ── Sélection et classement ────────────────────────────────────────────── */
 const visible = x => x.published || DRAFTS;
 const A = attractions.filter(visible);
+for (const a of attractions) {
+  if (a.replaced_by && !attractions.some(x => x.slug === a.replaced_by)) errors.push(`${a._file} : « Remplacée par » vise une attraction inconnue (${a.replaced_by}).`);
+}
 const P = parks.filter(p => p.published !== false);
 const N = articles.filter(visible).sort((a, b) => new Date(b.date) - new Date(a.date));
 
@@ -444,6 +449,15 @@ for (const a of A) {
     <p class="kicker">${esc(CFG.types[a.type] || '')} · <a href="/parcs/${p.slug}">${esc(p.title)}</a>, ${esc(p.country || '')}</p>
     <h1 class="h-page">${esc(a.title)}</h1>
     ${a.operation !== 'en-service' ? `<p class="op-tag op-${a.operation}">${esc(CFG.operation[a.operation])}${a.operation_note ? ` · ${esc(a.operation_note)}` : ''}</p>` : ''}
+    ${(() => {
+      const next = a.replaced_by && A.find(x => x.slug === a.replaced_by);
+      const prev = A.filter(x => x.replaced_by === a.slug);
+      const out = [];
+      if (next) out.push(`Remplacée par <a href="/attractions/${next.slug}">${esc(next.title)}</a>${next.operation === 'a-venir' && next.operation_note ? ` (${esc(next.operation_note)})` : ''}`);
+      else if (a.replaced_by_note) out.push(`Remplacée par ${esc(a.replaced_by_note)}`);
+      if (prev.length) out.push(`Remplace ${prev.map(x => `<a href="/attractions/${x.slug}">${esc(x.title)}</a>`).join(', ')}`);
+      return out.length ? `<p class="lineage">${out.join(' · ')}</p>` : '';
+    })()}
     ${a.verdict ? `<p class="lead">${esc(a.verdict)}</p>` : ''}
   </header>
   <div class="sheet-grid">

@@ -94,8 +94,10 @@ collections:
           - { label: Fermée temporairement (rénovation, maintenance), value: fermee-temporairement }
           - { label: Fermée définitivement, value: fermee-definitivement }
           - { label: À venir, value: a-venir }
-        hint: "Une attraction fermée définitivement garde sa fiche et sa note, mais sort du classement et du Top."
+        hint: "Une attraction fermée définitivement garde sa fiche et sa note, mais sort du classement et du Top. Fermée et jamais testée : la fiche n’est pas publiée."
       - { label: Précision sur l’exploitation, name: operation_note, widget: string, required: false, hint: "Ex. « Réouverture prévue au printemps 2027 », « Fermée en 2024 »." }
+      - { label: Remplacée par (fiche), name: replaced_by, widget: relation, collection: attractions, value_field: "{{slug}}", search_fields: [title], display_fields: [title], required: false, hint: "Si l’attraction a été remplacée et que la nouvelle a sa fiche. Le lien s’affiche dans les deux sens." }
+      - { label: Remplacée par (texte), name: replaced_by_note, widget: string, required: false, hint: "Si la remplaçante n’a pas encore de fiche. Ex. « Indiana Jones (ouverture prévue en 2027) »." }
       - { label: Testée par l’évaluateur, name: tested, widget: boolean, default: false, hint: "Cochez uniquement si vous avez fait l’attraction vous-même. Sinon, la fiche s’affiche « Pas encore testée », sans score." }
       - { label: Date de la visite (test), name: evaluated_on, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false, hint: "Obligatoire dès que l’attraction est testée." }
       - { label: Verdict en une phrase, name: verdict, widget: string, required: false, hint: "Affiché sous le titre et utilisé comme description pour Google (150 caractères environ)." }
