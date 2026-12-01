@@ -86,6 +86,7 @@ for (const p of articles) {
   if (!p.title) errors.push(`${p._file} : le titre est vide.`);
   if (!p.date || isNaN(new Date(p.date))) errors.push(`${p._file} : date absente ou invalide.`);
   if (p.category && !CFG.categories[p.category]) errors.push(`${p._file} : rubrique « ${p.category} » inconnue.`);
+  if (CFG.categories[p.slug] || p.slug === 'rss') errors.push(`${p._file} : ce nom de fichier est réservé à une rubrique, choisissez-en un autre.`);
 }
 if (errors.length) {
   console.error('\nLe site n’a pas été construit. À corriger :\n- ' + errors.join('\n- ') + '\n');
@@ -134,7 +135,7 @@ const json = o => JSON.stringify(o).replace(/</g, '\\u003c');
 const NAV = [
   { id: 'accueil', href: '/', t: 'Accueil', d: `Le label et le ${CFG.top_label}` },
   { id: 'classement', href: '/classement', t: 'Classement', d: 'Toutes les attractions, à filtrer et à comparer', quick: true },
-  { id: 'articles', href: '/articles', t: 'Articles', d: 'Actualités, guides et dossiers', quick: true },
+  { id: 'articles', href: '/articles', t: CFG.section_name, d: Object.values(CFG.categories).join(', '), quick: true },
   { id: 'parcs', href: '/parcs', t: 'Parcs', d: 'Les parcs et leurs attractions notées' },
   { id: 'methodologie', href: '/methodologie', t: 'Méthode', d: 'Comment nous attribuons les XP', quick: true },
   { id: 'contact', href: '/contact', t: 'Contact', d: 'Une question, une suggestion, une correction' },
@@ -169,7 +170,7 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta name="theme-co
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="alternate" type="application/rss+xml" title="${esc(CFG.name)} — Articles" href="/articles/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="${esc(CFG.name)} — ${esc(CFG.section_name)}" href="/articles/rss.xml">
 <link rel="preconnect" href="https://fonts.bunny.net">
 <link href="https://fonts.bunny.net/css?family=syne:500,600,700%7Coutfit:300,400,500,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/base.css">
@@ -299,7 +300,7 @@ ${top.map(a => `  <li class="top-item"><a href="/attractions/${a.slug}"><span cl
 
   ${N.length ? `<section class="wrap latest" aria-labelledby="latest-title">
     <div class="section-head">
-      <div><h2 class="h-sec" id="latest-title">Derniers articles</h2></div>
+      <div><h2 class="h-sec" id="latest-title">${esc(CFG.section_name)}</h2><p class="lead">Les derniers articles.</p></div>
       <a class="btn btn-outline" href="/articles">Tous les articles</a>
     </div>
     <ul class="post-grid">${N.slice(0, 3).map(articleCard).join('')}</ul>
@@ -313,7 +314,7 @@ ${top.map(a => `  <li class="top-item"><a href="/attractions/${a.slug}"><span cl
 </main>`;
   write('/', layout({
     id: 'accueil', urlPath: '/', title: `${CFG.name} — ${CFG.tagline}`,
-    description: `${CFG.name} note chaque attraction de parc à thème avec un ${CFG.score_name} sur 10 000 XP. Découvrez le ${CFG.top_label}, le classement mondial et nos articles.`,
+    description: `${CFG.name} note chaque attraction de parc à thème avec un ${CFG.score_name} sur 10 000 XP. Découvrez le ${CFG.top_label}, le classement mondial et l’univers des parcs.`,
     css: ['home', 'content'], body,
     jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', url: SITE + '/', name: CFG.name, inLanguage: 'fr-FR', description: CFG.description }],
   }));
@@ -500,25 +501,38 @@ for (const a of A) {
   }
 }
 
-/* ── Articles ───────────────────────────────────────────────────────────── */
+/* ── L'Univers des Parcs (articles) ─────────────────────────────────────── */
 {
-  const cats = Object.entries(CFG.categories).filter(([k]) => N.some(n => n.category === k));
-  const body = `<main id="contenu" class="wrap listing">
-  <header class="listing-head"><h1 class="h-page">Articles</h1><p class="lead">Actualités des parcs, guides de visite, dossiers et comparatifs.</p></header>
-  ${cats.length > 1 ? `<div class="chips cat-chips" role="group" aria-label="Rubriques"><button type="button" class="chip" data-cat="all" aria-pressed="true">Toutes</button>${cats.map(([k, v]) => `<button type="button" class="chip" data-cat="${k}" aria-pressed="false">${v}</button>`).join('')}</div>` : ''}
-  ${N.length ? `<ul class="post-grid" id="posts">${N.map(p => articleCard(p).replace('<li class="post-card', `<li data-cat="${p.category || ''}" class="post-card`)).join('')}</ul>` : '<p class="empty">Les premiers articles arrivent bientôt.</p>'}
-</main>
-<script>
-(function(){var g=document.querySelector('.cat-chips');if(!g)return;g.addEventListener('click',function(e){var b=e.target.closest('[data-cat]');if(!b)return;g.querySelectorAll('[data-cat]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});document.querySelectorAll('#posts > li').forEach(function(li){li.hidden=b.dataset.cat!=='all'&&li.dataset.cat!==b.dataset.cat})})})();
-</script>`;
-  write('/articles', layout({ id: 'articles', urlPath: '/articles', title: 'Articles', description: `Actualités des parcs d’attractions, guides, dossiers et comparatifs par ${CFG.name}.`, css: ['content'], body, crumbs: [{ name: 'Articles' }] }));
+  const catHref = k => `/articles/${k}`;
+  const chips = cur => `<nav class="chips cat-chips" aria-label="Rubriques"><a class="chip" href="/articles"${cur ? '' : ' aria-current="page"'}>Toutes</a>${Object.entries(CFG.categories).map(([k, v]) => `<a class="chip" href="${catHref(k)}"${cur === k ? ' aria-current="page"' : ''}>${esc(v)}</a>`).join('')}</nav>`;
+  const list = items => items.length ? `<ul class="post-grid">${items.map(articleCard).join('')}</ul>` : '<p class="empty">Les premiers articles de cette rubrique arrivent bientôt.</p>';
+  const S_NAME = CFG.section_name;
+
+  write('/articles', layout({ id: 'articles', urlPath: '/articles', title: S_NAME, description: `${S_NAME} : ${CFG.section_intro}`, css: ['content'], crumbs: [{ name: S_NAME }],
+    body: `<main id="contenu" class="wrap listing">
+  <header class="listing-head"><h1 class="h-page">${esc(S_NAME)}</h1><p class="lead">${esc(CFG.section_intro)}</p></header>
+  ${chips(null)}
+  ${list(N)}
+</main>` }));
+
+  for (const [k, v] of Object.entries(CFG.categories)) {
+    const items = N.filter(n => n.category === k);
+    write(catHref(k), layout({ id: 'articles', urlPath: catHref(k), title: `${v} — ${S_NAME}`, description: CFG.category_intro?.[k] || `${v} : les articles de ${CFG.name}.`, css: ['content'],
+      crumbs: [{ name: S_NAME, href: '/articles' }, { name: v }], noindex: !items.some(n => n.published),
+      body: `<main id="contenu" class="wrap listing">
+  <header class="listing-head"><p class="kicker"><a href="/articles">${esc(S_NAME)}</a></p><h1 class="h-page">${esc(v)}</h1>${CFG.category_intro?.[k] ? `<p class="lead">${esc(CFG.category_intro[k])}</p>` : ''}</header>
+  ${chips(k)}
+  ${list(items)}
+</main>` }), { sitemap: items.some(n => n.published) });
+  }
 
   for (const p of N) {
     const linked = (p.attractions || []).map(s => A.find(a => a.slug === s)).filter(Boolean);
+    const cat = CFG.categories[p.category];
     const body = `<main id="contenu" class="wrap article">
   ${p.published ? '' : '<p class="draft-banner">Brouillon : cet article n’est pas publié. Il n’apparaît que dans les aperçus.</p>'}
   <header class="article-head">
-    <p class="kicker"><a href="/articles">${esc(CFG.categories[p.category] || 'Article')}</a> · <time datetime="${isoDate(p.date)}">${dateFR(p.date)}</time>${p.updated ? ` · mis à jour le <time datetime="${isoDate(p.updated)}">${dateFR(p.updated)}</time>` : ''}</p>
+    <p class="kicker">${cat ? `<a href="${catHref(p.category)}">${esc(cat)}</a>` : `<a href="/articles">${esc(S_NAME)}</a>`} · <time datetime="${isoDate(p.date)}">${dateFR(p.date)}</time>${p.updated ? ` · mis à jour le <time datetime="${isoDate(p.updated)}">${dateFR(p.updated)}</time>` : ''}</p>
     <h1 class="h-page">${esc(p.title)}</h1>
     ${p.excerpt ? `<p class="lead">${esc(p.excerpt)}</p>` : ''}
   </header>
@@ -528,8 +542,8 @@ for (const a of A) {
 </main>`;
     write(`/articles/${p.slug}`, layout({
       id: 'articles', urlPath: `/articles/${p.slug}`, title: p.title, description: p.excerpt || p.title, css: ['content', 'sheet'], body, ogType: 'article', image: p.cover || undefined,
-      noindex: !p.published, crumbs: [{ name: 'Articles', href: '/articles' }, { name: p.title }],
-      jsonld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: p.title, datePublished: isoDate(p.date), dateModified: isoDate(p.updated || p.date), author: { '@type': 'Person', name: 'ElyKeuch' }, publisher: { '@type': 'Organization', name: CFG.name }, ...(p.cover ? { image: p.cover.startsWith('http') ? p.cover : SITE + p.cover } : {}) }],
+      noindex: !p.published, crumbs: [{ name: S_NAME, href: '/articles' }, ...(cat ? [{ name: cat, href: catHref(p.category) }] : []), { name: p.title }],
+      jsonld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: p.title, articleSection: cat || S_NAME, datePublished: isoDate(p.date), dateModified: isoDate(p.updated || p.date), author: { '@type': 'Person', name: 'ElyKeuch' }, publisher: { '@type': 'Organization', name: CFG.name }, ...(p.cover ? { image: p.cover.startsWith('http') ? p.cover : SITE + p.cover } : {}) }],
     }), { sitemap: p.published, lastmod: isoDate(p.updated || p.date) });
   }
 
@@ -538,7 +552,7 @@ for (const a of A) {
   fs.mkdirSync(path.join(OUT, 'articles'), { recursive: true });
   fs.writeFileSync(path.join(OUT, 'articles/rss.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
-<title>${esc(CFG.name)} — Articles</title><link>${SITE}/articles</link><description>${esc(CFG.description)}</description><language>fr-FR</language>
+<title>${esc(CFG.name)} — ${esc(CFG.section_name)}</title><link>${SITE}/articles</link><description>${esc(CFG.description)}</description><language>fr-FR</language>
 ${pub.map(p => `<item><title>${esc(p.title)}</title><link>${SITE}/articles/${p.slug}</link><guid>${SITE}/articles/${p.slug}</guid><pubDate>${new Date(p.date).toUTCString()}</pubDate><description>${esc(p.excerpt || '')}</description></item>`).join('\n')}
 </channel></rss>
 `);

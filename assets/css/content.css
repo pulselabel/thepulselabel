@@ -90,3 +90,5 @@
   .listing-head { padding-top: 36px; }
   .latest { padding-top: 72px; }
 }
+a.chip { display: inline-flex; align-items: center; text-decoration: none; }
+a.chip[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
