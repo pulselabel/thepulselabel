@@ -103,7 +103,21 @@
       $('#more').hidden = true;
       return;
     }
+    // Animation : les cartes glissent vers leur nouvelle place (filtre, tri)
+    const animate = render.ready && shown.length <= 60 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const before = {};
+    if (animate) document.querySelectorAll('#list > li[data-s]').forEach(li => {
+      const r = li.getBoundingClientRect(); if (r.bottom > -200 && r.top < innerHeight + 200) before[li.dataset.s] = r.top;
+    });
     $('#list').innerHTML = shown.map(a => card(a, D)).join('');
+    if (animate) document.querySelectorAll('#list > li[data-s]').forEach(li => {
+      const top = li.getBoundingClientRect().top;
+      if (top > innerHeight + 200 || top < -200) return;
+      const old = before[li.dataset.s];
+      if (old == null) li.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' });
+      else if (Math.abs(old - top) > 1) li.animate([{ transform: `translateY(${old - top}px)` }, { transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    });
+    render.ready = true;
     $('#more').hidden = list.length <= state.limit;
     $('#more-btn').textContent = `Afficher plus (${list.length - shown.length} restantes)`;
   }

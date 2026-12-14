@@ -45,6 +45,15 @@
     document.head.appendChild(s);
   }
 
-  const ready = () => { backToTop(); prefetch(); };
+  /* ── Wagon de la courbe d'accueil : posé au sommet si les animations sont réduites ── */
+  function stillWagon() {
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('.hero-track .car').forEach(g => {
+      g.querySelector('animateMotion')?.remove();
+      g.setAttribute('transform', 'translate(112 14)');
+    });
+  }
+
+  const ready = () => { stillWagon(); backToTop(); prefetch(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
 })();

@@ -7,7 +7,9 @@
 .hero-track { position: absolute; right: -2%; top: 64px; width: min(560px, 52vw); height: auto; pointer-events: none; z-index: 0; }
 .hero-track path { stroke: var(--violet-brand); stroke-width: .8; fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.4s var(--ease) .2s forwards; opacity: .7; }
 .hero-track .ties { stroke: var(--line-2); stroke-width: .5; stroke-dasharray: none; stroke-dashoffset: 0; animation: none; opacity: 1; }
-.hero-track .car { fill: var(--violet-brand); opacity: 0; animation: appear .4s ease 2.4s forwards; }
+.hero-track .lift { fill: none; stroke: none; animation: none; }
+.hero-track .car { fill: var(--violet-brand); opacity: 0; animation: appear .3s ease 2.4s forwards; }
+.hero-track .car circle { fill: var(--ink); }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes appear { to { opacity: 1; } }
 

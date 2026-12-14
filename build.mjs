@@ -260,7 +260,7 @@ const miniList = list => `<ol class="mini-list">${list.map(a => {
 }).join('')}</ol>`;
 const articleCard = p => `<li class="post-card${p.published ? '' : ' draft'}">
   <a href="/articles/${p.slug}">
-    ${p.cover ? `<img src="${esc(p.cover)}" alt="" loading="lazy" decoding="async">` : ''}
+    ${p.cover ? `<span class="post-img"><img src="${esc(p.cover)}" alt="" loading="lazy" decoding="async"></span>` : `<span class="post-img post-img-none" aria-hidden="true"><span>${esc(CFG.categories[p.category] || CFG.section_name)}</span></span>`}
     <span class="post-meta">${esc(CFG.categories[p.category] || 'Article')} · <time datetime="${isoDate(p.date)}">${dateFR(p.date)}</time>${p.published ? '' : ' · Brouillon'}</span>
     <span class="post-title">${esc(p.title)}</span>
     ${p.excerpt ? `<span class="post-excerpt">${esc(p.excerpt)}</span>` : ''}
@@ -275,7 +275,7 @@ ${top.map(a => `  <li class="top-item"><a href="/attractions/${a.slug}"><span cl
 </ol>` : `<p class="empty">Les premières attractions notées en XP seront publiées ici très prochainement.</p>`;
   const body = `<main id="contenu">
   <section class="hero">
-    <svg class="hero-track" viewBox="0 0 220 150" aria-hidden="true"><path class="ties" d="M10 140 H210"/><path pathLength="1" d="M10 128 C22 128 32 118 46 100 C58 84 66 64 78 44 C88 28 98 18 112 14 C126 10 138 18 150 34 C162 50 168 76 174 104 C178 118 184 128 210 128"/><circle class="car" cx="112" cy="14" r="3"/></svg>
+    <svg class="hero-track" viewBox="0 0 220 150" aria-hidden="true"><path class="ties" d="M10 140 H210"/><path pathLength="1" d="M10 128 C22 128 32 118 46 100 C58 84 66 64 78 44 C88 28 98 18 112 14 C126 10 138 18 150 34 C162 50 168 76 174 104 C178 118 184 128 210 128"/><path id="pl-lift" class="lift" d="M10 128 C22 128 32 118 46 100 C58 84 66 64 78 44 C88 28 98 18 112 14"/><g class="car"><rect x="-5" y="-7" width="10" height="5" rx="1.4"/><circle cx="-2.6" cy="-1.3" r="1.1"/><circle cx="2.6" cy="-1.3" r="1.1"/><animateMotion begin="2.5s" dur="2.4s" fill="freeze" rotate="auto" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".45 0 .25 1"><mpath href="#pl-lift"/></animateMotion></g></svg>
     <div class="wrap hero-inner">
       <p class="hero-kicker">${esc(CFG.name)}, la note des attractions</p>
       <h1 class="hero-title">${esc(CFG.tagline)}</h1>
@@ -557,7 +557,7 @@ for (const a of A) {
     <h1 class="h-page">${esc(p.title)}</h1>
     ${p.excerpt ? `<p class="lead">${esc(p.excerpt)}</p>` : ''}
   </header>
-  ${p.cover ? `<figure class="article-cover"><img src="${esc(p.cover)}" alt="">${p.cover_credit ? `<figcaption>© ${esc(p.cover_credit)}</figcaption>` : ''}</figure>` : ''}
+  ${p.cover ? `<figure class="article-cover"><img src="${esc(p.cover)}" alt="${esc(p.cover_alt || '')}" fetchpriority="high">${p.cover_credit ? `<figcaption>© ${esc(p.cover_credit)}</figcaption>` : ''}</figure>` : ''}
   <div class="prose">${md(p.body)}</div>
   ${linked.length ? `<section class="sheet-sec"><h2>Les attractions de cet article</h2>${miniList(linked)}</section>` : ''}
 </main>`;

@@ -181,3 +181,12 @@
 .info .op-tag { display: inline-block; margin-top: 8px; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 500; background: #FFE7C2; color: #6B3E00; }
 .info .op-tag.op-fermee-definitivement { background: #F6D4D4; color: #7A1E1E; }
 .info .op-tag.op-a-venir { background: #D6E6FB; color: #173E73; }
+
+/* Survol des cartes (souris uniquement) */
+.photo { overflow: hidden; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card { transition: transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -20px rgba(26, 23, 36, .35); }
+  .photo img { transition: transform .5s var(--ease); }
+  .card:hover .photo img { transform: scale(1.04); }
+}

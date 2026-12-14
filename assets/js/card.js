@@ -40,7 +40,7 @@
           ${bars}
         </div>`;
     return `
-      <li class="card${a.rk && a.rk <= 3 ? ' podium' : ''}${a.d ? ' draft' : ''}">
+      <li class="card${a.rk && a.rk <= 3 ? ' podium' : ''}${a.d ? ' draft' : ''}" data-s="${esc(a.s)}">
         <div class="rank"${a.rk ? ` aria-label="Rang ${a.rk}"` : ''}><b>${a.rk || '–'}</b><span>rang</span></div>
         <div class="photo">
           <img src="${esc(img)}" alt="" loading="lazy" decoding="async" width="300" height="200">
