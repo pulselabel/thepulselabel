@@ -20,6 +20,7 @@
   --violet:  #7B3FD6;   /* accent unique */
   --violet-brand: #A855F7; /* violet du logo */
   --violet-wash: rgba(123, 63, 214, .07);
+  --tint:    #F1EAFD;   /* bandeaux de couleur entre les rubriques */
 
   /* Bandeaux sombres : en-tête et pied de page */
   --chrome:       #17141F;
@@ -50,14 +51,14 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --paper: #121019; --surface: #1A1722; --ink: #F2F0F6; --ink-2: #ABA6B8; --ink-3: #948EA3;
-    --line: #2A2633; --line-2: #3A3546; --violet: #B48AF5; --violet-wash: rgba(180, 138, 245, .1);
+    --line: #2A2633; --line-2: #3A3546; --violet: #B48AF5; --violet-wash: rgba(180, 138, 245, .1); --tint: #1E1830;
     --lv-rise: #4CC287; --lv-spark: #6A9BEF; --lv-signature: #EE915A; --lv-ultimate: #EE7468; --lv-legendary: #B48AF5;
     --chrome: #08070C;
   }
 }
 :root[data-theme="dark"] {
   --paper: #121019; --surface: #1A1722; --ink: #F2F0F6; --ink-2: #ABA6B8; --ink-3: #948EA3;
-  --line: #2A2633; --line-2: #3A3546; --violet: #B48AF5; --violet-wash: rgba(180, 138, 245, .1);
+  --line: #2A2633; --line-2: #3A3546; --violet: #B48AF5; --violet-wash: rgba(180, 138, 245, .1); --tint: #1E1830;
   --lv-rise: #4CC287; --lv-spark: #6A9BEF; --lv-signature: #EE915A; --lv-ultimate: #EE7468; --lv-legendary: #B48AF5;
   --chrome: #08070C;
 }
@@ -234,3 +235,20 @@ button, input, select { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* ── Bandeaux : alternance des fonds entre les rubriques ──
+   L'ombre géante + clip-path étend le fond sur toute la largeur de l'écran,
+   même quand la section est dans un conteneur centré (.wrap). */
+.band { padding-block: clamp(56px, 8vw, 96px); }
+.band-white, .band-tint, .band-dark { position: relative; clip-path: inset(0 -100vmax); }
+.band-white { background: var(--surface); box-shadow: 0 0 0 100vmax var(--surface); }
+.band-tint  { background: var(--tint); box-shadow: 0 0 0 100vmax var(--tint); }
+.band-dark {
+  --paper: var(--chrome); --surface: #221E2C;
+  --ink: #F4F2F8; --ink-2: #C3BDD1; --ink-3: #A9A2BA;
+  --line: rgba(255,255,255,.12); --line-2: rgba(255,255,255,.26);
+  --violet: #C9A2FF; --violet-wash: rgba(201,162,255,.12);
+  --lv-rise: #4CC287; --lv-spark: #7FA8F2; --lv-signature: #EE915A; --lv-ultimate: #EE7468; --lv-legendary: #C9A2FF; --lv-dead: #A3A9B5;
+  background: var(--chrome); color: var(--ink); box-shadow: 0 0 0 100vmax var(--chrome);
+}
+.band-dark .btn-primary:hover { background: var(--violet); color: var(--chrome); }

@@ -21,22 +21,22 @@
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 
 /* ── En bref ── */
-.brief { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding-top: 8px; padding-bottom: 24px; }
+.brief { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding-top: 40px; padding-bottom: 48px; }
 .brief div { border-top: 1px solid var(--ink); padding-top: 18px; }
 .brief h2 { font-size: var(--s-md); font-weight: 600; }
 .brief p { color: var(--ink-2); font-size: var(--s-sm); margin-top: 6px; max-width: 34ch; }
 
 /* ── Tiers ── */
-.levels { padding-top: 96px; }
+.levels { }
 .level-list { list-style: none; margin-top: 32px; border-top: 1px solid var(--line); }
-.level-list li { display: grid; grid-template-columns: 180px 110px 1fr; gap: 24px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.level-list li { display: grid; grid-template-columns: 170px 150px 1fr; gap: 24px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .level-list b { font-family: var(--f-display); font-weight: 600; font-size: 18px; display: flex; align-items: center; gap: 12px; }
 .level-list b::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--c); flex-shrink: 0; }
 .level-list .range { color: var(--ink-3); font-size: var(--s-sm); font-variant-numeric: tabular-nums; }
 .level-list .meaning { color: var(--ink-2); font-size: var(--s-sm); }
 
 /* ── Top 14 ── */
-.top { padding-top: 104px; }
+.top { }
 .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 32px; margin-bottom: 28px; }
 .section-head .lead { margin-top: 10px; }
 .top-list { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 56px; border-top: 1px solid var(--line); }
@@ -76,3 +76,6 @@
 /* ── Score dans le Top (XP) ── */
 .top-xp { font-family: var(--f-display); font-weight: 600; font-size: 15px; color: var(--lv); white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) { .top-xp { grid-column: 2; margin-top: -6px; } }
+
+.level-list .range { white-space: nowrap; }
+.hero { padding-bottom: 72px; }

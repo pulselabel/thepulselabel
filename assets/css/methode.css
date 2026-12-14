@@ -43,7 +43,7 @@
 
 /* Tiers */
 .level-list { list-style: none; border-top: 1px solid var(--line); }
-.level-list li { display: grid; grid-template-columns: 180px 110px 1fr; gap: 24px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.level-list li { display: grid; grid-template-columns: 170px 150px 1fr; gap: 24px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .level-list b { font-family: var(--f-display); font-weight: 600; font-size: 18px; display: flex; align-items: center; gap: 12px; }
 .level-list b::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--c); flex-shrink: 0; }
 .level-list .range { color: var(--ink-3); font-size: var(--s-sm); font-variant-numeric: tabular-nums; }
@@ -106,3 +106,14 @@
 .m-table tr.total td { border-bottom: 0; border-top: 1px solid var(--ink); color: var(--ink); font-weight: 600; }
 .m-table tr.total td:nth-child(2) { padding: 0; }
 .m-sec .level-list { margin-top: 0; }
+
+/* Alternance des fonds entre les rubriques de la méthode */
+.m-sec { padding-bottom: 88px; }
+#criteres, #processus { background: var(--surface); box-shadow: 0 0 0 100vmax var(--surface); clip-path: inset(0 -100vmax); }
+#bareme { background: var(--tint); box-shadow: 0 0 0 100vmax var(--tint); clip-path: inset(0 -100vmax); }
+#tiers {
+  --ink: #F4F2F8; --ink-2: #C3BDD1; --ink-3: #A9A2BA; --line: rgba(255,255,255,.12); --line-2: rgba(255,255,255,.26);
+  --lv-rise: #4CC287; --lv-spark: #7FA8F2; --lv-signature: #EE915A; --lv-ultimate: #EE7468; --lv-legendary: #C9A2FF; --lv-dead: #A3A9B5;
+  background: var(--chrome); color: var(--ink); box-shadow: 0 0 0 100vmax var(--chrome); clip-path: inset(0 -100vmax);
+}
+.m-sec + .m-sec { margin-top: 0; }

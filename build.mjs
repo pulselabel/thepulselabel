@@ -287,13 +287,13 @@ ${top.map(a => `  <li class="top-item"><a href="/attractions/${a.slug}"><span cl
     </div>
   </section>
 
-  <section class="wrap brief" aria-label="En bref">
+  <section class="wrap brief band-white" aria-label="En bref">
     <div><h2>10 000 XP au maximum</h2><p>Cinq critères notés séparément, dont les points s’additionnent pour donner le ${CFG.score_name}.</p></div>
     <div><h2>Six Tiers</h2><p>De Dead Zone à Legendary, le Tier situe une attraction en un coup d’œil.</p></div>
     <div><h2>Une méthode publiée</h2><p>Critères, barème et règles sont expliqués en détail sur la page Méthode.</p></div>
   </section>
 
-  <section class="top" aria-labelledby="top-title">
+  <section class="top band band-dark" aria-labelledby="top-title">
     <div class="wrap">
       <div class="section-head">
         <div>
@@ -307,7 +307,7 @@ ${top.map(a => `  <li class="top-item"><a href="/attractions/${a.slug}"><span cl
     </div>
   </section>
 
-  ${N.length ? `<section class="wrap latest" aria-labelledby="latest-title">
+  ${N.length ? `<section class="wrap latest band band-tint" aria-labelledby="latest-title">
     <div class="section-head">
       <div><h2 class="h-sec" id="latest-title">${esc(CFG.section_name)}</h2><p class="lead">Les derniers articles.</p></div>
       <a class="btn btn-outline" href="/articles">Tous les articles</a>
@@ -315,7 +315,7 @@ ${top.map(a => `  <li class="top-item"><a href="/attractions/${a.slug}"><span cl
     <ul class="post-grid">${N.slice(0, 3).map(articleCard).join('')}</ul>
   </section>` : ''}
 
-  <section class="wrap levels" aria-labelledby="levels-title">
+  <section class="wrap levels band" aria-labelledby="levels-title">
     <h2 class="h-sec" id="levels-title">Les six Tiers</h2>
     <p class="lead">Ce que signifie un score, en un coup d’œil.</p>
     ${tierList()}
@@ -336,7 +336,7 @@ ${top.map(a => `  <li class="top-item"><a href="/attractions/${a.slug}"><span cl
   const parksN = new Set(A.map(a => a.park)).size;
   const sel = (id, label) => `<div class="field"><label for="${id}">${label}</label><select id="${id}"><option value="all">Tous</option></select></div>`;
   const body = `<main id="contenu">
-  <section class="wrap rk-head">
+  <section class="wrap rk-head band-tint">
     <h1 class="h-page">Classement mondial des attractions</h1>
     <p class="lead">Chaque attraction reçoit un ${CFG.score_name}, de 0 à 10 000 XP, établi selon une <a href="/methodologie">méthode publiée</a>. Seules les attractions testées par notre évaluateur sont notées.</p>
     <details class="guide">
@@ -445,7 +445,7 @@ for (const a of A) {
   const spec = (k, v) => v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : '';
   const body = `<main id="contenu" class="wrap sheet">
   ${a.published ? '' : '<p class="draft-banner">Brouillon : cette fiche n’est pas publiée. Elle n’apparaît que dans les aperçus.</p>'}
-  <header class="sheet-head">
+  <header class="sheet-head band-tint">
     <p class="kicker">${esc(CFG.types[a.type] || '')} · <a href="/parcs/${p.slug}">${esc(p.title)}</a>, ${esc(p.country || '')}</p>
     <h1 class="h-page">${esc(a.title)}</h1>
     ${a.operation !== 'en-service' ? `<p class="op-tag op-${a.operation}">${esc(CFG.operation[a.operation])}${a.operation_note ? ` · ${esc(a.operation_note)}` : ''}</p>` : ''}
@@ -500,7 +500,7 @@ for (const a of A) {
   const withCount = P.map(p => ({ ...p, list: A.filter(a => a.park === p.slug) })).filter(p => p.list.length || p.body);
   const byRegion = Object.keys(CFG.regions).map(r => [r, withCount.filter(p => p.region === r).sort((a, b) => a.title.localeCompare(b.title, 'fr'))]).filter(([, l]) => l.length);
   const body = `<main id="contenu" class="wrap listing">
-  <header class="listing-head"><h1 class="h-page">Les parcs</h1><p class="lead">Les parcs dont au moins une attraction est notée par ${esc(CFG.name)}, classés par zone géographique.</p></header>
+  <header class="listing-head band-tint"><h1 class="h-page">Les parcs</h1><p class="lead">Les parcs dont au moins une attraction est notée par ${esc(CFG.name)}, classés par zone géographique.</p></header>
   ${byRegion.map(([r, list]) => `<section class="park-region"><h2>${CFG.regions[r]}</h2><ul class="park-grid">${list.map(p => `<li><a href="/parcs/${p.slug}"><span class="park-name">${esc(p.title)}</span><span class="park-where">${esc([p.city, p.country].filter(Boolean).join(', '))}</span><span class="park-count">${p.list.length} attraction${p.list.length > 1 ? 's' : ''}</span></a></li>`).join('')}</ul></section>`).join('\n  ')}
 </main>`;
   write('/parcs', layout({ id: 'parcs', urlPath: '/parcs', title: 'Les parcs', description: `Les parcs d’attractions et parcs à thème évalués par ${CFG.name}, par zone géographique, avec leurs attractions notées en XP.`, css: ['content'], body, crumbs: [{ name: 'Parcs' }] }));
@@ -509,7 +509,7 @@ for (const a of A) {
     const list = p.list.sort((x, y) => (y.xp ?? -1) - (x.xp ?? -1));
     const related = N.filter(n => (n.parks || []).includes(p.slug));
     const body = `<main id="contenu" class="wrap listing">
-  <header class="listing-head">
+  <header class="listing-head band-tint">
     <p class="kicker">${esc(CFG.regions[p.region] || '')}</p>
     <h1 class="h-page">${esc(p.title)}</h1>
     <p class="lead">${esc([p.city, p.country].filter(Boolean).join(', '))}${p.website ? ` · <a href="${esc(p.website)}" rel="noopener" target="_blank">site officiel</a>` : ''}</p>
@@ -531,7 +531,7 @@ for (const a of A) {
 
   write('/articles', layout({ id: 'articles', urlPath: '/articles', title: S_NAME, description: `${S_NAME} : ${CFG.section_intro}`, css: ['content'], crumbs: [{ name: S_NAME }],
     body: `<main id="contenu" class="wrap listing">
-  <header class="listing-head"><h1 class="h-page">${esc(S_NAME)}</h1><p class="lead">${esc(CFG.section_intro)}</p></header>
+  <header class="listing-head band-tint"><h1 class="h-page">${esc(S_NAME)}</h1><p class="lead">${esc(CFG.section_intro)}</p></header>
   ${chips(null)}
   ${list(N)}
 </main>` }));
@@ -541,7 +541,7 @@ for (const a of A) {
     write(catHref(k), layout({ id: 'articles', urlPath: catHref(k), title: `${v} — ${S_NAME}`, description: CFG.category_intro?.[k] || `${v} : les articles de ${CFG.name}.`, css: ['content'],
       crumbs: [{ name: S_NAME, href: '/articles' }, { name: v }], noindex: !items.some(n => n.published),
       body: `<main id="contenu" class="wrap listing">
-  <header class="listing-head"><p class="kicker"><a href="/articles">${esc(S_NAME)}</a></p><h1 class="h-page">${esc(v)}</h1>${CFG.category_intro?.[k] ? `<p class="lead">${esc(CFG.category_intro[k])}</p>` : ''}</header>
+  <header class="listing-head band-tint"><p class="kicker"><a href="/articles">${esc(S_NAME)}</a></p><h1 class="h-page">${esc(v)}</h1>${CFG.category_intro?.[k] ? `<p class="lead">${esc(CFG.category_intro[k])}</p>` : ''}</header>
   ${chips(k)}
   ${list(items)}
 </main>` }), { sitemap: items.some(n => n.published) });
@@ -552,7 +552,7 @@ for (const a of A) {
     const cat = CFG.categories[p.category];
     const body = `<main id="contenu" class="wrap article">
   ${p.published ? '' : '<p class="draft-banner">Brouillon : cet article n’est pas publié. Il n’apparaît que dans les aperçus.</p>'}
-  <header class="article-head">
+  <header class="article-head band-tint">
     <p class="kicker">${cat ? `<a href="${catHref(p.category)}">${esc(cat)}</a>` : `<a href="/articles">${esc(S_NAME)}</a>`} · <time datetime="${isoDate(p.date)}">${dateFR(p.date)}</time>${p.updated ? ` · mis à jour le <time datetime="${isoDate(p.updated)}">${dateFR(p.updated)}</time>` : ''}</p>
     <h1 class="h-page">${esc(p.title)}</h1>
     ${p.excerpt ? `<p class="lead">${esc(p.excerpt)}</p>` : ''}

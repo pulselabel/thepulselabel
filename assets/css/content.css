@@ -14,7 +14,7 @@
 .empty { color: var(--ink-2); padding: 32px 0; }
 
 /* ── Pages de liste (articles, parcs) ── */
-.listing-head { padding: 56px 0 24px; }
+.listing-head { padding: 56px 0 40px; margin-bottom: 40px; }
 .listing-head .lead a { color: var(--violet); }
 .cat-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
 .chip {
@@ -33,7 +33,7 @@
 .post-card a:hover .post-title { color: var(--violet); }
 .post-excerpt { color: var(--ink-2); font-size: var(--s-sm); }
 .post-card.draft a { border-top-style: dashed; }
-.latest { padding-top: 104px; }
+.latest { }
 
 /* ── Liste courte d'attractions (parcs, fiches, articles) ── */
 .mini-list { list-style: none; border-top: 1px solid var(--line); }
@@ -76,7 +76,7 @@
 
 /* ── Article ── */
 .article { max-width: 820px; }
-.article-head { padding: 48px 0 8px; }
+.article-head { padding: 48px 0 40px; }
 .article-cover { margin: 28px 0 8px; }
 .article-cover img { width: 100%; border-radius: var(--radius-md); }
 .article-cover figcaption { font-size: 12px; color: var(--ink-3); margin-top: 6px; }
@@ -88,7 +88,6 @@
 @media (max-width: 640px) {
   .post-grid, .park-grid { grid-template-columns: 1fr; }
   .listing-head { padding-top: 36px; }
-  .latest { padding-top: 72px; }
 }
 a.chip { display: inline-flex; align-items: center; text-decoration: none; }
 a.chip[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }

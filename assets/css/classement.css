@@ -2,7 +2,7 @@
    Pulse Label — classement.css
    ========================================================================== */
 
-.rk-head { padding-top: 64px; padding-bottom: 28px; }
+.rk-head { padding-top: 64px; padding-bottom: 40px; margin-bottom: 8px; }
 .rk-stats { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 22px; font-size: var(--s-sm); color: var(--ink-2); }
 
 /* Aide à la lecture */
