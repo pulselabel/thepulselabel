@@ -21,6 +21,9 @@
   --violet-brand: #A855F7; /* violet du logo */
   --violet-wash: rgba(123, 63, 214, .07);
   --tint:    #F1EAFD;   /* bandeaux de couleur entre les rubriques */
+  /* Ombres : teintées du violet-encre du site, jamais grises */
+  --shadow-1: 0 1px 2px rgba(42, 22, 74, .06), 0 4px 14px -6px rgba(42, 22, 74, .14);
+  --shadow-2: 0 2px 4px rgba(42, 22, 74, .06), 0 18px 36px -14px rgba(42, 22, 74, .30);
 
   /* Bandeaux sombres : en-tête et pied de page */
   --chrome:       #17141F;
@@ -51,14 +54,14 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --paper: #121019; --surface: #1A1722; --ink: #F2F0F6; --ink-2: #ABA6B8; --ink-3: #948EA3;
-    --line: #2A2633; --line-2: #3A3546; --violet: #B48AF5; --violet-wash: rgba(180, 138, 245, .1); --tint: #1E1830;
+    --line: #2A2633; --line-2: #3A3546; --violet: #B48AF5; --violet-wash: rgba(180, 138, 245, .1); --tint: #1E1830; --shadow-1: 0 1px 2px rgba(0,0,0,.4), 0 6px 16px -8px rgba(0,0,0,.6); --shadow-2: 0 2px 4px rgba(0,0,0,.4), 0 20px 40px -16px rgba(0,0,0,.8);
     --lv-rise: #4CC287; --lv-spark: #6A9BEF; --lv-signature: #EE915A; --lv-ultimate: #EE7468; --lv-legendary: #B48AF5;
     --chrome: #08070C;
   }
 }
 :root[data-theme="dark"] {
   --paper: #121019; --surface: #1A1722; --ink: #F2F0F6; --ink-2: #ABA6B8; --ink-3: #948EA3;
-  --line: #2A2633; --line-2: #3A3546; --violet: #B48AF5; --violet-wash: rgba(180, 138, 245, .1); --tint: #1E1830;
+  --line: #2A2633; --line-2: #3A3546; --violet: #B48AF5; --violet-wash: rgba(180, 138, 245, .1); --tint: #1E1830; --shadow-1: 0 1px 2px rgba(0,0,0,.4), 0 6px 16px -8px rgba(0,0,0,.6); --shadow-2: 0 2px 4px rgba(0,0,0,.4), 0 20px 40px -16px rgba(0,0,0,.8);
   --lv-rise: #4CC287; --lv-spark: #6A9BEF; --lv-signature: #EE915A; --lv-ultimate: #EE7468; --lv-legendary: #B48AF5;
   --chrome: #08070C;
 }
@@ -252,3 +255,7 @@ button, input, select { font: inherit; color: inherit; }
   background: var(--chrome); color: var(--ink); box-shadow: 0 0 0 100vmax var(--chrome);
 }
 .band-dark .btn-primary:hover { background: var(--violet); color: var(--chrome); }
+
+/* Boutons pleins : légère ombre, qui s'accentue au survol */
+.btn-primary { box-shadow: var(--shadow-1); }
+.btn-primary:hover { box-shadow: var(--shadow-2); }

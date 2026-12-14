@@ -27,7 +27,8 @@
 /* ── Cartes d'articles ── */
 .post-grid { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; }
 .post-card a { display: flex; flex-direction: column; gap: 6px; text-decoration: none; height: 100%; border-top: 1px solid var(--ink); padding-top: 16px; }
-.post-img { display: block; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; margin-bottom: 8px; background: var(--line); }
+.post-img { display: block; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; margin-bottom: 8px; background: var(--line); box-shadow: var(--shadow-1); transition: box-shadow .25s var(--ease); }
+.post-card a:hover .post-img { box-shadow: var(--shadow-2); }
 .post-img img { width: 100%; height: 100%; object-fit: cover; }
 .post-img-none { display: grid; place-items: end start; padding: 16px; background: var(--chrome); }
 .post-img-none span { font-family: var(--f-display); font-weight: 600; font-size: 22px; color: var(--chrome-accent); }
@@ -55,7 +56,8 @@
 .park-region { margin-top: 40px; }
 .park-region h2 { font-family: var(--f-display); font-weight: 600; font-size: 22px; margin-bottom: 14px; }
 .park-grid { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.park-grid a { display: flex; flex-direction: column; gap: 2px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); text-decoration: none; height: 100%; transition: border-color .15s; }
+.park-grid a { display: flex; flex-direction: column; gap: 2px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); text-decoration: none; height: 100%; box-shadow: var(--shadow-1); transition: border-color .15s, box-shadow .25s var(--ease); }
+.park-grid a:hover { box-shadow: var(--shadow-2); }
 .park-grid a:hover { border-color: var(--ink-3); }
 .park-name { font-weight: 600; }
 .park-where { font-size: var(--s-xs); color: var(--ink-2); }
@@ -85,7 +87,7 @@
 .article { max-width: 820px; }
 .article-head { padding: 48px 0 40px; }
 .article-cover { margin: 28px 0 8px; }
-.article-cover img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-md); }
+.article-cover img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-md); box-shadow: var(--shadow-2); }
 .article-cover figcaption { font-size: 12px; color: var(--ink-3); margin-top: 6px; }
 .article .prose { margin-top: 28px; }
 

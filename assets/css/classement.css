@@ -80,7 +80,7 @@
   padding: 16px 20px 16px 16px; transition: border-color .15s;
 }
 .card:hover { border-color: var(--line-2); }
-.card { content-visibility: auto; contain-intrinsic-size: auto 190px; }
+.card { content-visibility: auto; contain-intrinsic-size: auto 190px; box-shadow: var(--shadow-1); }
 .card.is-target { border-color: var(--violet); box-shadow: 0 0 0 3px var(--violet-wash); }
 .rank { text-align: center; }
 .rank b { display: block; font-family: var(--f-display); font-weight: 500; font-size: 32px; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
@@ -186,7 +186,10 @@
 .photo { overflow: hidden; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .card { transition: transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s; }
-  .card:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -20px rgba(26, 23, 36, .35); }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); }
   .photo img { transition: transform .5s var(--ease); }
   .card:hover .photo img { transform: scale(1.04); }
 }
+
+/* Barre de filtres : ombre portée sur la liste quand elle reste collée en haut */
+.rk-tools { box-shadow: 0 10px 24px -18px rgba(42, 22, 74, .35); }
