@@ -26,10 +26,13 @@
     { k: 'status', url: 'statut', prop: 'st', el: '#f-status', all: 'Toutes' },
     { k: 'op', url: 'exploitation', prop: 'opn', el: '#f-op', all: 'Toutes' },
   ];
+  // Mode « notes à venir » : les filtres de score n'existent pas dans la page
+  for (let i = FILTERS.length - 1; i >= 0; i--) if (!document.querySelector(FILTERS[i].el)) FILTERS.splice(i, 1);
+  const DEFAULT_SORT = D.coming ? 'name' : 'xp';
   ALL.forEach(a => { a.tn = a.ti != null ? D.tiers[a.ti].name : ''; a.st = a.ut ? 'Pas encore testées' : 'Testées'; a.opn = D.operation[a.op || 'en-service']; });
 
   const params = new URLSearchParams(location.search);
-  const state = { q: params.get('q') || '', type: params.get('type') || 'all', sort: params.get('tri') || 'xp', limit: PAGE };
+  const state = { q: params.get('q') || '', type: params.get('type') || 'all', sort: params.get('tri') || DEFAULT_SORT, limit: PAGE };
   FILTERS.forEach(f => { state[f.k] = params.get(f.url) || 'all'; });
 
   function matches(a, ignore) {
@@ -78,7 +81,7 @@
     if (state.q) p.set('q', state.q);
     if (state.type !== 'all') p.set('type', state.type);
     FILTERS.forEach(f => { if (state[f.k] !== 'all') p.set(f.url, state[f.k]); });
-    if (state.sort !== 'xp') p.set('tri', state.sort);
+    if (state.sort !== DEFAULT_SORT) p.set('tri', state.sort);
     const qs = p.toString();
     history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
   }
@@ -93,7 +96,7 @@
     const n = activeCount();
     $('#summary-count').textContent = `${list.length} attraction${list.length > 1 ? 's' : ''}${n ? ' pour ces filtres' : ''}`;
     $('#reset').hidden = !n;
-    $('#filters-count').textContent = (n + (state.sort !== 'xp' ? 1 : 0)) || '';
+    $('#filters-count').textContent = (n + (state.sort !== DEFAULT_SORT ? 1 : 0)) || '';
     $('#filters-apply').textContent = list.length ? `Voir ${list.length === 1 ? 'le résultat' : `les ${list.length} résultats`}` : 'Aucun résultat';
 
     if (!list.length) {

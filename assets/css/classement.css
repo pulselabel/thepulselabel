@@ -193,3 +193,6 @@
 
 /* Barre de filtres : ombre portée sur la liste quand elle reste collée en haut */
 .rk-tools { box-shadow: 0 10px 24px -18px rgba(42, 22, 74, .35); }
+
+.coming-note { margin-top: 18px; padding: 12px 16px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--line); color: var(--ink); font-size: var(--s-sm); max-width: 70ch; }
+.rank:empty { display: none; }

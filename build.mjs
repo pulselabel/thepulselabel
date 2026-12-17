@@ -84,6 +84,8 @@ for (const a of attractions) {
   a.closed = a.operation === 'fermee-definitivement';
   // Fermée et jamais testée : rien à dire au lecteur, la fiche n'est jamais publiée
   if (a.closed && a.untested && a.published) { a.published = false; warnings.push(`${a._file} : fermée et non testée, fiche non publiée.`); }
+  // Notes pas encore publiées (réglage « scores_live » de site.config.json) : aucun score affiché
+  if (CFG.scores_live === false) { a.coming = true; a.xp = null; a.provisional = false; a.criteriaComplete = false; }
   a.ti = a.xp == null ? null : tierIndex(a.xp);
   a.parkObj = parkBySlug[a.park] || { title: a.park, slug: a.park };
 }
@@ -113,12 +115,13 @@ ranked.forEach((a, i) => { a.rank = i > 0 && ranked[i - 1].xp === a.xp ? ranked[
 const unrated = A.filter(a => a.xp == null || a.closed).sort((a, b) => (b.closed && b.xp != null) - (a.closed && a.xp != null) || a.title.localeCompare(b.title, 'fr'));
 const ORDERED = [...ranked, ...unrated];
 
-const D = { operation: CFG.operation, scoreName: CFG.score_name, tiers: CFG.tiers, criteria: CFG.criteria.map(({ key, label }) => ({ key, label })), types: CFG.types, regions: CFG.regions, pageSize: CFG.page_size };
+const D = { coming: CFG.scores_live === false, operation: CFG.operation, scoreName: CFG.score_name, tiers: CFG.tiers, criteria: CFG.criteria.map(({ key, label }) => ({ key, label })), types: CFG.types, regions: CFG.regions, pageSize: CFG.page_size };
 const compact = a => {
   const p = a.parkObj;
   const o = { s: a.slug, n: a.title, p: p.title, ps: p.slug, c: p.city, co: p.country, r: p.region, t: a.type, m: a.model, mf: a.manufacturer, y: a.year || null, xp: a.xp, ti: a.ti, rk: a.rank || null };
   if (a.provisional) o.pv = 1;
   if (a.untested) o.ut = 1;
+  if (a.coming) o.cs = 1;
   if (a.operation !== 'en-service') o.op = a.operation;
   if (a.criteriaComplete) o.sc = Object.fromEntries(CFG.criteria.map(c => [c.key, a.scores[c.key]]));
   if (a.evaluated_on) o.ev = a.evaluated_on;
@@ -256,7 +259,7 @@ ${CFG.tiers.map((t, i) => `  <li style="--c:var(${t.var})"><b>${t.name}</b><span
 const where = a => [a.parkObj.title, a.parkObj.city && a.parkObj.city !== a.parkObj.title ? a.parkObj.city : '', a.parkObj.country].filter(Boolean).join(', ');
 const miniList = list => `<ol class="mini-list">${list.map(a => {
   const t = tierOf(a);
-  return `<li><a href="/attractions/${a.slug}"><span class="mini-name">${esc(a.title)}</span><span class="mini-park">${esc(where(a))}</span>${a.xp != null ? `<span class="mini-xp" style="--lv:var(${t.var})">${fmtXP(a.xp)} XP</span>` : '<span class="mini-xp none">À évaluer</span>'}</a></li>`;
+  return `<li><a href="/attractions/${a.slug}"><span class="mini-name">${esc(a.title)}</span><span class="mini-park">${esc(where(a))}</span>${a.xp != null ? `<span class="mini-xp" style="--lv:var(${t.var})">${fmtXP(a.xp)} XP</span>` : `<span class="mini-xp none">${a.coming ? 'Note à venir' : 'À évaluer'}</span>`}</a></li>`;
 }).join('')}</ol>`;
 const articleCard = p => `<li class="post-card${p.published ? '' : ' draft'}">
   <a href="/articles/${p.slug}">
@@ -272,7 +275,7 @@ const articleCard = p => `<li class="post-card${p.published ? '' : ' draft'}">
   const top = ranked.slice(0, CFG.top_count);
   const topHTML = top.length ? `<ol class="top-list">
 ${top.map(a => `  <li class="top-item"><a href="/attractions/${a.slug}"><span class="top-rank">${a.rank}</span><span><span class="top-name">${esc(a.title)}</span><span class="top-park">${esc(a.parkObj.title)}, ${esc(a.parkObj.country)}</span></span><span class="top-xp" style="--lv:var(${tierOf(a).var})">${fmtXP(a.xp)} XP</span></a></li>`).join('\n')}
-</ol>` : `<p class="empty">Les premières attractions notées en XP seront publiées ici très prochainement.</p>`;
+</ol>` : `<div class="coming"><p class="coming-title">${esc(CFG.coming_message || '')}</p><p><a class="btn btn-outline" href="/methodologie">Découvrir le barème</a></p></div>`;
   const body = `<main id="contenu">
   <section class="hero">
     <svg class="hero-track" viewBox="0 0 220 150" aria-hidden="true"><path class="ties" d="M10 140 H210"/><path pathLength="1" d="M10 128 C22 128 32 118 46 100 C58 84 66 64 78 44 C88 28 98 18 112 14 C126 10 138 18 150 34 C162 50 168 76 174 104 C178 118 184 128 210 128"/><path id="pl-lift" class="lift" d="M10 128 C22 128 32 118 46 100 C58 84 66 64 78 44 C88 28 98 18 112 14"/><g class="car"><rect x="-5" y="-7" width="10" height="5" rx="1.4"/><circle cx="-2.6" cy="-1.3" r="1.1"/><circle cx="2.6" cy="-1.3" r="1.1"/><animateMotion begin="2.5s" dur="2.4s" fill="freeze" rotate="auto" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".45 0 .25 1"><mpath href="#pl-lift"/></animateMotion></g></svg>
@@ -298,12 +301,12 @@ ${top.map(a => `  <li class="top-item"><a href="/attractions/${a.slug}"><span cl
       <div class="section-head">
         <div>
           <h2 class="h-sec" id="top-title">Le ${esc(CFG.top_label)}</h2>
-          <p class="lead">Les attractions les mieux notées par ${esc(CFG.name)}.</p>
+          <p class="lead">${top.length ? `Les attractions les mieux notées par ${esc(CFG.name)}.` : 'Bientôt en ligne.'}</p>
         </div>
         <a class="btn btn-outline" href="/classement">Classement complet</a>
       </div>
       ${topHTML}
-      <p class="top-note">Sélection établie selon l’avis de ${esc(CFG.name)} à la date de publication.${top.some(a => a.provisional) ? ' Les XP marqués provisoires reprennent l’ancienne note sur 20, en attendant la notation par critère.' : ''}</p>
+      ${top.length ? `<p class="top-note">Sélection établie selon l’avis de ${esc(CFG.name)} à la date de publication.${top.some(a => a.provisional) ? ' Les XP marqués provisoires reprennent l’ancienne note sur 20, en attendant la notation par critère.' : ''}</p>` : ''}
     </div>
   </section>
 
@@ -350,7 +353,8 @@ ${top.map(a => `  <li class="top-item"><a href="/attractions/${a.slug}"><span cl
         <div><dt>Filtres et tris</dt><dd>Filtrez par type, zone, pays, parc, constructeur ou Tier. Le tri par critère classe les attractions sur ce seul critère ; il ne change pas le rang.</dd></div>
       </dl>
     </details>
-    <div class="rk-stats"><span><b>${ranked.length}</b> ${ranked.length > 1 ? 'attractions testées et notées' : 'attraction testée et notée'}</span><span><b>${parksN}</b> parcs</span><span><b>${countries}</b> pays</span></div>
+    ${D.coming ? `<p class="coming-note">${esc(CFG.coming_message || '')}</p>` : ''}
+    <div class="rk-stats">${D.coming ? `<span><b>${A.length}</b> attractions</span>` : `<span><b>${ranked.length}</b> ${ranked.length > 1 ? 'attractions testées et notées' : 'attraction testée et notée'}</span>`}<span><b>${parksN}</b> parcs</span><span><b>${countries}</b> pays</span></div>
   </section>
 
   <div class="rk-tools" hidden>
@@ -370,14 +374,14 @@ ${top.map(a => `  <li class="top-item"><a href="/attractions/${a.slug}"><span cl
           ${sel('f-country', 'Pays')}
           ${sel('f-park', 'Parc')}
           ${sel('f-maker', 'Constructeur')}
-          ${sel('f-tier', 'Tier')}
-          ${sel('f-status', 'Statut')}
+          ${D.coming ? '' : sel('f-tier', 'Tier')}
+          ${D.coming ? '' : sel('f-status', 'Statut')}
           ${sel('f-op', 'Exploitation')}
           <div class="field sort">
             <label for="f-sort">Trier par</label>
             <select id="f-sort">
-              <option value="xp">${CFG.score_short} (XP)</option>
-              ${CFG.criteria.map(c => `<option value="${c.key}">${c.label}</option>`).join('\n              ')}
+              ${D.coming ? '' : `<option value="xp">${CFG.score_short} (XP)</option>
+              ${CFG.criteria.map(c => `<option value="${c.key}">${c.label}</option>`).join('\n              ')}`}
               <option value="recent">Plus récentes</option>
               <option value="name">Nom (A à Z)</option>
             </select>
@@ -416,7 +420,9 @@ for (const a of A) {
     .sort((x, y) => Math.abs(x.xp - a.xp) - Math.abs(y.xp - a.xp)).slice(0, 4).sort((x, y) => y.xp - x.xp);
   const related = N.filter(n => (n.attractions || []).includes(a.slug));
   const scorePanel = a.xp == null
-    ? (a.untested
+    ? (a.coming
+      ? `<div class="sheet-score none"><div class="lbl">${CFG.score_name}</div><div class="val">Note à venir</div><p>${esc(CFG.coming_message || '')} <a href="/methodologie">Le barème</a></p></div>`
+      : a.untested
       ? `<div class="sheet-score none"><div class="lbl">${CFG.score_name}</div><div class="val">Pas encore testée</div><p>Nous ne notons que les attractions que notre évaluateur a faites lui-même. Celle-ci n’a pas encore de score. <a href="/methodologie#processus">Notre règle</a></p></div>`
       : `<div class="sheet-score none"><div class="lbl">${CFG.score_name}</div><div class="val">À évaluer</div><p>Cette attraction a été testée, sa note n’est pas encore publiée.</p></div>`)
     : `<div class="sheet-score" style="--lv:var(${t.var})">

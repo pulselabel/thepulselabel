@@ -81,3 +81,9 @@
 
 .level-list .range { white-space: nowrap; }
 .hero { padding-bottom: 72px; }
+
+/* Top en attente des notes */
+.coming { max-width: 62ch; }
+.coming-title { font-family: var(--f-display); font-weight: 500; font-size: clamp(20px, 2.4vw, 26px); line-height: 1.35; color: var(--ink); }
+.coming p + p { margin-top: 14px; color: var(--ink-2); }
+.coming .btn { margin-top: 10px; }

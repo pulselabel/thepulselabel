@@ -31,7 +31,7 @@
       `<li><span>${esc(c.label)}</span><i style="--w:${Math.round((a.sc[c.key] / 20) * 100)}%"></i></li>`).join('')}</ul>` : '';
     const img = a.ph || placeholder(type + ', photo à venir');
     const score = a.xp == null
-      ? `<div class="score none"><div class="lbl">${esc(D.scoreName)}</div><div class="val">${a.ut ? 'Pas encore testée' : 'À évaluer'}</div></div>`
+      ? `<div class="score none"><div class="lbl">${esc(D.scoreName)}</div><div class="val">${a.cs ? 'Note à venir' : a.ut ? 'Pas encore testée' : 'À évaluer'}</div></div>`
       : `<div class="score" style="--lv:var(${tier.var})">
           <div class="lbl">${esc(D.scoreName)}</div>
           <div class="val">${xp(a.xp)}<small> XP</small></div>
@@ -41,7 +41,7 @@
         </div>`;
     return `
       <li class="card${a.rk && a.rk <= 3 ? ' podium' : ''}${a.d ? ' draft' : ''}" data-s="${esc(a.s)}">
-        <div class="rank"${a.rk ? ` aria-label="Rang ${a.rk}"` : ''}><b>${a.rk || '–'}</b><span>rang</span></div>
+        <div class="rank"${a.rk ? ` aria-label="Rang ${a.rk}"` : ''}>${a.cs ? '' : `<b>${a.rk || '–'}</b><span>rang</span>`}</div>
         <div class="photo">
           <img src="${esc(img)}" alt="" loading="lazy" decoding="async" width="300" height="200">
           ${a.pc ? `<small>© ${esc(a.pc)}</small>` : ''}
