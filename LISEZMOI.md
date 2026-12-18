@@ -64,8 +64,8 @@ texte ne sont pas indexées par Google tant que c'est le cas. Pour publier les n
    *Permissions* : **Contents : Read and write**. Durée : 90 jours conseillés.
 3. Coller le jeton. Il reste dans votre navigateur ; ne le partagez jamais.
 
-La branche éditée est réglée dans `admin/config.yml` (`branch: refonte`). **À la mise en ligne,
-la remplacer par `main`**, sinon vos modifications n'iront pas sur le site public.
+La branche éditée est réglée dans `admin/config.yml` (`branch: main`) : chaque enregistrement
+est mis en ligne sur le site public en 1 à 2 minutes.
 
 ## Formulaire de contact
 
