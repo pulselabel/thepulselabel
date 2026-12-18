@@ -9,5 +9,5 @@
    ========================================================================== */
 window.PULSE_CONFIG = {
   CONTACT_EMAIL: 'contact@thepulselabel.com',
-  WEB3FORMS_ACCESS_KEY: '',
+  WEB3FORMS_ACCESS_KEY: '9893df77-b2e9-49b5-829c-071eb1dfcd7e',
 };
