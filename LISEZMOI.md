@@ -37,6 +37,12 @@ Spark ≥ 5 000 · Rise ≥ 3 000 · Dead Zone en dessous. Tout se règle dans `
 Tant que les cinq critères ne sont pas remplis, l'ancienne note sur 20 (`legacy_score`) est
 convertie à l'identique (×500) et affichée « provisoire ». Les badges s'affichent sans ajouter d'XP.
 
+## Notes à venir (lancement)
+
+`"scores_live": false` dans `site.config.json` masque tous les scores, Tiers et rangs : fiches et
+classement affichent « Note à venir » avec le message `coming_message`. Les fiches sans note ni
+texte ne sont pas indexées par Google tant que c'est le cas. Pour publier les notes : `true`.
+
 ## Brouillons et aperçus
 
 - Case « Publiée » décochée = brouillon.

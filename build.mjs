@@ -87,6 +87,8 @@ for (const a of attractions) {
   // Notes pas encore publiées (réglage « scores_live » de site.config.json) : aucun score affiché
   if (CFG.scores_live === false) { a.coming = true; a.xp = null; a.provisional = false; a.criteriaComplete = false; }
   a.ti = a.xp == null ? null : tierIndex(a.xp);
+  // Fiche sans note ni texte : utile au lecteur, mais trop pauvre pour Google tant que les notes ne sont pas publiées
+  a.thin = a.xp == null && !a.verdict && !a.body;
   a.parkObj = parkBySlug[a.park] || { title: a.park, slug: a.park };
 }
 for (const p of articles) {
@@ -156,7 +158,7 @@ const LOGO = `<svg viewBox="0 0 216 160" aria-hidden="true" fill="none"><path d=
 
 function layout({ id = '', title, description = CFG.description, urlPath, css = [], js = [], body, crumbs = [], jsonld = [], noindex = false, ogType = 'website', image }) {
   const cur = x => (x === id ? ' aria-current="page"' : '');
-  const fullTitle = id === 'accueil' ? title : `${title} — ${CFG.name}`;
+  const fullTitle = id === 'accueil' || title.length > 50 ? title : `${title} — ${CFG.name}`;
   const canonical = SITE + (urlPath === '/' ? '/' : urlPath);
   const og = image ? (image.startsWith('http') ? image : SITE + image) : `${SITE}/assets/img/og-image.png`;
   const crumbLD = crumbs.length ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ name: 'Accueil', href: '/' }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, ...(c.href ? { item: SITE + (c.href === '/' ? '/' : c.href) } : {}) })) }] : [];
@@ -326,7 +328,7 @@ ${top.map(a => `  <li class="top-item"><a href="/attractions/${a.slug}"><span cl
 </main>`;
   write('/', layout({
     id: 'accueil', urlPath: '/', title: `${CFG.name} — ${CFG.tagline}`,
-    description: `${CFG.name} note chaque attraction de parc à thème avec un ${CFG.score_name} sur 10 000 XP. Découvrez le ${CFG.top_label}, le classement mondial et l’univers des parcs.`,
+    description: `${CFG.name} note les attractions des parcs à thème sur 10 000 XP, selon une méthode publiée. Classement mondial, fiches et articles.`,
     css: ['home', 'content'], body,
     jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', url: SITE + '/', name: CFG.name, inLanguage: 'fr-FR', description: CFG.description }],
   }));
@@ -349,7 +351,7 @@ ${top.map(a => `  <li class="top-item"><a href="/attractions/${a.slug}"><span cl
         <div><dt>XP</dt><dd>Somme des points obtenus sur cinq critères : Sensations, Immersion, Technicité, Qualité globale et Impact. Le Tier (Legendary, Ultimate…) découle du total.</dd></div>
         <div><dt>Fermée</dt><dd>Une attraction fermée définitivement garde sa fiche et sa note, mais sort du classement.</dd></div>
         <div><dt>Pas encore testée</dt><dd>Attraction que notre évaluateur n’a pas encore faite : elle a sa fiche, mais pas de score.</dd></div>
-        <div><dt>Provisoire</dt><dd>Ancienne note sur 20 convertie en XP, en attendant la notation critère par critère.</dd></div>
+        ${A.some(a => a.provisional) ? '<div><dt>Provisoire</dt><dd>Ancienne note sur 20 convertie en XP, en attendant la notation critère par critère.</dd></div>' : ''}
         <div><dt>Filtres et tris</dt><dd>Filtrez par type, zone, pays, parc, constructeur ou Tier. Le tri par critère classe les attractions sur ce seul critère ; il ne change pas le rang.</dd></div>
       </dl>
     </details>
@@ -494,11 +496,11 @@ for (const a of A) {
 </main>`;
   const desc = a.verdict || `${a.title} (${p.title}, ${p.country}) : ${a.xp != null ? `${CFG.score_name} de ${fmtXP(a.xp)} XP, Tier ${t.name}` : 'fiche'}, selon ${CFG.name}. Type, modèle, constructeur et détail de la note.`;
   write(`/attractions/${a.slug}`, layout({
-    id: 'classement', urlPath: `/attractions/${a.slug}`, title: `${a.title} (${p.title})`, description: desc,
-    css: ['sheet', 'content'], body, noindex: !a.published, image: a.photo || undefined, ogType: 'article',
+    id: 'classement', urlPath: `/attractions/${a.slug}`, title: (a.title.length + p.title.length) > 46 ? a.title : `${a.title} (${p.title})`, description: desc,
+    css: ['sheet', 'content'], body, noindex: !a.published || a.thin, image: a.photo || undefined, ogType: 'article',
     crumbs: [{ name: 'Classement', href: '/classement' }, { name: a.title }],
     jsonld: [{ '@context': 'https://schema.org', '@type': 'TouristAttraction', name: a.title, url: `${SITE}/attractions/${a.slug}`, containedInPlace: { '@type': 'AmusementPark', name: p.title, address: { '@type': 'PostalAddress', addressLocality: p.city, addressCountry: p.country } } }],
-  }), { sitemap: a.published, lastmod: a.evaluated_on });
+  }), { sitemap: a.published && !a.thin, lastmod: a.evaluated_on });
 }
 
 /* ── Parcs ──────────────────────────────────────────────────────────────── */
@@ -524,7 +526,7 @@ for (const a of A) {
   <section class="sheet-sec wide"><h2>Attractions notées</h2>${miniList(list)}</section>
   ${related.length ? `<section class="sheet-sec wide"><h2>Articles</h2><ul class="post-grid">${related.map(articleCard).join('')}</ul></section>` : ''}
 </main>`;
-    write(`/parcs/${p.slug}`, layout({ id: 'parcs', urlPath: `/parcs/${p.slug}`, title: `${p.title} : attractions notées`, description: `${p.title} (${[p.city, p.country].filter(Boolean).join(', ')}) : les attractions du parc et leur ${CFG.score_name} en XP, selon ${CFG.name}.`, css: ['content'], body, crumbs: [{ name: 'Parcs', href: '/parcs' }, { name: p.title }], noindex: !list.some(a => a.published) }), { sitemap: list.some(a => a.published) });
+    write(`/parcs/${p.slug}`, layout({ id: 'parcs', urlPath: `/parcs/${p.slug}`, title: `${p.title} : attractions notées`, description: `${p.title} (${[p.city, p.country].filter(Boolean).join(', ')}) : les attractions du parc et leur ${CFG.score_name} en XP, selon ${CFG.name}.`, css: ['content'], body, crumbs: [{ name: 'Parcs', href: '/parcs' }, { name: p.title }], noindex: !p.body && !list.some(a => a.published && !a.thin) }), { sitemap: !!p.body || list.some(a => a.published && !a.thin) });
   }
 }
 
