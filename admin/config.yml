@@ -7,7 +7,7 @@
 backend:
   name: github
   repo: pulselabel/thepulselabel
-  branch: refonte          # ► à remplacer par « main » au moment de la mise en ligne
+  branch: main             # branche du site public : chaque enregistrement est mis en ligne
   commit_messages:
     create: "Ajout : {{collection}} « {{slug}} »"
     update: "Mise à jour : {{collection}} « {{slug}} »"
