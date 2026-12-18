@@ -6,6 +6,7 @@
    Le sujet peut être pré-choisi par l'URL : contact.html?sujet=attraction
    ========================================================================== */
 (function () {
+  const SITE = document.documentElement.dataset.site || 'Site';
   const cfg = window.PULSE_CONFIG || {};
   const TO = cfg.CONTACT_EMAIL || 'contact@thepulselabel.com';
   const $ = id => document.getElementById(id);
@@ -18,7 +19,7 @@
         attraction: 'Indiquez le nom de l’attraction et du parc. Une suggestion ne garantit ni sa publication, ni une note.',
         correction: 'Précisez l’attraction concernée, l’information erronée et, si possible, une source.',
         reponse: 'Précisez les passages contestés et la réponse que vous souhaitez voir publiée.',
-        donnees: 'Pour supprimer vos notes, joignez votre identifiant visiteur si vous le connaissez.',
+        donnees: 'Précisez votre demande (accès, rectification ou suppression) et l’adresse e-mail concernée.',
       },
       eName: 'Indiquez votre nom.', eEmail: 'Indiquez une adresse e-mail valide, par exemple nom@exemple.fr.',
       eMsg: 'Votre message doit faire au moins 10 caractères.', eConsent: 'Cochez cette case pour que nous puissions vous répondre.',
@@ -32,7 +33,7 @@
         attraction: 'Give the name of the attraction and the park. A suggestion guarantees neither publication nor a score.',
         correction: 'Tell us which attraction, which information is wrong and, if possible, a source.',
         reponse: 'Specify the passages you dispute and the reply you would like published.',
-        donnees: 'To delete your scores, include your visitor ID if you know it.',
+        donnees: 'Tell us what you are asking for (access, correction or deletion) and the email address concerned.',
       },
       eName: 'Please enter your name.', eEmail: 'Please enter a valid email address, for example name@example.com.',
       eMsg: 'Your message must be at least 10 characters long.', eConsent: 'Please tick this box so that we can reply to you.',
@@ -76,7 +77,7 @@
 
   function openMailClient() {
     const body = `${f.message.value.trim()}\n\n— ${f.name.value.trim()} (${f.email.value.trim()})`;
-    location.href = `mailto:${TO}?subject=${encodeURIComponent('[Pulse Label] ' + subjectLabel())}&body=${encodeURIComponent(body)}`;
+    location.href = `mailto:${TO}?subject=${encodeURIComponent('[' + SITE + '] ' + subjectLabel())}&body=${encodeURIComponent(body)}`;
   }
 
   form.addEventListener('submit', async e => {
@@ -98,8 +99,8 @@
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           access_key: cfg.WEB3FORMS_ACCESS_KEY,
-          subject: '[Pulse Label] ' + subjectLabel(),
-          from_name: 'Site Pulse Label',
+          subject: '[' + SITE + '] ' + subjectLabel(),
+          from_name: 'Site ' + SITE,
           name: f.name.value.trim(),
           email: f.email.value.trim(),
           replyto: f.email.value.trim(),
