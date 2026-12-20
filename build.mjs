@@ -135,7 +135,24 @@ const compact = a => {
 
 /* ── Outils de mise en page ─────────────────────────────────────────────── */
 marked.setOptions({ gfm: true, breaks: false });
-const md = s => (s ? marked.parse(String(s)) : '');
+// Typographie française : espace insécable avant : ; ? ! (évite un « : » seul en début de ligne)
+const frTypo = h => h.replace(/ ([:;?!»])(?=[\s<]|$)/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+const md = s => (s ? frTypo(marked.parse(String(s))) : '');
+const slugText = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/g, '').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/* Ajoute un identifiant à chaque intertitre et construit le sommaire (si au moins 3 intertitres) */
+function withToc(html) {
+  const used = new Set(); const items = [];
+  const out = html.replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (m, lvl, inner) => {
+    let id = slugText(inner) || 'section'; let n = 2; while (used.has(id)) id = `${slugText(inner)}-${n++}`; used.add(id);
+    const text = inner.replace(/<[^>]+>/g, '');
+    if (lvl === '2') items.push({ id, text, sub: [] }); else if (items.length) items[items.length - 1].sub.push({ id, text });
+    return `<h${lvl} id="${id}">${inner}</h${lvl}>`;
+  });
+  if (items.length < 3) return { html: out, toc: '' };
+  const toc = `<nav class="toc" aria-labelledby="toc-title"><details open><summary id="toc-title">Sommaire</summary><ol>${items.map(i =>
+    `<li><a href="#${i.id}">${i.text}</a>${i.sub.length ? `<span class="toc-sub">${i.sub.map(j => `<a href="#${j.id}">${j.text}</a>`).join('')}</span>` : ''}</li>`).join('')}</ol></details></nav>`;
+  return { html: out, toc };
+}
 const dateFR = d => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const isoDate = d => new Date(d).toISOString().slice(0, 10);
 const tierOf = a => (a.ti != null ? CFG.tiers[a.ti] : null);
@@ -267,7 +284,7 @@ const articleCard = p => `<li class="post-card${p.published ? '' : ' draft'}">
   <a href="/articles/${p.slug}">
     ${p.cover ? `<span class="post-img"><img src="${esc(p.cover)}" alt="" loading="lazy" decoding="async"></span>` : `<span class="post-img post-img-none" aria-hidden="true"><span>${esc(CFG.categories[p.category] || CFG.section_name)}</span></span>`}
     <span class="post-meta">${esc(CFG.categories[p.category] || 'Article')} · <time datetime="${isoDate(p.date)}">${dateFR(p.date)}</time>${p.published ? '' : ' · Brouillon'}</span>
-    <span class="post-title">${esc(p.title)}</span>
+    <span class="post-title">${frTypo(esc(p.title))}</span>
     ${p.excerpt ? `<span class="post-excerpt">${esc(p.excerpt)}</span>` : ''}
   </a>
 </li>`;
@@ -558,15 +575,17 @@ for (const a of A) {
   for (const p of N) {
     const linked = (p.attractions || []).map(s => A.find(a => a.slug === s)).filter(Boolean);
     const cat = CFG.categories[p.category];
+    const toc = withToc(md(p.body));
     const body = `<main id="contenu" class="wrap article">
   ${p.published ? '' : '<p class="draft-banner">Brouillon : cet article n’est pas publié. Il n’apparaît que dans les aperçus.</p>'}
   <header class="article-head band-tint">
     <p class="kicker">${cat ? `<a href="${catHref(p.category)}">${esc(cat)}</a>` : `<a href="/articles">${esc(S_NAME)}</a>`} · <time datetime="${isoDate(p.date)}">${dateFR(p.date)}</time>${p.updated ? ` · mis à jour le <time datetime="${isoDate(p.updated)}">${dateFR(p.updated)}</time>` : ''}</p>
-    <h1 class="h-page">${esc(p.title)}</h1>
-    ${p.excerpt ? `<p class="lead">${esc(p.excerpt)}</p>` : ''}
+    <h1 class="h-page">${frTypo(esc(p.title))}</h1>
+    ${p.excerpt ? `<p class="lead">${frTypo(esc(p.excerpt))}</p>` : ''}
   </header>
   ${p.cover ? `<figure class="article-cover"><img src="${esc(p.cover)}" alt="${esc(p.cover_alt || '')}" fetchpriority="high">${p.cover_credit ? `<figcaption>© ${esc(p.cover_credit)}</figcaption>` : ''}</figure>` : ''}
-  <div class="prose">${md(p.body)}</div>
+  ${toc.toc}
+  <div class="prose">${toc.html}</div>
   ${linked.length ? `<section class="sheet-sec"><h2>Les attractions de cet article</h2>${miniList(linked)}</section>` : ''}
 </main>`;
     write(`/articles/${p.slug}`, layout({
