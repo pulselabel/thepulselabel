@@ -574,6 +574,19 @@ for (const a of A) {
 </main>` }), { sitemap: items.some(n => n.published) });
   }
 
+  /* Après chaque article : 3 articles de la même rubrique (les plus récents), complétés par d'autres rubriques si besoin */
+  const nextReads = p => {
+    const others = N.filter(n => n.slug !== p.slug);
+    const same = others.filter(n => n.category === p.category).slice(0, 3);
+    const more = others.filter(n => n.category !== p.category).slice(0, 3 - same.length);
+    const picks = [...same, ...more];
+    if (!picks.length) return '';
+    const cat = CFG.categories[p.category];
+    const title = same.length && cat ? `Dans la même rubrique : ${esc(cat)}` : 'À lire aussi';
+    const all = cat ? `<a class="more-link" href="${catHref(p.category)}">Tous les articles ${esc(cat)}</a>` : '';
+    return `<section class="next-reads wide" aria-labelledby="next-reads-t"><div class="next-head"><h2 id="next-reads-t">${frTypo(title)}</h2>${all}</div><ul class="post-grid">${picks.map(articleCard).join('')}</ul><p class="next-all"><a href="/articles">Tous les articles de L’Univers des Parcs</a></p></section>`;
+  };
+
   for (const p of N) {
     const linked = (p.attractions || []).map(s => A.find(a => a.slug === s)).filter(Boolean);
     const cat = CFG.categories[p.category];
@@ -589,6 +602,7 @@ for (const a of A) {
   ${toc.toc}
   <div class="prose">${toc.html}</div>
   ${linked.length ? `<section class="sheet-sec"><h2>Les attractions de cet article</h2>${miniList(linked)}</section>` : ''}
+  ${nextReads(p)}
 </main>`;
     write(`/articles/${p.slug}`, layout({
       id: 'articles', urlPath: `/articles/${p.slug}`, title: p.title, description: p.excerpt || p.title, css: ['content', 'sheet'], body, ogType: 'article', image: p.cover || undefined,

@@ -119,3 +119,11 @@ a.chip[aria-current="page"] { background: var(--ink); border-color: var(--ink); 
 .toc .toc-sub { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 4px; font-size: 13px; }
 .toc .toc-sub a { color: var(--ink-2); }
 .prose h2[id], .prose h3[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
+
+/* Lire ensuite, en fin d'article */
+.next-reads { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
+.next-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; margin-bottom: 20px; }
+.next-head h2 { margin: 0; font-family: var(--f-display); font-weight: 600; font-size: 24px; letter-spacing: -.01em; }
+.more-link, .next-all a { color: var(--violet); font-weight: 600; text-decoration: none; }
+.more-link:hover, .next-all a:hover { text-decoration: underline; }
+.next-all { margin-top: 20px; font-size: var(--s-sm); }
