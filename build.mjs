@@ -137,6 +137,8 @@ const compact = a => {
 marked.setOptions({ gfm: true, breaks: false });
 // Typographie française : espace insécable avant : ; ? ! (évite un « : » seul en début de ligne)
 const frTypo = h => h.replace(/ ([:;?!»])(?=[\s<]|$)/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+// « © » seulement pour un auteur ou une agence, pas pour une illustration IA ou une mention déjà complète
+const credit = c => (/^(©|illustration|image|photo|crédit)|\bIA\b/i.test(c) ? esc(c) : `© ${esc(c)}`);
 const md = s => (s ? frTypo(marked.parse(String(s))) : '');
 const slugText = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/g, '').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 /* Ajoute un identifiant à chaque intertitre et construit le sommaire (si au moins 3 intertitres) */
@@ -487,7 +489,7 @@ for (const a of A) {
   </header>
   <div class="sheet-grid">
     <div class="sheet-main">
-      ${a.photo ? `<figure class="sheet-photo"><img src="${esc(a.photo)}" alt="${esc(a.title)}, ${esc(p.title)}">${a.photo_credit ? `<figcaption>© ${esc(a.photo_credit)}</figcaption>` : ''}</figure>` : ''}
+      ${a.photo ? `<figure class="sheet-photo"><img src="${esc(a.photo)}" alt="${esc(a.title)}, ${esc(p.title)}">${a.photo_credit ? `<figcaption>${credit(a.photo_credit)}</figcaption>` : ''}</figure>` : ''}
       ${criteriaTable}
       ${lists}
       ${a.body ? `<section class="sheet-sec prose">${md(a.body)}</section>` : ''}
@@ -583,7 +585,7 @@ for (const a of A) {
     <h1 class="h-page">${frTypo(esc(p.title))}</h1>
     ${p.excerpt ? `<p class="lead">${frTypo(esc(p.excerpt))}</p>` : ''}
   </header>
-  ${p.cover ? `<figure class="article-cover"><img src="${esc(p.cover)}" alt="${esc(p.cover_alt || '')}" fetchpriority="high">${p.cover_credit ? `<figcaption>© ${esc(p.cover_credit)}</figcaption>` : ''}</figure>` : ''}
+  ${p.cover ? `<figure class="article-cover"><img src="${esc(p.cover)}" alt="${esc(p.cover_alt || '')}" fetchpriority="high">${p.cover_credit ? `<figcaption>${credit(p.cover_credit)}</figcaption>` : ''}</figure>` : ''}
   ${toc.toc}
   <div class="prose">${toc.html}</div>
   ${linked.length ? `<section class="sheet-sec"><h2>Les attractions de cet article</h2>${miniList(linked)}</section>` : ''}
