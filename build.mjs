@@ -139,7 +139,8 @@ marked.setOptions({ gfm: true, breaks: false });
 const frTypo = h => h.replace(/ ([:;?!»])(?=[\s<]|$)/g, '\u00a0$1').replace(/« /g, '«\u00a0');
 // « © » seulement pour un auteur ou une agence, pas pour une illustration IA ou une mention déjà complète
 const credit = c => (/^(©|illustration|image|photo|crédit)|\bIA\b/i.test(c) ? esc(c) : `© ${esc(c)}`);
-const md = s => (s ? frTypo(marked.parse(String(s))) : '');
+// Les tableaux défilent horizontalement sur mobile au lieu de déborder
+const md = s => (s ? frTypo(marked.parse(String(s))).replace(/<table>/g, '<div class="table-scroll" tabindex="0"><table>').replace(/<\/table>/g, '</table></div>') : '');
 const slugText = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/g, '').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 /* Ajoute un identifiant à chaque intertitre et construit le sommaire (si au moins 3 intertitres) */
 function withToc(html) {
@@ -294,6 +295,8 @@ const articleCard = p => `<li class="post-card${p.published ? '' : ' draft'}">
 /* ── Accueil ────────────────────────────────────────────────────────────── */
 {
   const top = ranked.slice(0, CFG.top_count);
+  /* Carrousel : articles « à la une » d'abord (case cochée dans l'admin), puis les plus récents */
+  const carouselPicks = [...N.filter(n => n.featured), ...N.filter(n => !n.featured)].slice(0, 8);
   const topHTML = top.length ? `<ol class="top-list">
 ${top.map(a => `  <li class="top-item"><a href="/attractions/${a.slug}"><span class="top-rank">${a.rank}</span><span><span class="top-name">${esc(a.title)}</span><span class="top-park">${esc(a.parkObj.title)}, ${esc(a.parkObj.country)}</span></span><span class="top-xp" style="--lv:var(${tierOf(a).var})">${fmtXP(a.xp)} XP</span></a></li>`).join('\n')}
 </ol>` : `<div class="coming"><p class="coming-title">${esc(CFG.coming_message || '')}</p><p><a class="btn btn-outline" href="/methodologie">Découvrir le barème</a></p></div>`;
@@ -333,10 +336,16 @@ ${top.map(a => `  <li class="top-item"><a href="/attractions/${a.slug}"><span cl
 
   ${N.length ? `<section class="wrap latest band band-tint" aria-labelledby="latest-title">
     <div class="section-head">
-      <div><h2 class="h-sec" id="latest-title">${esc(CFG.section_name)}</h2><p class="lead">Les derniers articles.</p></div>
+      <div><h2 class="h-sec" id="latest-title">${esc(CFG.section_name)}</h2><p class="lead">${N.some(n => n.featured) ? 'À la une et derniers articles.' : 'Les derniers articles.'}</p></div>
       <a class="btn btn-outline" href="/articles">Tous les articles</a>
     </div>
-    <ul class="post-grid">${N.slice(0, 3).map(articleCard).join('')}</ul>
+    <div class="carousel" data-carousel>
+      <ul class="post-grid carousel-track" aria-label="Articles">${carouselPicks.map(articleCard).join('')}</ul>
+      <div class="carousel-nav" hidden>
+        <button type="button" class="carousel-btn" data-dir="-1" aria-label="Articles précédents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="carousel-btn" data-dir="1" aria-label="Articles suivants"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
   </section>` : ''}
 
   <section class="wrap levels band" aria-labelledby="levels-title">
@@ -348,7 +357,7 @@ ${top.map(a => `  <li class="top-item"><a href="/attractions/${a.slug}"><span cl
   write('/', layout({
     id: 'accueil', urlPath: '/', title: `${CFG.name} — ${CFG.tagline}`,
     description: `${CFG.name} note les attractions des parcs à thème sur 10 000 XP, selon une méthode publiée. Classement mondial, fiches et articles.`,
-    css: ['home', 'content'], body,
+    css: ['home', 'content'], js: ['carousel'], body,
     jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', url: SITE + '/', name: CFG.name, inLanguage: 'fr-FR', description: CFG.description }],
   }));
 }
@@ -594,7 +603,7 @@ for (const a of A) {
     const body = `<main id="contenu" class="wrap article">
   ${p.published ? '' : '<p class="draft-banner">Brouillon : cet article n’est pas publié. Il n’apparaît que dans les aperçus.</p>'}
   <header class="article-head band-tint">
-    <p class="kicker">${cat ? `<a href="${catHref(p.category)}">${esc(cat)}</a>` : `<a href="/articles">${esc(S_NAME)}</a>`} · <time datetime="${isoDate(p.date)}">${dateFR(p.date)}</time>${p.updated ? ` · mis à jour le <time datetime="${isoDate(p.updated)}">${dateFR(p.updated)}</time>` : ''}</p>
+    <p class="kicker">${cat ? `<a href="${catHref(p.category)}">${esc(cat)}</a>` : `<a href="/articles">${esc(S_NAME)}</a>`} · <time datetime="${isoDate(p.date)}">${dateFR(p.date)}</time>${p.updated && isoDate(p.updated) !== isoDate(p.date) ? ` · mis à jour le <time datetime="${isoDate(p.updated)}">${dateFR(p.updated)}</time>` : ''}</p>
     <h1 class="h-page">${frTypo(esc(p.title))}</h1>
     ${p.excerpt ? `<p class="lead">${frTypo(esc(p.excerpt))}</p>` : ''}
   </header>

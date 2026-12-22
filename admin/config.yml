@@ -177,4 +177,5 @@ collections:
       - { label: Texte, name: body, widget: markdown }
       - { label: Attractions citées, name: attractions, widget: relation, collection: attractions, value_field: "{{slug}}", search_fields: [title], display_fields: [title], multiple: true, required: false }
       - { label: Parcs cités, name: parks, widget: relation, collection: parcs, value_field: "{{slug}}", search_fields: [title], display_fields: [title], multiple: true, required: false }
+      - { label: À la une (carrousel de l’accueil), name: featured, widget: boolean, default: false, required: false, hint: "Cochez pour placer cet article en tête du carrousel. Sinon, les plus récents s’affichent." }
       - { label: Publié, name: published, widget: boolean, default: false }
