@@ -140,7 +140,13 @@ const frTypo = h => h.replace(/ ([:;?!»])(?=[\s<]|$)/g, '\u00a0$1').replace(/«
 // « © » seulement pour un auteur ou une agence, pas pour une illustration IA ou une mention déjà complète
 const credit = c => (/^(©|illustration|image|photo|crédit)|\bIA\b/i.test(c) ? esc(c) : `© ${esc(c)}`);
 // Les tableaux défilent horizontalement sur mobile au lieu de déborder
-const md = s => (s ? frTypo(marked.parse(String(s))).replace(/<table>/g, '<div class="table-scroll" tabindex="0"><table>').replace(/<\/table>/g, '</table></div>') : '');
+/* Tableaux : chaque cellule reçoit le nom de sa colonne (data-label) pour s'afficher en fiches empilées sur mobile */
+const labelTables = h => h.replace(/<table>([\s\S]*?)<\/table>/g, (m, inner) => {
+  const heads = [...(inner.match(/<thead>[\s\S]*?<\/thead>/) || [''])[0].matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map(x => x[1].replace(/<[^>]+>/g, '').replace(/"/g, '&quot;'));
+  const body = inner.replace(/<tr>([\s\S]*?)<\/tr>/g, (r, cells) => { let i = 0; return `<tr>${cells.replace(/<td([^>]*)>/g, (t, a) => `<td${a} data-label="${heads[i++] || ''}">`)}</tr>`; });
+  return `<div class="table-wrap"><table>${body}</table></div>`;
+});
+const md = s => (s ? labelTables(frTypo(marked.parse(String(s)))) : '');
 const slugText = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/g, '').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 /* Ajoute un identifiant à chaque intertitre et construit le sommaire (si au moins 3 intertitres) */
 function withToc(html) {

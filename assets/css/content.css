@@ -142,7 +142,13 @@ a.chip[aria-current="page"] { background: var(--ink); border-color: var(--ink); 
 .carousel-btn:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
 @media (max-width: 900px) { .carousel-track { grid-template-columns: none; grid-auto-columns: calc((100% - 24px) / 2); } }
 @media (max-width: 600px) { .carousel-track { grid-template-columns: none; grid-auto-columns: 82%; } }
-.prose .table-scroll { overflow-x: auto; margin: 24px 0; -webkit-overflow-scrolling: touch; }
-.prose .table-scroll table { min-width: 640px; }
-.prose .table-scroll:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+.prose .table-wrap { margin: 24px 0; }
+/* Mobile : chaque ligne devient une fiche lisible, sans défilement horizontal */
+@media (max-width: 700px) {
+  .prose .table-wrap thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .prose .table-wrap table, .prose .table-wrap tbody, .prose .table-wrap tr, .prose .table-wrap td { display: block; width: 100%; }
+  .prose .table-wrap tr { padding: 12px 14px; margin-bottom: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  .prose .table-wrap td { display: grid; grid-template-columns: 7.5em 1fr; gap: 10px; padding: 4px 0; border: 0; }
+  .prose .table-wrap td::before { content: attr(data-label); font-size: 12px; color: var(--ink-3); padding-top: 2px; }
+}
 @media (max-width: 600px) { .toc .toc-sub { display: none; } }
