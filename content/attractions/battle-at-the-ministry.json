@@ -12,18 +12,22 @@
     "qualite": 20,
     "impact": 20
   },
-  "tested": true,
-  "evaluated_on": "2025-09-01",
+  "legacy_score": null,
   "badges": [
     "theme-master"
   ],
+  "operation": "en-service",
+  "operation_note": "",
+  "replaced_by": "",
+  "replaced_by_note": "",
+  "tested": true,
+  "evaluated_on": "2025-09-01",
   "verdict": "La plus immersive des attractions réalisées à ce jour : l’expérience embarque le visiteur dès l’entrée du land. On rejoint le ministère britannique de la Magie par la Métro-Floo, depuis le Paris des sorciers, pour assister au procès de Dolores Ombrage, dans un véhicule qui se déplace dans toutes les directions et accueille jusqu’à 14 passagers.",
   "likes": [],
   "dislikes": [],
   "body": "",
   "disclosure": "",
-  "operation": "en-service",
-  "photo": "",
-  "photo_credit": "",
+  "photo": "/assets/uploads/Attraction/harry-potter-battle-at-the-ministry.jpg",
+  "photo_credit": "© Universal",
   "published": true
 }
