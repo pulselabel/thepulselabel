@@ -1,0 +1,27 @@
+{
+  "title": "Hiccup’s Wing Gliders",
+  "park": "universal-epic-universe",
+  "type": "rollercoaster",
+  "model": "Family Launch Coaster",
+  "manufacturer": "Intamin",
+  "year": 2025,
+  "scores": {
+    "sensations": 14,
+    "immersion": 20,
+    "technicite": 10,
+    "qualite": 16,
+    "impact": 14
+  },
+  "tested": true,
+  "evaluated_on": "2025-09-01",
+  "badges": [],
+  "verdict": "Montagne russe familiale à double lancement, montée dans l'une des machines volantes d'Harold, qui donne la sensation de survoler Berk à dos de dragon en toute légèreté, le tracé est très bien conçu.",
+  "likes": [],
+  "dislikes": [],
+  "body": "",
+  "disclosure": "",
+  "operation": "en-service",
+  "photo": "",
+  "photo_credit": "",
+  "published": true
+}

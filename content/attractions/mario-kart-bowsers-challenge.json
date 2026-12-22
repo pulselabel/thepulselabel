@@ -1,0 +1,29 @@
+{
+  "title": "Mario Kart: Bowser’s Challenge",
+  "park": "universal-epic-universe",
+  "type": "darkride",
+  "model": "Dark ride interactif en réalité augmentée",
+  "manufacturer": "MTS Systems",
+  "year": 2025,
+  "scores": {
+    "sensations": 8,
+    "immersion": 20,
+    "technicite": 16,
+    "qualite": 16,
+    "impact": 18
+  },
+  "tested": true,
+  "evaluated_on": "2025-09-01",
+  "badges": [
+    "theme-master"
+  ],
+  "verdict": "Parcours scénique interactif où l'on rejoint l'équipe Mario contre l'équipe Bowser pour la Coupe d'or, grâce à la réalité augmentée, au projection mapping et à de grands décors. La file traverse le château de Bowser avec une immersion complète.",
+  "likes": [],
+  "dislikes": [],
+  "body": "",
+  "disclosure": "",
+  "operation": "en-service",
+  "photo": "",
+  "photo_credit": "",
+  "published": true
+}

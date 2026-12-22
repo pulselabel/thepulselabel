@@ -301,6 +301,11 @@ const articleCard = p => `<li class="post-card${p.published ? '' : ' draft'}">
 /* ── Accueil ────────────────────────────────────────────────────────────── */
 {
   const top = ranked.slice(0, CFG.top_count);
+  /* Un « Top Monde » n'a de sens qu'avec plusieurs parcs notés : en dessous du seuil, on parle de premières notes */
+  const topParks = new Set(top.map(a => a.park)).size;
+  const topReady = topParks >= (CFG.top_min_parks || 1);
+  const topTitle = topReady ? `Le ${esc(CFG.top_label)}` : 'Premières attractions notées';
+  const topLead = !top.length ? 'Bientôt en ligne.' : topReady ? `Les attractions les mieux notées par ${esc(CFG.name)}.` : `Le ${esc(CFG.top_label)} sera publié quand ${CFG.top_min_parks} parcs auront été notés. En attendant, voici nos premières notes.`;
   /* Carrousel : articles « à la une » d'abord (case cochée dans l'admin), puis les plus récents */
   const carouselPicks = [...N.filter(n => n.featured), ...N.filter(n => !n.featured)].slice(0, 8);
   const topHTML = top.length ? `<ol class="top-list">
@@ -330,8 +335,8 @@ ${top.map(a => `  <li class="top-item"><a href="/attractions/${a.slug}"><span cl
     <div class="wrap">
       <div class="section-head">
         <div>
-          <h2 class="h-sec" id="top-title">Le ${esc(CFG.top_label)}</h2>
-          <p class="lead">${top.length ? `Les attractions les mieux notées par ${esc(CFG.name)}.` : 'Bientôt en ligne.'}</p>
+          <h2 class="h-sec" id="top-title">${topTitle}</h2>
+          <p class="lead">${topLead}</p>
         </div>
         <a class="btn btn-outline" href="/classement">Classement complet</a>
       </div>

@@ -1,0 +1,27 @@
+{
+  "title": "Yoshi’s Adventure",
+  "park": "universal-epic-universe",
+  "type": "balade",
+  "model": "Omnimover",
+  "manufacturer": "Universal Creative",
+  "year": 2025,
+  "scores": {
+    "sensations": 8,
+    "immersion": 16,
+    "technicite": 8,
+    "qualite": 12,
+    "impact": 14
+  },
+  "tested": true,
+  "evaluated_on": "2025-09-01",
+  "badges": [],
+  "verdict": "Balade lente sur le dos de Yoshi à travers le Royaume Champignon, à la recherche d'œufs colorés cachés dans le décor. L'attraction la plus familiale du parc donnant une bonne vue d’ensemble.",
+  "likes": [],
+  "dislikes": [],
+  "body": "",
+  "disclosure": "",
+  "operation": "en-service",
+  "photo": "",
+  "photo_credit": "",
+  "published": true
+}

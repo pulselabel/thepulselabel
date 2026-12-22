@@ -1,0 +1,29 @@
+{
+  "title": "Monsters Unchained: The Frankenstein Experiment",
+  "park": "universal-epic-universe",
+  "type": "darkride",
+  "model": "Ride articulé",
+  "manufacturer": "KUKA",
+  "year": 2025,
+  "scores": {
+    "sensations": 12,
+    "immersion": 20,
+    "technicite": 15,
+    "qualite": 18,
+    "impact": 16
+  },
+  "tested": true,
+  "evaluated_on": "2025-09-01",
+  "badges": [
+    "theme-master"
+  ],
+  "verdict": "Parcours scénique dans les catacombes du manoir Frankenstein. Les sièges sont portés par des bras robotisés, mêlant 3D et animatroniques. La file d’attente est très immersive avec salles successives. Très bonne expérience d’immersion.",
+  "likes": [],
+  "dislikes": [],
+  "body": "",
+  "disclosure": "",
+  "operation": "en-service",
+  "photo": "",
+  "photo_credit": "",
+  "published": true
+}

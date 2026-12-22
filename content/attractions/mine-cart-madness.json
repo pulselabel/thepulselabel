@@ -1,0 +1,29 @@
+{
+  "title": "Mine-Cart Madness",
+  "park": "universal-epic-universe",
+  "type": "rollercoaster",
+  "model": "Boom Coaster",
+  "manufacturer": "Setpoint",
+  "year": 2025,
+  "scores": {
+    "sensations": 12,
+    "immersion": 16,
+    "technicite": 18,
+    "qualite": 12,
+    "impact": 14
+  },
+  "tested": true,
+  "evaluated_on": "2025-09-01",
+  "badges": [
+    "elite-creator"
+  ],
+  "verdict": "Montagne russe familiale dans l'univers de Donkey Kong Country, copie de celle d'Universal Studios Japan. Les wagonnets semblent sauter par-dessus des trous dans les rails, comme dans les niveaux de mine des jeux. L’expérience est amusante, mais le tracé est un peu brusque.",
+  "likes": [],
+  "dislikes": [],
+  "body": "",
+  "disclosure": "",
+  "operation": "en-service",
+  "photo": "",
+  "photo_credit": "",
+  "published": true
+}

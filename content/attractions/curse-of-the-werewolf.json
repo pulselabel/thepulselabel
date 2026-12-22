@@ -1,0 +1,27 @@
+{
+  "title": "Curse of the Werewolf",
+  "park": "universal-epic-universe",
+  "type": "rollercoaster",
+  "model": "Spinning coaster",
+  "manufacturer": "Mack Rides",
+  "year": 2025,
+  "scores": {
+    "sensations": 10,
+    "immersion": 12,
+    "technicite": 10,
+    "qualite": 8,
+    "impact": 8
+  },
+  "tested": true,
+  "evaluated_on": "2025-09-01",
+  "badges": [],
+  "verdict": "Montagne russe familiale à wagons tournants, inspirée du film Le Loup-Garou. Le tracé est trop court, et le faible débit fait vite grimper l’attente.",
+  "likes": [],
+  "dislikes": [],
+  "body": "",
+  "disclosure": "",
+  "operation": "en-service",
+  "photo": "",
+  "photo_credit": "",
+  "published": true
+}

@@ -11,7 +11,7 @@
     "url": "https://www.instagram.com/thepulsescore/",
     "handle": "@thepulsescore"
   },
-  "scores_live": false,
+  "scores_live": true,
   "coming_message": "Nos notes passent au nouveau barème de 10 000 XP. Elles seront publiées au fil des semaines, uniquement pour les attractions testées sur place.",
   "top_count": 10,
   "top_label": "Top 10 Monde 2027",
@@ -141,5 +141,6 @@
     "fermee-temporairement": "Fermée temporairement",
     "fermee-definitivement": "Fermée définitivement",
     "a-venir": "À venir"
-  }
+  },
+  "top_min_parks": 3
 }

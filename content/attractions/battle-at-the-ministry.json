@@ -2,25 +2,27 @@
   "title": "Harry Potter and the Battle at the Ministry",
   "park": "universal-epic-universe",
   "type": "darkride",
-  "model": "Dark ride sur mesure",
+  "model": "Dark ride multidimensionnel",
   "manufacturer": "Universal Creative",
   "year": 2025,
   "scores": {
-    "sensations": null,
-    "immersion": null,
-    "technicite": null,
-    "qualite": null,
-    "impact": null
+    "sensations": 15,
+    "immersion": 20,
+    "technicite": 18,
+    "qualite": 20,
+    "impact": 20
   },
-  "legacy_score": 19,
-  "tested": false,
-  "badges": [],
-  "evaluated_on": "",
-  "verdict": "",
+  "tested": true,
+  "evaluated_on": "2025-09-01",
+  "badges": [
+    "theme-master"
+  ],
+  "verdict": "On rejoint le ministère britannique de la Magie par la Métro-Floo, depuis le Paris des sorciers, pour assister au procès de Dolores Ombrage. Le véhicule se déplace dans toutes les directions et accueille jusqu'à 14 passagers. Attraction la plus immersive réalisée avec une expérience dès l’entrée du land qui embarque le visiteur.",
   "likes": [],
   "dislikes": [],
   "body": "",
   "disclosure": "",
+  "operation": "en-service",
   "photo": "",
   "photo_credit": "",
   "published": true
