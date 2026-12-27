@@ -148,6 +148,8 @@ const labelTables = h => h.replace(/<table>([\s\S]*?)<\/table>/g, (m, inner) => 
 });
 // Description Google : 155 caractères au plus, coupée sur un mot
 const clip = (t, n = 155) => { if (!t) return ''; t = String(t).replace(/\s+/g, ' ').trim(); if (t.length <= n) return t; const c = t.slice(0, n - 1); return c.slice(0, c.lastIndexOf(' ')).replace(/[,;:.\s]+$/, '') + '…'; };
+// Photo fondue dans la bannière du titre (parcs et articles)
+const headPhoto = (src, alt, cr) => src ? `<div class="head-photo"><img src="${esc(src)}" alt="${esc(alt || '')}" fetchpriority="high">${cr ? `<span class="head-credit">${credit(cr)}</span>` : ''}</div>` : '';
 const md = s => (s ? labelTables(frTypo(marked.parse(String(s)))) : '');
 const slugText = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/g, '').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 /* Ajoute un identifiant à chaque intertitre et construit le sommaire (si au moins 3 intertitres) */
@@ -560,12 +562,12 @@ for (const a of A) {
     const list = p.list.sort((x, y) => (y.xp ?? -1) - (x.xp ?? -1));
     const related = N.filter(n => (n.parks || []).includes(p.slug));
     const body = `<main id="contenu" class="wrap listing">
-  <header class="listing-head band-tint">
+  <header class="listing-head band-tint${p.photo ? ' has-photo' : ''}">
+    ${headPhoto(p.photo, p.photo_alt, p.photo_credit)}
     <p class="kicker">${esc(CFG.regions[p.region] || '')}</p>
     <h1 class="h-page">${esc(p.title)}</h1>
     <p class="lead">${esc([p.city, p.country].filter(Boolean).join(', '))}${p.website ? ` · <a href="${esc(p.website)}" rel="noopener" target="_blank">site officiel</a>` : ''}</p>
   </header>
-  ${p.photo ? `<figure class="article-cover park-cover"><img src="${esc(p.photo)}" alt="${esc(p.photo_alt || '')}" fetchpriority="high">${p.photo_credit ? `<figcaption>${credit(p.photo_credit)}</figcaption>` : ''}</figure>` : ''}
   ${p.body ? `<div class="prose">${md(p.body)}</div>` : ''}
   <section class="sheet-sec wide"><h2>${list.some(a => a.xp != null) && !D.coming ? 'Attractions notées' : 'Attractions'}</h2>${miniList(list)}</section>
   ${related.length ? `<section class="sheet-sec wide"><h2>Articles</h2><ul class="post-grid">${related.map(articleCard).join('')}</ul></section>` : ''}
@@ -618,12 +620,12 @@ for (const a of A) {
     const toc = withToc(md(p.body));
     const body = `<main id="contenu" class="wrap article">
   ${p.published ? '' : '<p class="draft-banner">Brouillon : cet article n’est pas publié. Il n’apparaît que dans les aperçus.</p>'}
-  <header class="article-head band-tint">
+  <header class="article-head band-tint${p.cover ? ' has-photo' : ''}">
+    ${headPhoto(p.cover, p.cover_alt, p.cover_credit)}
     <p class="kicker">${cat ? `<a href="${catHref(p.category)}">${esc(cat)}</a>` : `<a href="/articles">${esc(S_NAME)}</a>`} · <time datetime="${isoDate(p.date)}">${dateFR(p.date)}</time>${p.updated && isoDate(p.updated) !== isoDate(p.date) ? ` · mis à jour le <time datetime="${isoDate(p.updated)}">${dateFR(p.updated)}</time>` : ''}</p>
     <h1 class="h-page">${frTypo(esc(p.title))}</h1>
     ${p.excerpt ? `<p class="lead">${frTypo(esc(p.excerpt))}</p>` : ''}
   </header>
-  ${p.cover ? `<figure class="article-cover"><img src="${esc(p.cover)}" alt="${esc(p.cover_alt || '')}" fetchpriority="high">${p.cover_credit ? `<figcaption>${credit(p.cover_credit)}</figcaption>` : ''}</figure>` : ''}
   ${toc.toc}
   <div class="prose">${toc.html}</div>
   ${linked.length ? `<section class="sheet-sec"><h2>Les attractions de cet article</h2>${miniList(linked)}</section>` : ''}
