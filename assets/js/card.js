@@ -44,7 +44,7 @@
         <div class="rank"${a.rk ? ` aria-label="Rang ${a.rk}"` : ''}>${a.cs ? '' : `<b>${a.rk || '–'}</b><span>rang</span>`}</div>
         <div class="photo">
           <img src="${esc(img)}" alt="" loading="lazy" decoding="async" width="300" height="200">
-          ${a.pc ? `<small>© ${esc(a.pc)}</small>` : ''}
+          ${a.pc ? `<small>${/^(©|illustration|image|photo|crédit)|\bIA\b/i.test(a.pc) ? esc(a.pc) : `© ${esc(a.pc)}`}</small>` : ''}
         </div>
         <div class="info">
           <h2><a href="/attractions/${esc(a.s)}">${esc(a.n)}</a></h2>

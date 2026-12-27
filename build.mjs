@@ -146,6 +146,8 @@ const labelTables = h => h.replace(/<table>([\s\S]*?)<\/table>/g, (m, inner) => 
   const body = inner.replace(/<tr>([\s\S]*?)<\/tr>/g, (r, cells) => { let i = 0; return `<tr>${cells.replace(/<td([^>]*)>/g, (t, a) => `<td${a} data-label="${heads[i++] || ''}">`)}</tr>`; });
   return `<div class="table-wrap"><table>${body}</table></div>`;
 });
+// Description Google : 155 caractères au plus, coupée sur un mot
+const clip = (t, n = 155) => { if (!t) return ''; t = String(t).replace(/\s+/g, ' ').trim(); if (t.length <= n) return t; const c = t.slice(0, n - 1); return c.slice(0, c.lastIndexOf(' ')).replace(/[,;:.\s]+$/, '') + '…'; };
 const md = s => (s ? labelTables(frTypo(marked.parse(String(s)))) : '');
 const slugText = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/g, '').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 /* Ajoute un identifiant à chaque intertitre et construit le sommaire (si au moins 3 intertitres) */
@@ -376,8 +378,10 @@ ${top.map(a => `  <li class="top-item"><a href="/attractions/${a.slug}"><span cl
 /* ── Classement ─────────────────────────────────────────────────────────── */
 {
   const items = ORDERED.map(compact);
-  const countries = new Set(A.map(a => a.parkObj.country)).size;
-  const parksN = new Set(A.map(a => a.park)).size;
+  // Tant que les notes sont publiées, on ne compte que les parcs et pays où au moins une attraction est notée
+  const counted = D.coming ? A : ranked;
+  const countries = new Set(counted.map(a => a.parkObj.country)).size;
+  const parksN = new Set(counted.map(a => a.park)).size;
   const sel = (id, label) => `<div class="field"><label for="${id}">${label}</label><select id="${id}"><option value="all">Tous</option></select></div>`;
   const body = `<main id="contenu">
   <section class="wrap rk-head band-tint">
@@ -395,7 +399,7 @@ ${top.map(a => `  <li class="top-item"><a href="/attractions/${a.slug}"><span cl
       </dl>
     </details>
     ${D.coming ? `<p class="coming-note">${esc(CFG.coming_message || '')}</p>` : ''}
-    <div class="rk-stats">${D.coming ? `<span><b>${A.length}</b> attractions</span>` : `<span><b>${ranked.length}</b> ${ranked.length > 1 ? 'attractions testées et notées' : 'attraction testée et notée'}</span>`}<span><b>${parksN}</b> parcs</span><span><b>${countries}</b> pays</span></div>
+    <div class="rk-stats">${D.coming ? `<span><b>${A.length}</b> attractions</span>` : `<span><b>${ranked.length}</b> ${ranked.length > 1 ? 'attractions testées et notées' : 'attraction testée et notée'}</span>`}<span><b>${parksN}</b> ${parksN > 1 ? 'parcs' : 'parc'}</span><span><b>${countries}</b> pays</span></div>
   </section>
 
   <div class="rk-tools" hidden>
@@ -533,9 +537,9 @@ for (const a of A) {
   ${sameParc.length ? `<section class="sheet-sec wide"><h2>Dans le même parc</h2>${miniList(sameParc)}</section>` : ''}
   ${related.length ? `<section class="sheet-sec wide"><h2>Articles liés</h2><ul class="post-grid">${related.map(articleCard).join('')}</ul></section>` : ''}
 </main>`;
-  const desc = a.verdict || `${a.title} (${p.title}, ${p.country}) : ${a.xp != null ? `${CFG.score_name} de ${fmtXP(a.xp)} XP, Tier ${t.name}` : 'fiche'}, selon ${CFG.name}. Type, modèle, constructeur et détail de la note.`;
+  const desc = clip(a.verdict) || `${a.title} (${p.title}, ${p.country}) : ${a.xp != null ? `${CFG.score_name} de ${fmtXP(a.xp)} XP, Tier ${t.name}` : 'fiche'}, selon ${CFG.name}. Type, modèle, constructeur et détail de la note.`;
   write(`/attractions/${a.slug}`, layout({
-    id: 'classement', urlPath: `/attractions/${a.slug}`, title: (a.title.length + p.title.length) > 46 ? a.title : `${a.title} (${p.title})`, description: desc,
+    id: 'classement', urlPath: `/attractions/${a.slug}`, title: (a.title.length + p.title.length) > 46 ? a.title : `${a.title} (${p.title})`, description: desc, image: a.photo || undefined,
     css: ['sheet', 'content'], body, noindex: !a.published || a.thin, image: a.photo || undefined, ogType: 'article',
     crumbs: [{ name: 'Classement', href: '/classement' }, { name: a.title }],
     jsonld: [{ '@context': 'https://schema.org', '@type': 'TouristAttraction', name: a.title, url: `${SITE}/attractions/${a.slug}`, containedInPlace: { '@type': 'AmusementPark', name: p.title, address: { '@type': 'PostalAddress', addressLocality: p.city, addressCountry: p.country } } }],
@@ -547,8 +551,8 @@ for (const a of A) {
   const withCount = P.map(p => ({ ...p, list: A.filter(a => a.park === p.slug) })).filter(p => p.list.length || p.body);
   const byRegion = Object.keys(CFG.regions).map(r => [r, withCount.filter(p => p.region === r).sort((a, b) => a.title.localeCompare(b.title, 'fr'))]).filter(([, l]) => l.length);
   const body = `<main id="contenu" class="wrap listing">
-  <header class="listing-head band-tint"><h1 class="h-page">Les parcs</h1><p class="lead">Les parcs dont au moins une attraction est notée par ${esc(CFG.name)}, classés par zone géographique.</p></header>
-  ${byRegion.map(([r, list]) => `<section class="park-region"><h2>${CFG.regions[r]}</h2><ul class="park-grid">${list.map(p => `<li><a href="/parcs/${p.slug}"><span class="park-name">${esc(p.title)}</span><span class="park-where">${esc([p.city, p.country].filter(Boolean).join(', '))}</span><span class="park-count">${p.list.length} attraction${p.list.length > 1 ? 's' : ''}</span></a></li>`).join('')}</ul></section>`).join('\n  ')}
+  <header class="listing-head band-tint"><h1 class="h-page">Les parcs</h1><p class="lead">Les parcs suivis par ${esc(CFG.name)}, classés par zone géographique, avec le nombre d’attractions déjà notées.</p></header>
+  ${byRegion.map(([r, list]) => `<section class="park-region"><h2>${CFG.regions[r]}</h2><ul class="park-grid">${list.map(p => `<li><a href="/parcs/${p.slug}"><span class="park-name">${esc(p.title)}</span><span class="park-where">${esc([p.city, p.country].filter(Boolean).join(', '))}</span><span class="park-count">${(() => { const n = p.list.filter(a => a.xp != null && !D.coming).length; return n ? `${n} attraction${n > 1 ? 's' : ''} notée${n > 1 ? 's' : ''}` : 'Notes à venir'; })()}</span></a></li>`).join('')}</ul></section>`).join('\n  ')}
 </main>`;
   write('/parcs', layout({ id: 'parcs', urlPath: '/parcs', title: 'Les parcs', description: `Les parcs d’attractions et parcs à thème évalués par ${CFG.name}, par zone géographique, avec leurs attractions notées en XP.`, css: ['content'], body, crumbs: [{ name: 'Parcs' }] }));
 
