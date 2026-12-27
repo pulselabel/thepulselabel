@@ -138,6 +138,7 @@ collections:
           - { label: Océanie, value: oceanie }
           - { label: Afrique, value: afrique }
       - { label: Site officiel, name: website, widget: string, required: false }
+      - { label: Resort, name: resort, widget: string, required: false, hint: "Nom du complexe, écrit exactement pareil pour tous ses parcs (ex. Universal Orlando Resort). Les parcs d’un même resort se renvoient l’un vers l’autre en bas de fiche." }
       - { label: Photo du parc, name: photo, widget: image, required: false, hint: "Affichée en haut de la fiche et lors des partages. Format paysage, 1600 px de large environ, en JPG. Uniquement une photo dont vous avez les droits." }
       - { label: Description de la photo, name: photo_alt, widget: string, required: false, hint: "Ce que montre la photo, en une phrase (lu par les lecteurs d’écran et Google)." }
       - { label: Crédit de la photo, name: photo_credit, widget: string, required: false, hint: "Ex. © Universal, ou votre nom si c’est votre photo." }

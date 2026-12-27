@@ -551,16 +551,19 @@ for (const a of A) {
 /* ── Parcs ──────────────────────────────────────────────────────────────── */
 {
   const withCount = P.map(p => ({ ...p, list: A.filter(a => a.park === p.slug) })).filter(p => p.list.length || p.body);
+  const parkCard = p => `<li><a href="/parcs/${p.slug}"><span class="park-name">${esc(p.title)}</span><span class="park-where">${esc([p.city, p.country].filter(Boolean).join(', '))}</span><span class="park-count">${(() => { const n = p.list.filter(a => a.xp != null && !D.coming).length; return n ? `${n} attraction${n > 1 ? 's' : ''} notée${n > 1 ? 's' : ''}` : 'Notes à venir'; })()}</span></a></li>`;
   const byRegion = Object.keys(CFG.regions).map(r => [r, withCount.filter(p => p.region === r).sort((a, b) => a.title.localeCompare(b.title, 'fr'))]).filter(([, l]) => l.length);
   const body = `<main id="contenu" class="wrap listing">
   <header class="listing-head band-tint"><h1 class="h-page">Les parcs</h1><p class="lead">Les parcs suivis par ${esc(CFG.name)}, classés par zone géographique, avec le nombre d’attractions déjà notées.</p></header>
-  ${byRegion.map(([r, list]) => `<section class="park-region"><h2>${CFG.regions[r]}</h2><ul class="park-grid">${list.map(p => `<li><a href="/parcs/${p.slug}"><span class="park-name">${esc(p.title)}</span><span class="park-where">${esc([p.city, p.country].filter(Boolean).join(', '))}</span><span class="park-count">${(() => { const n = p.list.filter(a => a.xp != null && !D.coming).length; return n ? `${n} attraction${n > 1 ? 's' : ''} notée${n > 1 ? 's' : ''}` : 'Notes à venir'; })()}</span></a></li>`).join('')}</ul></section>`).join('\n  ')}
+  ${byRegion.map(([r, list]) => `<section class="park-region"><h2>${CFG.regions[r]}</h2><ul class="park-grid">${list.map(parkCard).join('')}</ul></section>`).join('\n  ')}
 </main>`;
   write('/parcs', layout({ id: 'parcs', urlPath: '/parcs', title: 'Les parcs', description: `Les parcs d’attractions et parcs à thème évalués par ${CFG.name}, par zone géographique, avec leurs attractions notées en XP.`, css: ['content'], body, crumbs: [{ name: 'Parcs' }] }));
 
   for (const p of withCount) {
     const list = p.list.sort((x, y) => (y.xp ?? -1) - (x.xp ?? -1));
     const related = N.filter(n => (n.parks || []).includes(p.slug));
+    // Les autres parcs du même resort (champ « Resort » dans l'admin), s'ils ont une fiche
+    const siblings = p.resort ? withCount.filter(o => o.resort === p.resort && o.slug !== p.slug).sort((a, b) => a.title.localeCompare(b.title, 'fr')) : [];
     const body = `<main id="contenu" class="wrap listing">
   <header class="listing-head band-tint${p.photo ? ' has-photo' : ''}">
     ${headPhoto(p.photo, p.photo_alt, p.photo_credit)}
@@ -571,6 +574,7 @@ for (const a of A) {
   ${p.body ? `<div class="prose">${md(p.body)}</div>` : ''}
   <section class="sheet-sec wide"><h2>${list.some(a => a.xp != null) && !D.coming ? 'Attractions notées' : 'Attractions'}</h2>${miniList(list)}</section>
   ${related.length ? `<section class="sheet-sec wide"><h2>Articles</h2><ul class="post-grid">${related.map(articleCard).join('')}</ul></section>` : ''}
+  ${siblings.length ? `<section class="sheet-sec wide"><h2>Les autres parcs ${esc(p.resort)}</h2><ul class="park-grid">${siblings.map(parkCard).join('')}</ul></section>` : ''}
 </main>`;
     write(`/parcs/${p.slug}`, layout({ id: 'parcs', urlPath: `/parcs/${p.slug}`, title: `${p.title} : attractions notées`, description: `${p.title} (${[p.city, p.country].filter(Boolean).join(', ')}) : les attractions du parc et leur ${CFG.score_name} en XP, selon ${CFG.name}.`, css: ['content'], body, image: p.photo || undefined, crumbs: [{ name: 'Parcs', href: '/parcs' }, { name: p.title }], noindex: !p.body && !list.some(a => a.published && !a.thin) }), { sitemap: !!p.body || list.some(a => a.published && !a.thin) });
   }
