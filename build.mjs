@@ -565,11 +565,12 @@ for (const a of A) {
     <h1 class="h-page">${esc(p.title)}</h1>
     <p class="lead">${esc([p.city, p.country].filter(Boolean).join(', '))}${p.website ? ` · <a href="${esc(p.website)}" rel="noopener" target="_blank">site officiel</a>` : ''}</p>
   </header>
+  ${p.photo ? `<figure class="article-cover park-cover"><img src="${esc(p.photo)}" alt="${esc(p.photo_alt || '')}" fetchpriority="high">${p.photo_credit ? `<figcaption>${credit(p.photo_credit)}</figcaption>` : ''}</figure>` : ''}
   ${p.body ? `<div class="prose">${md(p.body)}</div>` : ''}
-  <section class="sheet-sec wide"><h2>Attractions notées</h2>${miniList(list)}</section>
+  <section class="sheet-sec wide"><h2>${list.some(a => a.xp != null) && !D.coming ? 'Attractions notées' : 'Attractions'}</h2>${miniList(list)}</section>
   ${related.length ? `<section class="sheet-sec wide"><h2>Articles</h2><ul class="post-grid">${related.map(articleCard).join('')}</ul></section>` : ''}
 </main>`;
-    write(`/parcs/${p.slug}`, layout({ id: 'parcs', urlPath: `/parcs/${p.slug}`, title: `${p.title} : attractions notées`, description: `${p.title} (${[p.city, p.country].filter(Boolean).join(', ')}) : les attractions du parc et leur ${CFG.score_name} en XP, selon ${CFG.name}.`, css: ['content'], body, crumbs: [{ name: 'Parcs', href: '/parcs' }, { name: p.title }], noindex: !p.body && !list.some(a => a.published && !a.thin) }), { sitemap: !!p.body || list.some(a => a.published && !a.thin) });
+    write(`/parcs/${p.slug}`, layout({ id: 'parcs', urlPath: `/parcs/${p.slug}`, title: `${p.title} : attractions notées`, description: `${p.title} (${[p.city, p.country].filter(Boolean).join(', ')}) : les attractions du parc et leur ${CFG.score_name} en XP, selon ${CFG.name}.`, css: ['content'], body, image: p.photo || undefined, crumbs: [{ name: 'Parcs', href: '/parcs' }, { name: p.title }], noindex: !p.body && !list.some(a => a.published && !a.thin) }), { sitemap: !!p.body || list.some(a => a.published && !a.thin) });
   }
 }
 

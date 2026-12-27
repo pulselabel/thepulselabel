@@ -23,7 +23,7 @@
     { k: 'park', url: 'parc', prop: 'ps', el: '#f-park', all: 'Tous les parcs', label: v => (ALL.find(a => a.ps === v) || {}).p || v },
     { k: 'maker', url: 'constructeur', prop: 'mf', el: '#f-maker', all: 'Tous les constructeurs' },
     { k: 'tier', url: 'tier', prop: 'tn', el: '#f-tier', all: 'Tous les Tiers' },
-    { k: 'status', url: 'statut', prop: 'st', el: '#f-status', all: 'Toutes' },
+    { k: 'status', url: 'statut', prop: 'st', el: '#f-status', all: 'Toutes', def: 'Testées' },
     { k: 'op', url: 'exploitation', prop: 'opn', el: '#f-op', all: 'Toutes' },
   ];
   // Mode « notes à venir » : les filtres de score n'existent pas dans la page
@@ -33,7 +33,9 @@
 
   const params = new URLSearchParams(location.search);
   const state = { q: params.get('q') || '', type: params.get('type') || 'all', sort: params.get('tri') || DEFAULT_SORT, limit: PAGE };
-  FILTERS.forEach(f => { state[f.k] = params.get(f.url) || 'all'; });
+  // Par défaut, le classement n'affiche que les attractions testées (« ?statut=toutes » pour tout voir)
+  const DEF = f => f.def || 'all';
+  FILTERS.forEach(f => { const v = params.get(f.url); state[f.k] = v === 'toutes' ? 'all' : (v || DEF(f)); });
 
   function matches(a, ignore) {
     if (state.q && !a._hay.includes(norm(state.q))) return false;
@@ -80,13 +82,13 @@
     const p = new URLSearchParams();
     if (state.q) p.set('q', state.q);
     if (state.type !== 'all') p.set('type', state.type);
-    FILTERS.forEach(f => { if (state[f.k] !== 'all') p.set(f.url, state[f.k]); });
+    FILTERS.forEach(f => { if (state[f.k] !== DEF(f)) p.set(f.url, state[f.k] === 'all' ? 'toutes' : state[f.k]); });
     if (state.sort !== DEFAULT_SORT) p.set('tri', state.sort);
     const qs = p.toString();
     history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
   }
 
-  const activeCount = () => [state.q, state.type !== 'all', ...FILTERS.map(f => state[f.k] !== 'all')].filter(Boolean).length;
+  const activeCount = () => [state.q, state.type !== 'all', ...FILTERS.map(f => state[f.k] !== DEF(f))].filter(Boolean).length;
 
   function render() {
     renderControls();
@@ -94,7 +96,9 @@
     const list = ALL.filter(a => matches(a)).sort(SORTS[state.sort] || byXP);
     const shown = list.slice(0, state.limit);
     const n = activeCount();
-    $('#summary-count').textContent = `${list.length} attraction${list.length > 1 ? 's' : ''}${n ? ' pour ces filtres' : ''}`;
+    const untested = state.status === 'Testées' ? ALL.filter(a => a.st !== 'Testées' && matches(a, 'status')).length : 0;
+    $('#summary-count').innerHTML = `${list.length} attraction${list.length > 1 ? 's' : ''} ${state.status === 'Testées' ? (list.length > 1 ? 'notées' : 'notée') : ''}${n ? ' pour ces filtres' : ''}`
+      + (untested ? ` · <button type="button" class="link-btn" data-show-untested>voir aussi les ${untested} à évaluer</button>` : '');
     $('#reset').hidden = !n;
     $('#filters-count').textContent = (n + (state.sort !== DEFAULT_SORT ? 1 : 0)) || '';
     $('#filters-apply').textContent = list.length ? `Voir ${list.length === 1 ? 'le résultat' : `les ${list.length} résultats`}` : 'Aucun résultat';
@@ -149,7 +153,11 @@
     }
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('open')) { setPanel(false); toggle.focus(); } });
-  function reset() { Object.assign(state, { q: '', type: 'all', limit: PAGE }); FILTERS.forEach(f => { state[f.k] = 'all'; }); render(); }
+  document.addEventListener('click', e => {
+    if (!e.target.closest('[data-show-untested]')) return;
+    state.status = 'all'; state.limit = PAGE; render();
+  });
+  function reset() { Object.assign(state, { q: '', type: 'all', limit: PAGE }); FILTERS.forEach(f => { state[f.k] = DEF(f); }); render(); }
   $('#reset').addEventListener('click', reset);
   document.addEventListener('click', e => { if (e.target.closest('[data-reset]')) reset(); });
 

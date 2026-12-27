@@ -105,3 +105,7 @@ Pour rester cohérent dans vos futurs textes (réseaux sociaux, presse, nouvelle
 - ne jamais associer un Tier bas à la sécurité (« dangereuse », « défaillante ») ;
 - remplir « Date d’évaluation » pour chaque note et « Transparence » en cas d’invitation ;
 - ne promettre que ce qui est fait pour toutes les attractions (nombre de passages, fréquence).
+
+## Slogan
+
+Le slogan « Every attraction has a score. » (`tagline` dans site.config.json) est la signature du site : il reste en anglais et ne se modifie jamais.
