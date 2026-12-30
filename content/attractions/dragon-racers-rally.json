@@ -15,9 +15,11 @@
   "tested": true,
   "evaluated_on": "2025-09-01",
   "badges": [],
-  "verdict": "Une attraction de courte durée. Deux grands bras envoient les passagers planer dans le ciel, et chacun contrôle l’inclinaison et la rotation de son siège.",
+  "verdict": "Deux grands bras envoient les passagers planer dans le ciel ; chacun contrôle l’inclinaison et la rotation de son siège.",
   "likes": [],
-  "dislikes": [],
+  "dislikes": [
+    "Une attraction de courte durée"
+  ],
   "body": "",
   "disclosure": "",
   "operation": "en-service",

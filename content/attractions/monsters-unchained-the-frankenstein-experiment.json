@@ -17,8 +17,11 @@
   "badges": [
     "theme-master"
   ],
-  "verdict": "Une très bonne expérience d’immersion, qui commence dans une file d’attente aux salles successives. Le parcours plonge dans les catacombes du manoir Frankenstein, sur des sièges portés par des bras robotisés, entre projections 3D et animatroniques.",
-  "likes": [],
+  "verdict": "Parcours scénique dans les catacombes du manoir Frankenstein, sur des sièges portés par des bras robotisés, entre projections 3D et animatroniques.",
+  "likes": [
+    "Une très bonne expérience d’immersion",
+    "Une file d’attente très immersive, aux salles successives"
+  ],
   "dislikes": [],
   "body": "",
   "disclosure": "",

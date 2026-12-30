@@ -17,8 +17,11 @@
   "badges": [
     "theme-master"
   ],
-  "verdict": "Une immersion complète, dès la file d’attente qui traverse le château de Bowser. Dans ce parcours interactif, on rejoint l’équipe Mario contre l’équipe Bowser pour la Coupe d’or, grâce à la réalité augmentée, au projection mapping et à de grands décors.",
-  "likes": [],
+  "verdict": "Parcours interactif où l’on rejoint l’équipe Mario contre l’équipe Bowser pour la Coupe d’or, en réalité augmentée et projection mapping.",
+  "likes": [
+    "Une immersion complète",
+    "Une file d’attente qui traverse le château de Bowser"
+  ],
   "dislikes": [],
   "body": "",
   "disclosure": "",

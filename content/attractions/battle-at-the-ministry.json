@@ -22,8 +22,12 @@
   "replaced_by_note": "",
   "tested": true,
   "evaluated_on": "2025-09-01",
-  "verdict": "La plus immersive des attractions réalisées à ce jour : l’expérience embarque le visiteur dès l’entrée du land. On rejoint le ministère britannique de la Magie par la Métro-Floo, depuis le Paris des sorciers, pour assister au procès de Dolores Ombrage, dans un véhicule qui se déplace dans toutes les directions et accueille jusqu’à 14 passagers.",
-  "likes": [],
+  "verdict": "Parcours scénique au ministère de la Magie : on y arrive par la Métro-Floo, depuis le Paris des sorciers, pour assister au procès de Dolores Ombrage.",
+  "likes": [
+    "La plus immersive des attractions réalisées à ce jour",
+    "Une expérience qui embarque le visiteur dès l’entrée du land",
+    "Un véhicule qui se déplace dans toutes les directions"
+  ],
   "dislikes": [],
   "body": "",
   "disclosure": "",

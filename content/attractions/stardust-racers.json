@@ -15,9 +15,13 @@
   "tested": true,
   "evaluated_on": "2025-09-01",
   "badges": [],
-  "verdict": "Des sensations au sommet, mais un décor peu développé, en particulier sur le parcours. Deux trains lancés se font la course, avec un moment fort : le « Celestial Spin », un croisement inversé des deux trains.",
-  "likes": [],
-  "dislikes": [],
+  "verdict": "Montagne russe en duel : deux trains lancés se font la course, avec le « Celestial Spin », un croisement inversé des deux trains.",
+  "likes": [
+    "Des sensations au sommet"
+  ],
+  "dislikes": [
+    "Un décor peu développé, en particulier sur le parcours"
+  ],
   "body": "",
   "disclosure": "",
   "operation": "en-service",

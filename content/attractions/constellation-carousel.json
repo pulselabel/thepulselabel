@@ -20,8 +20,10 @@
   "replaced_by_note": "",
   "tested": true,
   "evaluated_on": "2025-09-01",
-  "verdict": "Le plus : les illuminations de nuit, qui rendent l’expérience féerique. Un manège classique revisité, dont les montures, des animaux tirés des constellations, avancent, reculent, pivotent sur 360° et s’élèvent jusqu’à environ 1,80 m.",
-  "likes": [],
+  "verdict": "Manège revisité dont les montures, des animaux tirés des constellations, avancent, reculent, pivotent sur 360° et s’élèvent jusqu’à 1,80 m environ.",
+  "likes": [
+    "Les illuminations de nuit, qui rendent l’expérience féerique"
+  ],
   "dislikes": [],
   "body": "",
   "disclosure": "",

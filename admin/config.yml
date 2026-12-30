@@ -100,9 +100,9 @@ collections:
       - { label: Remplacée par (texte), name: replaced_by_note, widget: string, required: false, hint: "Si la remplaçante n’a pas encore de fiche. Ex. « Indiana Jones (ouverture prévue en 2027) »." }
       - { label: Testée par l’évaluateur, name: tested, widget: boolean, default: false, hint: "Cochez uniquement si vous avez fait l’attraction vous-même. Sinon, la fiche s’affiche « Pas encore testée », sans score." }
       - { label: Date de la visite (test), name: evaluated_on, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false, hint: "Obligatoire dès que l’attraction est testée." }
-      - { label: Verdict en une phrase, name: verdict, widget: string, required: false, hint: "Affiché sous le titre et utilisé comme description pour Google (150 caractères environ)." }
-      - { label: On a aimé, name: likes, widget: list, required: false, field: { label: Point fort, name: item, widget: string } }
-      - { label: On a moins aimé, name: dislikes, widget: list, required: false, field: { label: Point faible, name: item, widget: string } }
+      - { label: Résumé de l’attraction, name: verdict, widget: string, required: false, hint: "Description rapide et factuelle (ce qu’est l’attraction), affichée sous le titre et utilisée par Google. 160 caractères maximum. Votre avis va dans « On a aimé » et « On a moins aimé »." }
+      - { label: On a aimé, name: likes, widget: list, required: false, hint: "Votre avis : un point fort par ligne.", field: { label: Point fort, name: item, widget: string } }
+      - { label: On a moins aimé, name: dislikes, widget: list, required: false, hint: "Votre avis : un point faible par ligne.", field: { label: Point faible, name: item, widget: string } }
       - { label: Avis détaillé, name: body, widget: markdown, required: false }
       - { label: Transparence (visite invitée, partenariat), name: disclosure, widget: string, required: false }
       - { label: Photo, name: photo, widget: image, required: false, hint: "Uniquement une photo dont vous avez les droits." }
