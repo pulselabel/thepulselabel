@@ -6,7 +6,7 @@
   "manufacturer": "Universal Creative",
   "year": 2025,
   "scores": {
-    "sensations": 4,
+    "sensations": 8,
     "immersion": 14,
     "technicite": 8,
     "qualite": 12,
@@ -22,9 +22,12 @@
   "evaluated_on": "2025-09-01",
   "verdict": "Manège revisité dont les montures, des animaux tirés des constellations, avancent, reculent, pivotent sur 360° et s’élèvent jusqu’à 1,80 m environ.",
   "likes": [
-    "Les illuminations de nuit, qui rendent l’expérience féerique"
+    "Les illuminations de nuit, qui rendent l’expérience féerique",
+    "La rotation des montures, qui la distingue des carrousels classiques"
   ],
-  "dislikes": [],
+  "dislikes": [
+    "En dehors de l’ambiance de nuit, une attraction qui laisse peu de souvenirs et qu’on recommande peu"
+  ],
   "body": "",
   "disclosure": "",
   "photo": "/assets/uploads/Attraction/constellation-carousel.jpg",
