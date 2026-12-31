@@ -12,9 +12,14 @@
     "qualite": 12,
     "impact": 14
   },
+  "legacy_score": null,
+  "badges": [],
+  "operation": "en-service",
+  "operation_note": "",
+  "replaced_by": "",
+  "replaced_by_note": "",
   "tested": true,
   "evaluated_on": "2025-09-01",
-  "badges": [],
   "verdict": "Balade lente sur le dos de Yoshi à travers le Royaume Champignon, à la recherche d’œufs colorés cachés dans le décor.",
   "likes": [
     "L’attraction la plus familiale du parc",
@@ -25,8 +30,7 @@
   ],
   "body": "",
   "disclosure": "",
-  "operation": "en-service",
-  "photo": "",
-  "photo_credit": "",
+  "photo": "/assets/uploads/Attraction/Yoshis-Adventure.jpg",
+  "photo_credit": "Universal",
   "published": true
 }
