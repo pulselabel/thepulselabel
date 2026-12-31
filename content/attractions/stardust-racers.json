@@ -12,9 +12,14 @@
     "qualite": 20,
     "impact": 18
   },
+  "legacy_score": null,
+  "badges": [],
+  "operation": "en-service",
+  "operation_note": "",
+  "replaced_by": "",
+  "replaced_by_note": "",
   "tested": true,
   "evaluated_on": "2025-09-01",
-  "badges": [],
   "verdict": "Montagne russe en duel : deux trains lancés se font la course, avec le « Celestial Spin », un croisement inversé des deux trains.",
   "likes": [
     "Un double boost au lancement, une belle surprise",
@@ -27,8 +32,7 @@
   ],
   "body": "",
   "disclosure": "",
-  "operation": "en-service",
-  "photo": "",
-  "photo_credit": "",
+  "photo": "/assets/uploads/Attraction/stardust-racers.png",
+  "photo_credit": "ElyKeuch",
   "published": true
 }
