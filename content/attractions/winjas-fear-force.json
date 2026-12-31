@@ -6,11 +6,11 @@
   "manufacturer": "Maurer Rides",
   "year": 2002,
   "scores": {
-    "sensations": 12.5,
-    "immersion": 12,
-    "technicite": 13,
-    "qualite": 11,
-    "impact": 13
+    "sensations": 9,
+    "immersion": 8,
+    "technicite": 9.5,
+    "qualite": 6.5,
+    "impact": 9.5
   },
   "tested": true,
   "evaluated_on": "2026-10-01",

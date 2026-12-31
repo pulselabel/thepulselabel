@@ -6,11 +6,11 @@
   "manufacturer": "Intamin",
   "year": 2025,
   "scores": {
-    "sensations": 14,
+    "sensations": 11,
     "immersion": 20,
-    "technicite": 10,
-    "qualite": 16,
-    "impact": 14
+    "technicite": 5,
+    "qualite": 14,
+    "impact": 11
   },
   "legacy_score": null,
   "badges": [],

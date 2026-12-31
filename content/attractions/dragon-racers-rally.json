@@ -6,11 +6,11 @@
   "manufacturer": "Gerstlauer",
   "year": 2025,
   "scores": {
-    "sensations": 12,
-    "immersion": 12,
-    "technicite": 12,
-    "qualite": 8,
-    "impact": 8
+    "sensations": 8,
+    "immersion": 8,
+    "technicite": 8,
+    "qualite": 2,
+    "impact": 2
   },
   "legacy_score": null,
   "badges": [],

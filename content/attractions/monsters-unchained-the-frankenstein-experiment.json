@@ -6,11 +6,11 @@
   "manufacturer": "KUKA",
   "year": 2025,
   "scores": {
-    "sensations": 12,
+    "sensations": 8,
     "immersion": 20,
-    "technicite": 15,
-    "qualite": 18,
-    "impact": 16
+    "technicite": 12.5,
+    "qualite": 17,
+    "impact": 14
   },
   "legacy_score": null,
   "badges": [

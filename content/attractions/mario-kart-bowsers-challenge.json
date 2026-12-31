@@ -6,11 +6,11 @@
   "manufacturer": "MTS Systems",
   "year": 2025,
   "scores": {
-    "sensations": 8,
+    "sensations": 2,
     "immersion": 20,
-    "technicite": 16,
-    "qualite": 16,
-    "impact": 18
+    "technicite": 14,
+    "qualite": 14,
+    "impact": 17
   },
   "legacy_score": null,
   "badges": [

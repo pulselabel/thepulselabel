@@ -6,11 +6,11 @@
   "manufacturer": "Huss",
   "year": 2007,
   "scores": {
-    "sensations": 15,
+    "sensations": 12.5,
     "immersion": 20,
-    "technicite": 13,
-    "qualite": 15,
-    "impact": 16
+    "technicite": 9.5,
+    "qualite": 12.5,
+    "impact": 14
   },
   "tested": true,
   "evaluated_on": "2026-10-01",

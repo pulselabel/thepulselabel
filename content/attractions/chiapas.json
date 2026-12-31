@@ -6,11 +6,11 @@
   "manufacturer": "Intamin",
   "year": 2014,
   "scores": {
-    "sensations": 14,
-    "immersion": 16,
-    "technicite": 14,
-    "qualite": 15,
-    "impact": 16
+    "sensations": 11,
+    "immersion": 14,
+    "technicite": 11,
+    "qualite": 12.5,
+    "impact": 14
   },
   "tested": true,
   "evaluated_on": "2026-10-01",

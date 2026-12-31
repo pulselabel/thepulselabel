@@ -6,11 +6,11 @@
   "manufacturer": "Hafema",
   "year": 2002,
   "scores": {
-    "sensations": 12,
-    "immersion": 15,
-    "technicite": 14,
-    "qualite": 15,
-    "impact": 12
+    "sensations": 8,
+    "immersion": 12.5,
+    "technicite": 11,
+    "qualite": 12.5,
+    "impact": 8
   },
   "tested": true,
   "evaluated_on": "2026-10-01",

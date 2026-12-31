@@ -6,11 +6,11 @@
   "manufacturer": "Setpoint",
   "year": 2025,
   "scores": {
-    "sensations": 12,
-    "immersion": 16,
-    "technicite": 18,
-    "qualite": 12,
-    "impact": 14
+    "sensations": 8,
+    "immersion": 14,
+    "technicite": 17,
+    "qualite": 8,
+    "impact": 11
   },
   "legacy_score": null,
   "badges": [

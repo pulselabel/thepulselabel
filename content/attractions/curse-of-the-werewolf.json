@@ -6,11 +6,11 @@
   "manufacturer": "Mack Rides",
   "year": 2025,
   "scores": {
-    "sensations": 10,
-    "immersion": 12,
-    "technicite": 10,
-    "qualite": 8,
-    "impact": 8
+    "sensations": 5,
+    "immersion": 8,
+    "technicite": 5,
+    "qualite": 2,
+    "impact": 2
   },
   "legacy_score": null,
   "badges": [],

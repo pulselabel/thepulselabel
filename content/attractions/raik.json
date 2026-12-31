@@ -6,11 +6,11 @@
   "manufacturer": "Vekoma",
   "year": 2016,
   "scores": {
-    "sensations": 11,
-    "immersion": 18,
-    "technicite": 10,
-    "qualite": 12,
-    "impact": 10
+    "sensations": 6.5,
+    "immersion": 17,
+    "technicite": 5,
+    "qualite": 8,
+    "impact": 5
   },
   "tested": true,
   "evaluated_on": "2026-10-01",
