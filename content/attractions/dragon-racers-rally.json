@@ -12,9 +12,14 @@
     "qualite": 8,
     "impact": 8
   },
+  "legacy_score": null,
+  "badges": [],
+  "operation": "en-service",
+  "operation_note": "",
+  "replaced_by": "",
+  "replaced_by_note": "",
   "tested": true,
   "evaluated_on": "2025-09-01",
-  "badges": [],
   "verdict": "Deux grands bras envoient les passagers planer dans le ciel ; chacun contrôle l’inclinaison et la rotation de son siège.",
   "likes": [
     "Le contrôle du siège, qui permet d’ajuster l’expérience et les sensations",
@@ -26,8 +31,7 @@
   ],
   "body": "",
   "disclosure": "",
-  "operation": "en-service",
-  "photo": "",
-  "photo_credit": "",
+  "photo": "/assets/uploads/Attraction/dragon-racers-rally.jpg",
+  "photo_credit": "Universal",
   "published": true
 }
