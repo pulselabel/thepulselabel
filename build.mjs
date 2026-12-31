@@ -111,9 +111,10 @@ for (const a of attractions) {
 const P = parks.filter(p => p.published !== false);
 const N = articles.filter(visible).sort((a, b) => new Date(b.date) - new Date(a.date));
 
-// Rang : par XP décroissants ; deux scores égaux partagent le même rang
-const ranked = A.filter(a => a.xp != null && !a.closed).sort((a, b) => b.xp - a.xp || a.title.localeCompare(b.title, 'fr'));
-ranked.forEach((a, i) => { a.rank = i > 0 && ranked[i - 1].xp === a.xp ? ranked[i - 1].rank : i + 1; });
+// Rang : par XP décroissants ; à XP égaux, la note Sensations départage ; égalité parfaite = même rang
+const sens = a => Number(a.scores?.sensations) || 0;
+const ranked = A.filter(a => a.xp != null && !a.closed).sort((a, b) => b.xp - a.xp || sens(b) - sens(a) || a.title.localeCompare(b.title, 'fr'));
+ranked.forEach((a, i) => { const p = ranked[i - 1]; a.rank = i > 0 && p.xp === a.xp && sens(p) === sens(a) ? p.rank : i + 1; });
 const unrated = A.filter(a => a.xp == null || a.closed).sort((a, b) => (b.closed && b.xp != null) - (a.closed && a.xp != null) || a.title.localeCompare(b.title, 'fr'));
 const ORDERED = [...ranked, ...unrated];
 

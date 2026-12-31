@@ -47,7 +47,8 @@
   }
 
   const crit = k => (a, b) => (b.sc ? b.sc[k] : -1) - (a.sc ? a.sc[k] : -1) || byXP(a, b);
-  const byXP = (a, b) => (b.xp ?? -1) - (a.xp ?? -1) || a.n.localeCompare(b.n, 'fr');
+  // À XP égaux, le rang (départagé par la note Sensations) fixe l'ordre
+  const byXP = (a, b) => (b.xp ?? -1) - (a.xp ?? -1) || (a.rk ?? 1e9) - (b.rk ?? 1e9) || a.n.localeCompare(b.n, 'fr');
   const SORTS = {
     xp: byXP,
     recent: (a, b) => (b.y || 0) - (a.y || 0) || byXP(a, b),
