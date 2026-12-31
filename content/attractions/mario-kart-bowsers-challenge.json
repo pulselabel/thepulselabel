@@ -12,11 +12,16 @@
     "qualite": 16,
     "impact": 18
   },
-  "tested": true,
-  "evaluated_on": "2025-09-01",
+  "legacy_score": null,
   "badges": [
     "theme-master"
   ],
+  "operation": "en-service",
+  "operation_note": "",
+  "replaced_by": "",
+  "replaced_by_note": "",
+  "tested": true,
+  "evaluated_on": "2025-09-01",
   "verdict": "Parcours interactif où l’on rejoint l’équipe Mario contre l’équipe Bowser pour la Coupe d’or, en réalité augmentée et projection mapping.",
   "likes": [
     "Une immersion complète, avec un parcours en kart en mode compétition : on se croirait presque sur un des circuits",
@@ -28,8 +33,7 @@
   ],
   "body": "",
   "disclosure": "",
-  "operation": "en-service",
-  "photo": "",
-  "photo_credit": "",
+  "photo": "/assets/uploads/Attraction/mario-kart.jpg",
+  "photo_credit": "Universal",
   "published": true
 }
