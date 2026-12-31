@@ -12,9 +12,14 @@
     "qualite": 16,
     "impact": 14
   },
+  "legacy_score": null,
+  "badges": [],
+  "operation": "en-service",
+  "operation_note": "",
+  "replaced_by": "",
+  "replaced_by_note": "",
   "tested": true,
   "evaluated_on": "2025-09-01",
-  "badges": [],
   "verdict": "Montagne russe familiale à double lancement, à bord de l’une des machines volantes d’Harold, au-dessus de l’île de Berk.",
   "likes": [
     "Un tracé très bien conçu, qui traverse le land en courbes douces",
@@ -27,8 +32,7 @@
   ],
   "body": "",
   "disclosure": "",
-  "operation": "en-service",
-  "photo": "",
-  "photo_credit": "",
+  "photo": "/assets/uploads/Attraction/Hiccups-Wing-Gliders.jpg",
+  "photo_credit": "Universal Orlando",
   "published": true
 }
