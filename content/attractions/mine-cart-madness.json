@@ -12,11 +12,16 @@
     "qualite": 12,
     "impact": 14
   },
-  "tested": true,
-  "evaluated_on": "2025-09-01",
+  "legacy_score": null,
   "badges": [
     "elite-creator"
   ],
+  "operation": "en-service",
+  "operation_note": "",
+  "replaced_by": "",
+  "replaced_by_note": "",
+  "tested": true,
+  "evaluated_on": "2025-09-01",
   "verdict": "Montagne russe familiale dans l’univers de Donkey Kong Country : les wagonnets semblent sauter par-dessus des trous dans les rails.",
   "likes": [
     "Une expérience amusante, avec la sensation de sauter"
@@ -27,8 +32,7 @@
   ],
   "body": "",
   "disclosure": "",
-  "operation": "en-service",
-  "photo": "",
-  "photo_credit": "",
+  "photo": "/assets/uploads/Attraction/mine-cart-madness.jpg",
+  "photo_credit": "Universal",
   "published": true
 }
