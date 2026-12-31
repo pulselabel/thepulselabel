@@ -1,0 +1,34 @@
+{
+  "title": "Mystery Castle",
+  "park": "phantasialand",
+  "type": "flatride",
+  "model": "Bungee Drop indoor (Ride Trade)",
+  "manufacturer": "Intamin",
+  "year": 1998,
+  "scores": {
+    "sensations": 16,
+    "immersion": 18,
+    "technicite": 14,
+    "qualite": 16,
+    "impact": 15
+  },
+  "tested": true,
+  "evaluated_on": "2026-10-01",
+  "badges": [],
+  "verdict": "Dans la tour obscure d’un château gothique, les visiteurs enchaînent montées rapides et chutes, dans une obscurité qui rend chaque instant imprévisible.",
+  "likes": [
+    "Une ambiance mystérieuse et immersive qui fait monter la peur",
+    "Une surprise électrisante pendant l’ascension",
+    "Des chutes et des montées imprévisibles qui décuplent l’adrénaline : l’une des meilleures tours de chute"
+  ],
+  "dislikes": [
+    "Une durée variable selon le programme utilisé",
+    "Une technologie et certains décors vieillissants"
+  ],
+  "body": "",
+  "disclosure": "",
+  "operation": "en-service",
+  "photo": "",
+  "photo_credit": "",
+  "published": true
+}

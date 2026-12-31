@@ -1,0 +1,33 @@
+{
+  "title": "Colorado Adventure",
+  "park": "phantasialand",
+  "type": "rollercoaster",
+  "model": "Mine Train",
+  "manufacturer": "Vekoma",
+  "year": 1996,
+  "scores": {
+    "sensations": 15,
+    "immersion": 15,
+    "technicite": 13,
+    "qualite": 12,
+    "impact": 14
+  },
+  "tested": true,
+  "evaluated_on": "2026-10-01",
+  "badges": [],
+  "verdict": "Train de la mine lancé à travers montagnes rocheuses, tunnels obscurs et virages serrés, plus dynamique que son allure familiale ne le laisse croire.",
+  "likes": [
+    "Un parcours long et sinueux dans le décor du land, avec plusieurs montées, descentes et virages serrés",
+    "Des sensations supérieures aux attentes : une bonne surprise"
+  ],
+  "dislikes": [
+    "Des virages brusques",
+    "Un véhicule peu confortable"
+  ],
+  "body": "",
+  "disclosure": "",
+  "operation": "en-service",
+  "photo": "",
+  "photo_credit": "",
+  "published": true
+}

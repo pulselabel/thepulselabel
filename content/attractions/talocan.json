@@ -1,0 +1,35 @@
+{
+  "title": "Talocan",
+  "park": "phantasialand",
+  "type": "flatride",
+  "model": "Top Spin",
+  "manufacturer": "Huss",
+  "year": 2007,
+  "scores": {
+    "sensations": 15,
+    "immersion": 20,
+    "technicite": 13,
+    "qualite": 15,
+    "impact": 16
+  },
+  "tested": true,
+  "evaluated_on": "2026-10-01",
+  "badges": [],
+  "verdict": "Manège à bascule qui enchaîne rotations et retournements, avec des effets de feu et d’eau et une ambiance sonore dramatique.",
+  "likes": [
+    "Un décor sublime",
+    "Des effets de feu et d’eau pendant les rotations",
+    "Un vrai spectacle, que l’on peut regarder depuis un belvédère",
+    "Une sensation de désorientation très bien dosée"
+  ],
+  "dislikes": [
+    "Les sièges du fond n’ont aucune vue, contrairement à ceux de devant",
+    "Un risque de nausée pour certains"
+  ],
+  "body": "",
+  "disclosure": "",
+  "operation": "en-service",
+  "photo": "",
+  "photo_credit": "",
+  "published": true
+}

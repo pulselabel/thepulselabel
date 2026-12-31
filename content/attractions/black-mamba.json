@@ -1,0 +1,36 @@
+{
+  "title": "Black Mamba",
+  "park": "phantasialand",
+  "type": "rollercoaster",
+  "model": "Coaster inversé",
+  "manufacturer": "Bolliger & Mabillard",
+  "year": 2006,
+  "scores": {
+    "sensations": 14,
+    "immersion": 16,
+    "technicite": 12,
+    "qualite": 10,
+    "impact": 12
+  },
+  "tested": true,
+  "evaluated_on": "2026-10-01",
+  "badges": [],
+  "verdict": "Montagne russe inversée au cœur d’une jungle africaine : jambes dans le vide, on enchaîne inversions et virages au ras des rochers et de la végétation.",
+  "likes": [
+    "Quatre inversions bien intégrées dans la végétation africaine du land",
+    "Une gare très immersive, avec sa bande sonore",
+    "Des forces positives soutenues",
+    "Une bonne visibilité au premier rang"
+  ],
+  "dislikes": [
+    "Une visibilité réduite dans les rangées arrière",
+    "Des harnais d’ancienne génération, peu confortables",
+    "Un démarrage fort, mais une fin de parcours moins dynamique"
+  ],
+  "body": "",
+  "disclosure": "",
+  "operation": "en-service",
+  "photo": "",
+  "photo_credit": "",
+  "published": true
+}

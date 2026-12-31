@@ -1,0 +1,35 @@
+{
+  "title": "Maus au Chocolat",
+  "park": "phantasialand",
+  "type": "darkride",
+  "model": "Tir interactif",
+  "manufacturer": "ETF Ride Systems",
+  "year": 2011,
+  "scores": {
+    "sensations": 11,
+    "immersion": 16,
+    "technicite": 15,
+    "qualite": 15,
+    "impact": 13
+  },
+  "tested": true,
+  "evaluated_on": "2026-10-01",
+  "badges": [],
+  "verdict": "Dans une pâtisserie du Berlin des années 1920 envahie par des souris, les visiteurs les chassent avec des poches à douille interactives.",
+  "likes": [
+    "Un concept original et plein d’humour",
+    "Une file d’attente très détaillée",
+    "Un système de score qui pousse à la compétition et donne envie de revanche",
+    "Une ambiance gourmande, visuelle et olfactive"
+  ],
+  "dislikes": [
+    "Une mécanique de tir répétitive, qui fatigue les bras",
+    "Une place importante donnée aux écrans"
+  ],
+  "body": "",
+  "disclosure": "",
+  "operation": "en-service",
+  "photo": "",
+  "photo_credit": "",
+  "published": true
+}

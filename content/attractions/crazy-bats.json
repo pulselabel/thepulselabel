@@ -1,0 +1,34 @@
+{
+  "title": "Crazy Bats",
+  "park": "phantasialand",
+  "type": "rollercoaster",
+  "model": "Coaster en réalité virtuelle",
+  "manufacturer": "Vekoma",
+  "year": 2019,
+  "scores": {
+    "sensations": 11.5,
+    "immersion": 11,
+    "technicite": 14,
+    "qualite": 10,
+    "impact": 12
+  },
+  "tested": true,
+  "evaluated_on": "2026-10-01",
+  "badges": [],
+  "verdict": "Montagne russe familiale en intérieur, associée à une aventure en réalité virtuelle avec trois chauves-souris déjantées ; le train suit le film d’animation.",
+  "likes": [
+    "Une utilisation originale d’un coaster historique",
+    "Un parcours long, avec une bonne association entre l’animation et les mouvements du train"
+  ],
+  "dislikes": [
+    "La réalité virtuelle diminue les sensations du train",
+    "Un casque peu confortable pour les porteurs de lunettes",
+    "Un équipement lourd à gérer, qui ralentit l’embarquement"
+  ],
+  "body": "",
+  "disclosure": "",
+  "operation": "en-service",
+  "photo": "",
+  "photo_credit": "",
+  "published": true
+}

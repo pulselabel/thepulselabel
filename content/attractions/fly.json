@@ -2,25 +2,36 @@
   "title": "F.L.Y.",
   "park": "phantasialand",
   "type": "rollercoaster",
-  "model": "Launched flying coaster",
+  "model": "Flying coaster",
   "manufacturer": "Vekoma",
   "year": 2020,
   "scores": {
-    "sensations": null,
-    "immersion": null,
-    "technicite": null,
-    "qualite": null,
-    "impact": null
+    "sensations": 16,
+    "immersion": 20,
+    "technicite": 19,
+    "qualite": 17,
+    "impact": 19
   },
-  "legacy_score": 17.8,
-  "tested": false,
-  "badges": [],
-  "evaluated_on": "",
-  "verdict": "",
-  "likes": [],
-  "dislikes": [],
+  "tested": true,
+  "evaluated_on": "2026-10-01",
+  "badges": [
+    "theme-master"
+  ],
+  "verdict": "Montagne russe volante au-dessus de Rookburgh : allongés, les passagers frôlent bâtiments, cheminées et structures métalliques dans un parcours très immersif.",
+  "likes": [
+    "Une véritable sensation de voler, encore plus au premier rang",
+    "Un parcours long et varié, avec deux lancements",
+    "Des moments d’apesanteur (airtime) très particuliers en position allongée",
+    "Une file d’attente très immersive, qui participe pleinement à l’expérience"
+  ],
+  "dislikes": [
+    "La position allongée peut devenir inconfortable et atténue la sensation des lancements",
+    "Un tracé très courbé, auquel il manque une grande descente",
+    "Une file très longue même sans attente : marches, tunnels, impression de tourner en rond avant la gare"
+  ],
   "body": "",
   "disclosure": "",
+  "operation": "en-service",
   "photo": "",
   "photo_credit": "",
   "published": true

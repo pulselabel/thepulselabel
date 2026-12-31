@@ -1,0 +1,33 @@
+{
+  "title": "Winja’s Fear & Force",
+  "park": "phantasialand",
+  "type": "rollercoaster",
+  "model": "Spinning coaster indoor",
+  "manufacturer": "Maurer Rides",
+  "year": 2002,
+  "scores": {
+    "sensations": 12.5,
+    "immersion": 12,
+    "technicite": 13,
+    "qualite": 11,
+    "impact": 13
+  },
+  "tested": true,
+  "evaluated_on": "2026-10-01",
+  "badges": [],
+  "verdict": "Deux montagnes russes tournoyantes en intérieur, entre descentes, virages serrés et sections de voie mobiles ; la rotation libre rend chaque tour différent.",
+  "likes": [
+    "Des descentes dynamiques et surprenantes",
+    "Deux circuits différents à tester, qui s’entremêlent dans la grande colonne de Wuze Town"
+  ],
+  "dislikes": [
+    "Des virages brusques et des rotations inconfortables",
+    "Un débit lent qui fait vite grimper l’attente"
+  ],
+  "body": "",
+  "disclosure": "",
+  "operation": "en-service",
+  "photo": "",
+  "photo_credit": "",
+  "published": true
+}

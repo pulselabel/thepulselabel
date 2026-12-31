@@ -1,0 +1,33 @@
+{
+  "title": "Chiapas",
+  "park": "phantasialand",
+  "type": "waterride",
+  "model": "Flume ride",
+  "manufacturer": "Intamin",
+  "year": 2014,
+  "scores": {
+    "sensations": 14,
+    "immersion": 16,
+    "technicite": 14,
+    "qualite": 15,
+    "impact": 16
+  },
+  "tested": true,
+  "evaluated_on": "2026-10-01",
+  "badges": [],
+  "verdict": "Descente en bûche au cœur d’un Mexique coloré : temples, cascades, passages en marche arrière et fête du Día de los Muertos, avant une grande chute finale.",
+  "likes": [
+    "L’une des meilleures attractions de bûches, avec un parcours parfaitement imbriqué dans le décor du land",
+    "Un tracé varié qui rend l’expérience dynamique",
+    "Des passages en marche avant et en marche arrière"
+  ],
+  "dislikes": [
+    "Difficile à faire par temps froid : on ressort très mouillé, l’expérience dépend donc de la météo"
+  ],
+  "body": "",
+  "disclosure": "",
+  "operation": "en-service",
+  "photo": "",
+  "photo_credit": "",
+  "published": true
+}

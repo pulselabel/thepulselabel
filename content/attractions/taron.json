@@ -2,25 +2,33 @@
   "title": "Taron",
   "park": "phantasialand",
   "type": "rollercoaster",
-  "model": "Blitz Coaster (multi-launch)",
+  "model": "Multi-launch coaster",
   "manufacturer": "Intamin",
   "year": 2016,
   "scores": {
-    "sensations": null,
-    "immersion": null,
-    "technicite": null,
-    "qualite": null,
-    "impact": null
+    "sensations": 16.5,
+    "immersion": 18,
+    "technicite": 16,
+    "qualite": 19,
+    "impact": 19
   },
-  "legacy_score": 17.4,
-  "tested": false,
+  "tested": true,
+  "evaluated_on": "2026-10-01",
   "badges": [],
-  "evaluated_on": "",
-  "verdict": "",
-  "likes": [],
-  "dislikes": [],
+  "verdict": "Montagne russe à double lancement qui se faufile à grande vitesse entre les rochers et les bâtiments du village fantastique de Klugheim.",
+  "likes": [
+    "Deux lancements qui donnent le tempo du circuit, avec une bonne dose de vitesse",
+    "Une musique au lancement qui renforce l’effet",
+    "De nombreux frôlements avec les décors, qu’on a l’impression de toucher",
+    "Les places arrière, les meilleures pour ressentir les lancements"
+  ],
+  "dislikes": [
+    "Quelques moments d’apesanteur (airtime), mais modérés au vu de la vitesse",
+    "Il manque une grande descente et des inversions pour un parcours complet"
+  ],
   "body": "",
   "disclosure": "",
+  "operation": "en-service",
   "photo": "",
   "photo_credit": "",
   "published": true

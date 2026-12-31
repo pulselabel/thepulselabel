@@ -1,0 +1,33 @@
+{
+  "title": "River Quest",
+  "park": "phantasialand",
+  "type": "waterride",
+  "model": "River rapids",
+  "manufacturer": "Hafema",
+  "year": 2002,
+  "scores": {
+    "sensations": 12,
+    "immersion": 15,
+    "technicite": 14,
+    "qualite": 15,
+    "impact": 12
+  },
+  "tested": true,
+  "evaluated_on": "2026-10-01",
+  "badges": [],
+  "verdict": "Descente en bouées dans les ruines d’un château médiéval : un ascenseur vertical, trois descentes et des courants imprévisibles en font un vrai rafting.",
+  "likes": [
+    "Un parcours aquatique original et varié, avec une chute en spirale qui crée un effet de tourbillon",
+    "La rotation des bouées, qui rend chaque descente différente"
+  ],
+  "dislikes": [
+    "Difficile à faire une grande partie de l’année : on ressort complètement trempé",
+    "Certaines transitions brusques"
+  ],
+  "body": "",
+  "disclosure": "",
+  "operation": "en-service",
+  "photo": "",
+  "photo_credit": "",
+  "published": true
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Raik",
+  "park": "phantasialand",
+  "type": "rollercoaster",
+  "model": "Boomerang Coaster",
+  "manufacturer": "Vekoma",
+  "year": 2016,
+  "scores": {
+    "sensations": 11,
+    "immersion": 18,
+    "technicite": 10,
+    "qualite": 12,
+    "impact": 10
+  },
+  "tested": true,
+  "evaluated_on": "2026-10-01",
+  "badges": [],
+  "verdict": "Montagne russe familiale qui traverse une partie de Klugheim, puis refait son circuit en marche arrière.",
+  "likes": [
+    "Un parcours avant et arrière au tracé fluide",
+    "Une intégration parfaite dans un décor particulièrement travaillé"
+  ],
+  "dislikes": [
+    "Un parcours très court, aux sensations limitées"
+  ],
+  "body": "",
+  "disclosure": "",
+  "operation": "en-service",
+  "photo": "",
+  "photo_credit": "",
+  "published": true
+}
