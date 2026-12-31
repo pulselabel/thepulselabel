@@ -13,15 +13,19 @@
     "impact": null
   },
   "legacy_score": 19.2,
-  "tested": false,
   "badges": [],
+  "operation": "en-service",
+  "operation_note": "",
+  "replaced_by": "",
+  "replaced_by_note": "",
+  "tested": false,
   "evaluated_on": "",
   "verdict": "",
   "likes": [],
   "dislikes": [],
   "body": "",
   "disclosure": "",
-  "photo": "",
-  "photo_credit": "",
+  "photo": "/assets/uploads/Attraction/velocicoaster.png",
+  "photo_credit": "ElyKeuch",
   "published": true
 }
