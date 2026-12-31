@@ -536,7 +536,7 @@ for (const a of A) {
       <p class="fine">Une erreur sur cette fiche ? <a href="/contact?sujet=correction">Signalez-la</a>.</p>
     </aside>
   </div>
-  ${similar.length ? `<section class="sheet-sec wide"><h2>À comparer</h2><p class="sub">Des ${esc((CFG.types[a.type] || 'attractions').toLowerCase())}s au score proche, dans d’autres parcs.</p>${miniList(similar)}</section>` : ''}
+  ${similar.length ? `<section class="sheet-sec wide"><h2>À comparer</h2><p class="sub">${similar.every(x => Math.abs(x.xp - a.xp) <= 1500) ? 'Des' : 'Les autres'} ${esc((CFG.types[a.type] || 'attractions').toLowerCase())}s ${similar.every(x => Math.abs(x.xp - a.xp) <= 1500) ? 'au score proche' : 'notés'}, dans d’autres parcs.</p>${miniList(similar)}</section>` : ''}
   ${sameParc.length ? `<section class="sheet-sec wide"><h2>Dans le même parc</h2>${miniList(sameParc)}</section>` : ''}
   ${related.length ? `<section class="sheet-sec wide"><h2>Articles liés</h2><ul class="post-grid">${related.map(articleCard).join('')}</ul></section>` : ''}
 </main>`;
