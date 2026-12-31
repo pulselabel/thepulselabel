@@ -12,11 +12,16 @@
     "qualite": 18,
     "impact": 16
   },
-  "tested": true,
-  "evaluated_on": "2025-09-01",
+  "legacy_score": null,
   "badges": [
     "theme-master"
   ],
+  "operation": "en-service",
+  "operation_note": "",
+  "replaced_by": "",
+  "replaced_by_note": "",
+  "tested": true,
+  "evaluated_on": "2025-09-01",
   "verdict": "Parcours scénique dans les catacombes du manoir Frankenstein, sur des sièges portés par des bras robotisés, entre projections 3D et animatroniques.",
   "likes": [
     "Une très bonne immersion, entre effets visuels et animatroniques, dans un univers sombre",
@@ -27,8 +32,7 @@
   ],
   "body": "",
   "disclosure": "",
-  "operation": "en-service",
-  "photo": "",
-  "photo_credit": "",
+  "photo": "/assets/uploads/Attraction/Monsters Unchained-The Frankenstein Experiment.jpg",
+  "photo_credit": "Universal Orlando",
   "published": true
 }
