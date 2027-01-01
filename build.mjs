@@ -551,7 +551,7 @@ for (const a of A) {
 
 /* ── Parcs ──────────────────────────────────────────────────────────────── */
 {
-  const withCount = P.map(p => ({ ...p, list: A.filter(a => a.park === p.slug) })).filter(p => p.list.length || p.body);
+  const withCount = P.map(p => ({ ...p, list: A.filter(a => a.park === p.slug) })).filter(p => p.list.length || p.body || N.some(n => (n.parks || []).includes(p.slug)));  // un parc a une fiche s'il a des attractions, une présentation ou des articles
   const parkCard = p => `<li><a href="/parcs/${p.slug}"><span class="park-name">${esc(p.title)}</span><span class="park-where">${esc([p.city, p.country].filter(Boolean).join(', '))}</span><span class="park-count">${(() => { const n = p.list.filter(a => a.xp != null && !D.coming).length; return n ? `${n} attraction${n > 1 ? 's' : ''} notée${n > 1 ? 's' : ''}` : 'Notes à venir'; })()}</span></a></li>`;
   const byRegion = Object.keys(CFG.regions).map(r => [r, withCount.filter(p => p.region === r).sort((a, b) => a.title.localeCompare(b.title, 'fr'))]).filter(([, l]) => l.length);
   const body = `<main id="contenu" class="wrap listing">
@@ -573,7 +573,7 @@ for (const a of A) {
     <p class="lead">${esc([p.city, p.country].filter(Boolean).join(', '))}${p.website ? ` · <a href="${esc(p.website)}" rel="noopener" target="_blank">site officiel</a>` : ''}</p>
   </header>
   ${p.body ? `<div class="prose">${md(p.body)}</div>` : ''}
-  <section class="sheet-sec wide"><h2>${list.some(a => a.xp != null) && !D.coming ? 'Attractions notées' : 'Attractions'}</h2>${miniList(list)}</section>
+  ${list.length ? `<section class="sheet-sec wide"><h2>${list.some(a => a.xp != null) && !D.coming ? 'Attractions notées' : 'Attractions'}</h2>${miniList(list)}</section>` : `<p class="lead" style="margin-top:32px">Les attractions de ce parc n’ont pas encore été testées par ${esc(CFG.name)}.</p>`}
   ${related.length ? `<section class="sheet-sec wide"><h2>Articles</h2><ul class="post-grid">${related.map(articleCard).join('')}</ul></section>` : ''}
   ${siblings.length ? `<section class="sheet-sec wide"><h2>Les autres parcs ${esc(p.resort)}</h2><ul class="park-grid">${siblings.map(parkCard).join('')}</ul></section>` : ''}
 </main>`;
